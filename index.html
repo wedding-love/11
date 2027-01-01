@@ -18,6 +18,7 @@
       /* Палитра: шоколад + сливочное масло #f2e8c9 */
       --chocolate-bg: #3b2114;
       --chocolate-deep: #28140a;
+      --location-bg: #2b160b;
       --butter: #f2e8c9;
       --butter-soft: rgba(242, 232, 201, 0.92);
       --page-bg: #180d07;
@@ -72,6 +73,12 @@
       overflow: hidden;
     }
 
+    .content-column {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
     /* ================= ПЕРВЫЙ ЭКРАН (ФОТО) ================= */
     .poster {
       position: relative;
@@ -88,7 +95,6 @@
       flex-shrink: 0;
     }
 
-    /* Фото Изображение 20.jpeg — затемнено */
     .bg-photo {
       position: absolute;
       inset: 0;
@@ -103,7 +109,6 @@
       filter: brightness(0.60) contrast(1.08) saturate(0.94);
     }
 
-    /* Дополнительная мягкая тёмная вуаль */
     .poster::after {
       content: "";
       position: absolute;
@@ -113,7 +118,6 @@
       pointer-events: none;
     }
 
-    /* Верхние теги — сливочный текст #f2e8c9, без рамок и подложек */
     .top-labels {
       position: relative;
       z-index: 5;
@@ -136,7 +140,6 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
     }
 
-    /* Имена на одной строке по центру + дата по центру */
     .header-block {
       position: relative;
       z-index: 5;
@@ -186,7 +189,6 @@
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
     }
 
-    /* Центральное пространство для пары на фоне */
     .photo-stage {
       position: relative;
       flex: 1 1 auto;
@@ -195,7 +197,6 @@
       z-index: 2;
     }
 
-    /* Нижняя подпись — сливочный цвет */
     .bottom-caption {
       position: relative;
       z-index: 6;
@@ -233,7 +234,7 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
     }
 
-    /* ================= ШОКОЛАДНЫЙ БЛОК ================= */
+    /* ================= ШОКОЛАДНЫЙ БЛОК С КАЛЕНДАРЁМ ================= */
     .chocolate-block {
       width: 100%;
       height: auto;
@@ -268,17 +269,17 @@
       margin-bottom: 28px;
     }
 
-    /* ================= КАЛЕНДАРЬ (7 КОЛОНОК В РЯД) ================= */
+    /* Календарь */
     .calendar {
       width: 100%;
       margin-top: 4px;
       overflow: visible;
     }
 
+    /* «Сентябрь 2027» вместе в одну строку */
     .calendar-header {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
+      align-items: center;
       gap: 12px;
       font-family: var(--font-body);
       font-weight: 600;
@@ -287,9 +288,16 @@
       text-transform: uppercase;
       color: var(--butter);
       margin-bottom: clamp(12px, 3.2vw, 18px);
+      white-space: nowrap;
     }
 
-    /* Строго 7 равных колонок, без переносов */
+    .calendar-header::after {
+      content: "";
+      flex: 1 1 auto;
+      height: 1px;
+      background: rgba(242, 232, 201, 0.42);
+    }
+
     .calendar-weekdays,
     .calendar-days {
       display: grid;
@@ -327,7 +335,6 @@
       line-height: 1.2;
     }
 
-    /* Ячейка с числом */
     .day {
       position: relative;
       display: inline-flex;
@@ -340,7 +347,6 @@
       overflow: visible;
     }
 
-    /* 14 сентября — сердце цвета сливочного масла #f2e8c9 */
     .day.heart-day {
       isolation: isolate;
     }
@@ -373,7 +379,251 @@
       transform: translateY(-1px);
     }
 
-    /* Символы для JS-анимации появления */
+    /* ================= БЛОК ЛОКАЦИИ (НЕОБЫЧНАЯ КОМПОЗИЦИЯ) ================= */
+    .location-block {
+      position: relative;
+      width: 100%;
+      background: var(--location-bg);
+      color: var(--butter);
+      padding: 34px 20px 42px;
+      overflow: hidden;
+      flex-shrink: 0;
+      isolation: isolate;
+      border-top: 1px solid rgba(242, 232, 201, 0.14);
+    }
+
+    /* Крупное «призрачное» слово на фоне контуром */
+    .loc-ghost {
+      position: absolute;
+      top: 18px;
+      left: -8px;
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(84px, 26vw, 150px);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(242, 232, 201, 0.13);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      white-space: nowrap;
+    }
+
+    .loc-header {
+      position: relative;
+      z-index: 3;
+      margin-bottom: 10px;
+    }
+
+    .loc-eyebrow {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(10.5px, 3vw, 12px);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--butter-soft);
+      margin-bottom: 6px;
+    }
+
+    .loc-heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: clamp(30px, 9vw, 46px);
+      line-height: 0.94;
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      color: var(--butter);
+      text-align: left;
+    }
+
+    /* Коллаж с двойной аркой и билетом */
+    .loc-collage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding-top: 14px;
+      min-height: 320px;
+    }
+
+    /* Фото в форме высокой арки */
+    .loc-arch {
+      position: relative;
+      z-index: 2;
+      width: 72%;
+      max-width: 275px;
+      aspect-ratio: 3 / 4.15;
+      margin-left: auto;
+      margin-right: 10px;
+      border-radius: 999px 999px 24px 24px;
+      overflow: hidden;
+      transform: rotate(3.2deg);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+      background: #1f120a;
+    }
+
+    .loc-arch img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* Вторая контурная арка со смещением */
+    .loc-arch-back {
+      position: absolute;
+      top: 26px;
+      left: 8px;
+      width: 72%;
+      max-width: 275px;
+      aspect-ratio: 3 / 4.15;
+      border-radius: 999px 999px 24px 24px;
+      border: 1.5px solid rgba(242, 232, 201, 0.85);
+      transform: rotate(-4.5deg);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Круглая печать-штамп */
+    .loc-badge {
+      position: absolute;
+      top: 4px;
+      left: 14px;
+      z-index: 5;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--butter);
+      color: var(--chocolate-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-12deg);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+      border: 2px solid var(--location-bg);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .loc-badge span {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 25px;
+    }
+
+    .loc-badge small {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      margin-top: 2px;
+    }
+
+    /* Карточка-билет с вырезами, наложенная на арку */
+    .loc-card {
+      position: relative;
+      z-index: 6;
+      width: 90%;
+      max-width: 330px;
+      margin: -36px 0 0 2px;
+      padding: 18px 18px 16px;
+      background: var(--butter);
+      color: var(--chocolate-bg);
+      border-radius: 4px 20px 20px 20px;
+      transform: rotate(-1.4deg);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    /* Боковые вырезы билета */
+    .loc-card::before,
+    .loc-card::after {
+      content: "";
+      position: absolute;
+      top: 52%;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--location-bg);
+      transform: translateY(-50%);
+    }
+
+    .loc-card::before { left: -8px; }
+    .loc-card::after { right: -8px; }
+
+    .loc-venue {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: clamp(19px, 5.4vw, 24px);
+      line-height: 1.08;
+      letter-spacing: 0.01em;
+      color: var(--chocolate-bg);
+      margin-bottom: 6px;
+    }
+
+    .loc-address {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: clamp(11.5px, 3.2vw, 13px);
+      line-height: 1.45;
+      color: rgba(59, 33, 20, 0.86);
+      margin-bottom: 10px;
+    }
+
+    .loc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(59, 33, 20, 0.32);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(10px, 2.9vw, 11.5px);
+      letter-spacing: 0.02em;
+      color: var(--chocolate-bg);
+      margin-bottom: 10px;
+    }
+
+    .loc-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--chocolate-bg);
+      opacity: 0.6;
+      display: inline-block;
+    }
+
+    .loc-coords {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border: 1px solid rgba(59, 33, 20, 0.48);
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(10px, 2.8vw, 11.5px);
+      letter-spacing: 0.04em;
+      color: var(--chocolate-bg);
+      white-space: nowrap;
+    }
+
+    .loc-coords svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: var(--chocolate-bg);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Символы для JS-анимации */
     .js-char {
       display: inline-block;
       will-change: transform, opacity;
@@ -385,15 +635,16 @@
       white-space: nowrap;
     }
 
-    /* ================= АДАПТАЦИЯ ПОД ВСЕ УСТРОЙСТВА ================= */
-
-    /* Очень узкие телефоны (320–350px) */
+    /* ================= АДАПТАЦИЯ ================= */
     @media (max-width: 350px) {
       .poster {
         padding: 14px 12px 16px;
       }
       .chocolate-block {
         padding: 22px 14px 26px;
+      }
+      .location-block {
+        padding: 26px 14px 34px;
       }
       .top-labels {
         font-size: 10px;
@@ -417,9 +668,19 @@
         width: 26px;
         height: 26px;
       }
+      .loc-badge {
+        width: 58px;
+        height: 58px;
+      }
+      .loc-badge span {
+        font-size: 21px;
+      }
+      .loc-card {
+        padding: 15px 14px 14px;
+        width: 94%;
+      }
     }
 
-    /* Невысокие экраны и альбомная ориентация телефонов */
     @media (max-height: 600px) and (max-width: 859px) {
       .header-block {
         margin-top: 12px;
@@ -432,7 +693,7 @@
       }
     }
 
-    /* Планшеты и десктоп: две колонки по центру */
+    /* Планшеты и десктоп: две колонки, справа прокручиваемая лента блоков */
     @media (min-width: 860px) {
       body {
         align-items: center;
@@ -440,29 +701,44 @@
       }
 
       .invitation-shell {
-        max-width: 940px;
+        max-width: 960px;
         flex-direction: row;
         align-items: stretch;
-        border-radius: 20px;
+        border-radius: 22px;
         box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
-        min-height: 640px;
-        max-height: 840px;
+        height: min(84vh, 800px);
+        max-height: 800px;
+        overflow: hidden;
       }
 
       .poster {
-        width: 50%;
-        min-height: 100%;
-        height: auto;
-        padding: 28px 26px 26px;
+        width: 48%;
+        min-height: 0;
+        height: 100%;
+        padding: 26px 24px 24px;
       }
 
-      .chocolate-block {
-        width: 50%;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        padding: 42px 38px;
+      .content-column {
+        width: 52%;
+        height: 100%;
         overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(242, 232, 201, 0.35) transparent;
+      }
+
+      .content-column::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .content-column::-webkit-scrollbar-thumb {
+        background: rgba(242, 232, 201, 0.32);
+        border-radius: 999px;
+      }
+
+      .chocolate-block,
+      .location-block {
+        padding-left: 32px;
+        padding-right: 32px;
       }
 
       .names-single {
@@ -505,13 +781,29 @@
         width: 40px;
         height: 40px;
       }
+
+      .location-block {
+        padding-top: 36px;
+        padding-bottom: 38px;
+      }
+
+      .loc-arch,
+      .loc-arch-back {
+        width: 66%;
+        max-width: 250px;
+      }
+
+      .loc-card {
+        width: 86%;
+        max-width: 310px;
+      }
     }
 
     @media (min-width: 1400px) {
       .invitation-shell {
-        max-width: 1000px;
-        min-height: 680px;
-        max-height: 860px;
+        max-width: 1020px;
+        height: min(86vh, 840px);
+        max-height: 840px;
       }
     }
 
@@ -556,61 +848,113 @@
       </footer>
     </main>
 
-    <!-- ================= ШОКОЛАДНЫЙ БЛОК ================= -->
-    <section class="chocolate-block" id="chocolateBlock" aria-label="Приглашение для гостей">
-      <h2 class="block-heading" data-anim="blockHeading" data-delay="0.05" data-reveal-on-scroll="true">
-        Дорогие<br>родные<br>и друзья!
-      </h2>
+    <div class="content-column">
 
-      <p class="block-paragraph" data-anim="blockParagraph" data-delay="0.45" data-reveal-on-scroll="true">
-        Этот день станет началом нашей новой истории. Мы будем искренне счастливы, если вы будете рядом — разделите с нами радость, улыбки и самые тёплые воспоминания!
-      </p>
+      <!-- ================= ШОКОЛАДНЫЙ БЛОК ================= -->
+      <section class="chocolate-block" id="chocolateBlock" data-scroll-block aria-label="Приглашение для гостей">
+        <h2 class="block-heading" data-anim="blockHeading" data-delay="0.05" data-reveal-on-scroll="true">
+          Дорогие<br>родные<br>и друзья!
+        </h2>
 
-      <!-- Календарь: строго 7 колонок в ряд -->
-      <div class="calendar" aria-label="Календарь: сентябрь 2027">
-        <div class="calendar-header" data-anim="calMonth" data-delay="0.88" data-reveal-on-scroll="true">
-          <span>Сентябрь</span>
-          <span>2027</span>
+        <p class="block-paragraph" data-anim="blockParagraph" data-delay="0.45" data-reveal-on-scroll="true">
+          Этот день станет началом нашей новой истории. Мы будем искренне счастливы, если вы будете рядом — разделите с нами радость, улыбки и самые тёплые воспоминания!
+        </p>
+
+        <!-- Календарь: строго 7 колонок в ряд, месяц и год вместе -->
+        <div class="calendar" aria-label="Календарь: сентябрь 2027">
+          <div class="calendar-header">
+            <span data-anim="calMonth" data-delay="0.86" data-reveal-on-scroll="true">Сентябрь 2027</span>
+          </div>
+
+          <div class="calendar-weekdays" role="row">
+            <span class="weekday" data-whole="true" data-delay="0.98" data-reveal-on-scroll="true">ПН</span>
+            <span class="weekday" data-whole="true" data-delay="1.04" data-reveal-on-scroll="true">ВТ</span>
+            <span class="weekday" data-whole="true" data-delay="1.10" data-reveal-on-scroll="true">СР</span>
+            <span class="weekday" data-whole="true" data-delay="1.16" data-reveal-on-scroll="true">ЧТ</span>
+            <span class="weekday" data-whole="true" data-delay="1.22" data-reveal-on-scroll="true">ПТ</span>
+            <span class="weekday" data-whole="true" data-delay="1.28" data-reveal-on-scroll="true">СБ</span>
+            <span class="weekday" data-whole="true" data-delay="1.34" data-reveal-on-scroll="true">ВС</span>
+          </div>
+
+          <div class="calendar-days" role="row">
+            <span class="day" data-whole="true" data-delay="1.40" data-reveal-on-scroll="true">9</span>
+            <span class="day" data-whole="true" data-delay="1.45" data-reveal-on-scroll="true">10</span>
+            <span class="day" data-whole="true" data-delay="1.50" data-reveal-on-scroll="true">11</span>
+            <span class="day" data-whole="true" data-delay="1.55" data-reveal-on-scroll="true">12</span>
+            <span class="day" data-whole="true" data-delay="1.60" data-reveal-on-scroll="true">13</span>
+
+            <span class="day heart-day" data-whole="true" data-delay="1.66" data-reveal-on-scroll="true">
+              <svg class="heart-svg" id="heartSvg" viewBox="0 0 100 92" aria-hidden="true">
+                <path fill="#f2e8c9" d="M50 88 C50 88 6 60 6 31 C6 14 19 4 33 4 C42 4 48 10 50 16 C52 10 58 4 67 4 C81 4 94 14 94 31 C94 60 50 88 50 88 Z" />
+              </svg>
+              <span class="heart-number">14</span>
+            </span>
+
+            <span class="day" data-whole="true" data-delay="1.72" data-reveal-on-scroll="true">15</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= НОВЫЙ БЛОК ЛОКАЦИИ ================= -->
+      <section class="location-block" id="locationBlock" data-scroll-block aria-label="Локация">
+        <div class="loc-ghost" aria-hidden="true">МЕСТО</div>
+
+        <div class="loc-header">
+          <span class="loc-eyebrow" data-anim="locEyebrow" data-delay="0.05" data-reveal-on-scroll="true">локация</span>
+          <h2 class="loc-heading" data-anim="locHeading" data-delay="0.22" data-reveal-on-scroll="true">Где мы<br>встретимся</h2>
         </div>
 
-        <!-- Контейнер дней недели НЕ пересобирается JS, сохраняется 7 колонок -->
-        <div class="calendar-weekdays" role="row">
-          <span class="weekday" data-whole="true" data-delay="0.98" data-reveal-on-scroll="true">ПН</span>
-          <span class="weekday" data-whole="true" data-delay="1.04" data-reveal-on-scroll="true">ВТ</span>
-          <span class="weekday" data-whole="true" data-delay="1.10" data-reveal-on-scroll="true">СР</span>
-          <span class="weekday" data-whole="true" data-delay="1.16" data-reveal-on-scroll="true">ЧТ</span>
-          <span class="weekday" data-whole="true" data-delay="1.22" data-reveal-on-scroll="true">ПТ</span>
-          <span class="weekday" data-whole="true" data-delay="1.28" data-reveal-on-scroll="true">СБ</span>
-          <span class="weekday" data-whole="true" data-delay="1.34" data-reveal-on-scroll="true">ВС</span>
+        <div class="loc-collage">
+          <div class="loc-arch-back" id="locArchBack" aria-hidden="true"></div>
+
+          <div class="loc-arch" id="locArch">
+            <img
+              id="locPhoto"
+              src="Изображение 21.jpeg"
+              alt="Локация свадьбы Евы и Марка"
+              decoding="async"
+            />
+          </div>
+
+          <div class="loc-badge" id="locBadge" aria-hidden="true">
+            <span>14</span>
+            <small>09 · 27</small>
+          </div>
+
+          <div class="loc-card" id="locCard">
+            <h3 class="loc-venue" data-anim="locVenue" data-delay="0.55" data-reveal-on-scroll="true">
+              Загородный клуб «Лесная усадьба»
+            </h3>
+            <p class="loc-address" data-anim="locAddress" data-delay="0.78" data-reveal-on-scroll="true">
+              Московская область, деревня Сосновка, улица Парковая, 12
+            </p>
+
+            <div class="loc-meta">
+              <span data-whole="true" data-delay="1.0" data-reveal-on-scroll="true">Сбор гостей 15:30</span>
+              <span class="loc-dot" aria-hidden="true"></span>
+              <span data-whole="true" data-delay="1.08" data-reveal-on-scroll="true">Церемония 16:00</span>
+            </div>
+
+            <div class="loc-coords" data-whole="true" data-delay="1.2" data-reveal-on-scroll="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z" />
+                <circle cx="12" cy="10" r="2.6" />
+              </svg>
+              <span>55.7512° N · 37.6184° E</span>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <!-- Контейнер чисел: 7 колонок в один ряд -->
-        <div class="calendar-days" role="row">
-          <span class="day" data-whole="true" data-delay="1.40" data-reveal-on-scroll="true">9</span>
-          <span class="day" data-whole="true" data-delay="1.45" data-reveal-on-scroll="true">10</span>
-          <span class="day" data-whole="true" data-delay="1.50" data-reveal-on-scroll="true">11</span>
-          <span class="day" data-whole="true" data-delay="1.55" data-reveal-on-scroll="true">12</span>
-          <span class="day" data-whole="true" data-delay="1.60" data-reveal-on-scroll="true">13</span>
-
-          <span class="day heart-day" data-whole="true" data-delay="1.66" data-reveal-on-scroll="true">
-            <svg class="heart-svg" id="heartSvg" viewBox="0 0 100 92" aria-hidden="true">
-              <path fill="#f2e8c9" d="M50 88 C50 88 6 60 6 31 C6 14 19 4 33 4 C42 4 48 10 50 16 C52 10 58 4 67 4 C81 4 94 14 94 31 C94 60 50 88 50 88 Z" />
-            </svg>
-            <span class="heart-number">14</span>
-          </span>
-
-          <span class="day" data-whole="true" data-delay="1.72" data-reveal-on-scroll="true">15</span>
-        </div>
-      </div>
-    </section>
+    </div>
   </div>
 
   <script>
     (() => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
       /**
-       * 1. Безопасное разбиение текста на буквы:
-       *    заменяет только текстовые узлы, НЕ ломая вложенные теги (<br>, <span class="amp">)
-       *    и не затрагивая сетку календаря.
+       * 1. Безопасное разбиение текста на буквы (не ломает <br> и вложенные теги)
        */
       function splitTextNodesIntoChars(rootEl) {
         const chars = [];
@@ -654,6 +998,7 @@
           } else if (node.nodeType === Node.ELEMENT_NODE) {
             if (node.tagName === 'BR') return;
             if (node.classList && node.classList.contains('heart-svg')) return;
+            if (node.classList && node.classList.contains('loc-coords')) return;
 
             const extraClass = node.classList
               ? Array.from(node.classList).join(' ')
@@ -667,18 +1012,26 @@
       }
 
       /**
-       * 2. Сбор элементов для анимации появления
+       * 2. Сбор анимируемых элементов и привязка к scroll-блокам
        */
       const allItems = [];
-      const scrollGroups = new Map();
+      const blockItems = new Map();
 
-      // А) Элементы с побайтовым/побуквенным появлением [data-anim]
+      function registerItem(item, scrollBlock) {
+        allItems.push(item);
+        if (scrollBlock) {
+          if (!blockItems.has(scrollBlock)) blockItems.set(scrollBlock, []);
+          blockItems.get(scrollBlock).push(item);
+        }
+      }
+
+      // Побуквенные/пословные блоки
       const charTargets = Array.from(document.querySelectorAll('[data-anim]'));
 
       charTargets.forEach((el) => {
         const group = el.dataset.anim;
         const baseDelay = parseFloat(el.dataset.delay || '0') * 1000;
-        const isScrollGroup = el.dataset.revealOnScroll === 'true';
+        const scrollBlock = el.closest('[data-scroll-block]');
 
         const configs = {
           top:            { stagger: 22, dur: 600, y: -8, blur: 2,   scaleFrom: 0.97 },
@@ -688,87 +1041,113 @@
           forever:        { stagger: 15, dur: 560, y: 8,  blur: 1.8, scaleFrom: 0.97 },
           blockHeading:   { stagger: 24, dur: 680, y: 18, blur: 3,   scaleFrom: 0.94 },
           blockParagraph: { stagger: 7,  dur: 460, y: 8,  blur: 1,   scaleFrom: 0.98 },
-          calMonth:       { stagger: 16, dur: 520, y: 8,  blur: 1.4, scaleFrom: 0.96 }
+          calMonth:       { stagger: 16, dur: 520, y: 8,  blur: 1.4, scaleFrom: 0.96 },
+          locEyebrow:     { stagger: 18, dur: 500, y: 8,  blur: 1.2, scaleFrom: 0.96 },
+          locHeading:     { stagger: 26, dur: 680, y: 18, blur: 3,   scaleFrom: 0.94 },
+          locVenue:       { stagger: 18, dur: 560, y: 10, blur: 1.6, scaleFrom: 0.96 },
+          locAddress:     { stagger: 7,  dur: 440, y: 7,  blur: 1,   scaleFrom: 0.98 }
         };
 
         const cfg = configs[group] || { stagger: 16, dur: 540, y: 10, blur: 2, scaleFrom: 0.95 };
         const chars = splitTextNodesIntoChars(el);
-        const groupItems = [];
 
         chars.forEach((span, idx) => {
           if (span.classList.contains('space')) return;
 
           span.style.opacity = '0';
-          const item = {
+          registerItem({
             el: span,
-            isScrollGroup,
+            scrollBlock,
             delay: baseDelay + idx * cfg.stagger,
             dur: cfg.dur,
             startY: cfg.y,
             blur: cfg.blur,
             scaleFrom: cfg.scaleFrom,
-            started: !isScrollGroup,
+            started: !scrollBlock,
             done: false,
             activatedAt: undefined
-          };
-
-          allItems.push(item);
-          groupItems.push(item);
+          }, scrollBlock);
         });
-
-        if (isScrollGroup && groupItems.length) {
-          scrollGroups.set(el, groupItems);
-        }
       });
 
-      // Б) Целые ячейки календаря [data-whole="true"] — не разбиваются, чтобы сохранять сетку
+      // Целые ячейки (календарь, время, координаты) — не разбиваются
       const wholeTargets = Array.from(document.querySelectorAll('[data-whole="true"]'));
 
       wholeTargets.forEach((el) => {
         const baseDelay = parseFloat(el.dataset.delay || '0') * 1000;
-        const isScrollGroup = el.dataset.revealOnScroll === 'true';
+        const scrollBlock = el.closest('[data-scroll-block]');
         const isHeartDay = el.classList.contains('heart-day');
 
         el.style.opacity = '0';
-        const item = {
+        registerItem({
           el,
-          isScrollGroup,
+          scrollBlock,
           delay: baseDelay,
           dur: 560,
           startY: isHeartDay ? 12 : 10,
           blur: 1.8,
           scaleFrom: isHeartDay ? 0.78 : 0.94,
-          started: !isScrollGroup,
+          started: !scrollBlock,
           done: false,
           activatedAt: undefined
-        };
-
-        allItems.push(item);
-
-        if (isScrollGroup) {
-          if (!scrollGroups.has(el)) scrollGroups.set(el, []);
-          scrollGroups.get(el).push(item);
-        }
+        }, scrollBlock);
       });
 
-      function easeOutCubic(t) {
-        return 1 - Math.pow(1 - t, 3);
+      /**
+       * 3. Визуальные элементы локации (арка, фон-арка, штамп, билет)
+       */
+      const locArch = document.getElementById('locArch');
+      const locArchBack = document.getElementById('locArchBack');
+      const locBadge = document.getElementById('locBadge');
+      const locCard = document.getElementById('locCard');
+      const locationBlock = document.getElementById('locationBlock');
+
+      const locVisuals = [locArchBack, locArch, locBadge, locCard].filter(Boolean);
+
+      if (!reduceMotion) {
+        locVisuals.forEach((el) => { el.style.opacity = '0'; });
       }
 
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let rafId = null;
-      let animationStartTime = null;
-      let blockActivationTime = null;
+      function animateLocationVisuals() {
+        if (reduceMotion || !locArch) {
+          locVisuals.forEach((el) => { el.style.opacity = '1'; });
+          return;
+        }
 
-      function setFinalState(item) {
-        item.el.style.opacity = '1';
-        item.el.style.transform = 'none';
-        item.el.style.filter = 'none';
-        item.done = true;
+        const baseTransform = {
+          [locArchBack]: 'rotate(-4.5deg)',
+          [locArch]: 'rotate(3.2deg)',
+          [locBadge]: 'rotate(-12deg)',
+          [locCard]: 'rotate(-1.4deg)'
+        };
+
+        const anims = [
+          { el: locArchBack, delay: 60,  fromY: 22, fromScale: 0.94 },
+          { el: locArch,     delay: 140, fromY: 26, fromScale: 0.92 },
+          { el: locBadge,    delay: 520, fromY: 0,  fromScale: 0.6 },
+          { el: locCard,     delay: 420, fromY: 24, fromScale: 0.95 }
+        ];
+
+        anims.forEach(({ el, delay, fromY, fromScale }) => {
+          if (!el || !el.animate) return;
+          const base = baseTransform[el] || '';
+          el.animate(
+            [
+              { opacity: 0, transform: `${base} translateY(${fromY}px) scale(${fromScale})` },
+              { opacity: 1, transform: `${base} translateY(0) scale(1)` }
+            ],
+            {
+              duration: 820,
+              delay,
+              easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+              fill: 'both'
+            }
+          );
+        });
       }
 
       /**
-       * Плавное «биение» сердца после появления календаря
+       * 4. Плавное биение сердца в календаре
        */
       function animateHeartBeat() {
         const heartSvg = document.getElementById('heartSvg');
@@ -788,19 +1167,84 @@
         );
       }
 
-      function activateScrollBlock() {
-        if (blockActivationTime !== null) return;
-        blockActivationTime = performance.now();
+      /**
+       * 5. Активация блоков при прокрутке
+       */
+      const activatedBlocks = new Set();
+      let rafId = null;
+      let animationStartTime = null;
 
-        scrollGroups.forEach((items) => {
-          items.forEach((item) => {
-            item.started = true;
-            item.activatedAt = blockActivationTime;
-          });
+      function activateBlock(block) {
+        if (activatedBlocks.has(block)) return;
+        activatedBlocks.add(block);
+
+        const now = performance.now();
+        const items = blockItems.get(block) || [];
+        items.forEach((item) => {
+          item.started = true;
+          item.activatedAt = now;
         });
 
-        setTimeout(animateHeartBeat, 1750);
+        if (block === locationBlock) {
+          animateLocationVisuals();
+        } else {
+          setTimeout(animateHeartBeat, 1650);
+        }
+
         ensureLoopRunning();
+      }
+
+      function isInViewport(block) {
+        const rect = block.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        return rect.top < vh * 0.9 && rect.bottom > 0;
+      }
+
+      const scrollBlocks = Array.from(document.querySelectorAll('[data-scroll-block]'));
+
+      if (reduceMotion) {
+        allItems.forEach((item) => {
+          item.started = true;
+          item.el.style.opacity = '1';
+          item.el.style.transform = 'none';
+          item.el.style.filter = 'none';
+          item.done = true;
+        });
+        locVisuals.forEach((el) => { el.style.opacity = '1'; });
+      } else {
+        scrollBlocks.forEach((block) => {
+          if (isInViewport(block)) {
+            activateBlock(block);
+          } else if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    activateBlock(block);
+                    observer.disconnect();
+                  }
+                });
+              },
+              { threshold: 0.08 }
+            );
+            observer.observe(block);
+          }
+        });
+
+        window.addEventListener('scroll', () => {
+          scrollBlocks.forEach((block) => {
+            if (!activatedBlocks.has(block) && isInViewport(block)) {
+              activateBlock(block);
+            }
+          });
+        }, { passive: true });
+      }
+
+      /**
+       * 6. Анимация появления на requestAnimationFrame
+       */
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
       }
 
       function tick(timestamp) {
@@ -828,7 +1272,10 @@
           }
 
           if (raw >= 1) {
-            setFinalState(item);
+            item.el.style.opacity = '1';
+            item.el.style.transform = 'none';
+            item.el.style.filter = 'none';
+            item.done = true;
             continue;
           }
 
@@ -854,58 +1301,17 @@
       }
 
       function ensureLoopRunning() {
+        if (reduceMotion) return;
         if (rafId === null) {
           rafId = requestAnimationFrame(tick);
         }
       }
 
       function startHeroAnimation() {
-        if (reduceMotion) {
-          allItems.forEach((item) => {
-            item.started = true;
-            setFinalState(item);
-          });
-          return;
-        }
+        if (reduceMotion) return;
         if (animationStartTime !== null) return;
         animationStartTime = performance.now();
         ensureLoopRunning();
-      }
-
-      const chocolateBlock = document.getElementById('chocolateBlock');
-
-      function checkBlockVisible() {
-        const rect = chocolateBlock.getBoundingClientRect();
-        const vh = window.innerHeight || document.documentElement.clientHeight;
-        if (rect.top < vh * 0.92 && rect.bottom > 0) {
-          activateScrollBlock();
-          return true;
-        }
-        return false;
-      }
-
-      if (reduceMotion) {
-        startHeroAnimation();
-        activateScrollBlock();
-      } else {
-        if (!checkBlockVisible() && 'IntersectionObserver' in window) {
-          const observer = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                  activateScrollBlock();
-                  observer.disconnect();
-                }
-              });
-            },
-            { threshold: 0.08 }
-          );
-          observer.observe(chocolateBlock);
-        }
-
-        window.addEventListener('scroll', () => {
-          if (blockActivationTime === null) checkBlockVisible();
-        }, { passive: true });
       }
 
       if (document.fonts && document.fonts.ready) {
@@ -918,14 +1324,25 @@
       }
 
       window.addEventListener('resize', () => {
-        if (blockActivationTime === null) checkBlockVisible();
+        scrollBlocks.forEach((block) => {
+          if (!activatedBlocks.has(block) && isInViewport(block)) {
+            activateBlock(block);
+          }
+        });
       }, { passive: true });
 
-      // Резервный фон, если файл не найден
+      // Резервный фон, если файлы не найдены
       const bgPhoto = document.getElementById('bgPhoto');
       bgPhoto.addEventListener('error', () => {
         document.getElementById('poster').style.background =
           'linear-gradient(160deg, #3a2b22 0%, #1b110b 100%)';
+      });
+
+      const locImg = document.getElementById('locPhoto');
+      locImg.addEventListener('error', () => {
+        locArch.style.background =
+          'linear-gradient(160deg, #4a2d1d 0%, #22120a 100%)';
+        locImg.style.display = 'none';
       });
     })();
   </script>
