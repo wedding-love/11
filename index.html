@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#1f1e1d" />
+  <meta name="theme-color" content="#f2ece4" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Ева &amp; Марк — 14.09.2027</title>
 
   <!-- Шрифты с поддержкой кириллицы -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Comforter+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Comforter+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --gold: #f4e4c3;
-      --gold-soft: #ead7b3;
-      --gold-dim: rgba(244, 228, 195, 0.92);
+      /* Шоколадно-коричневая палитра для всего текста */
+      --chocolate: #3d2113;
+      --chocolate-deep: #2a150b;
+      --chocolate-soft: #4f2d1b;
+      --chocolate-dim: rgba(61, 33, 19, 0.92);
 
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -32,7 +34,7 @@
 
     html, body {
       height: 100%;
-      background: #151413;
+      background: #e9e2d8;
       overscroll-behavior: none;
     }
 
@@ -43,7 +45,7 @@
       justify-content: center;
       align-items: stretch;
       font-family: 'Montserrat', sans-serif;
-      color: var(--gold);
+      color: var(--chocolate);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
       touch-action: manipulation;
@@ -61,10 +63,10 @@
       flex-direction: column;
       padding: calc(var(--safe-top) + 16px) 18px calc(var(--safe-bottom) + 18px);
       isolation: isolate;
-      background: #1f1e1d;
+      background: #d8d0c5;
     }
 
-    /* Оригинальное фото Изображение 20.jpeg без эффектов, фильтров и затемнений */
+    /* Оригинальное фото Изображение 20.jpeg без эффектов и затемнений */
     .bg-photo {
       position: absolute;
       inset: 0;
@@ -76,7 +78,6 @@
       display: block;
       pointer-events: none;
       user-select: none;
-      image-rendering: auto;
     }
 
     /* Верхняя навигационная строка */
@@ -87,10 +88,10 @@
       align-items: center;
       justify-content: space-between;
       font-family: 'Montserrat', sans-serif;
-      font-weight: 400;
+      font-weight: 500;
       font-size: clamp(10.5px, 3vw, 12px);
       letter-spacing: 0.04em;
-      color: var(--gold-dim);
+      color: var(--chocolate);
       padding: 2px 4px 0;
       flex-shrink: 0;
     }
@@ -98,15 +99,15 @@
     .top-labels .label {
       white-space: nowrap;
       display: inline-block;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      text-shadow: 0 1px 6px rgba(255, 250, 242, 0.55);
     }
 
     .top-labels .pill {
-      border: 1px solid rgba(244, 228, 195, 0.8);
+      border: 1.4px solid var(--chocolate);
       border-radius: 999px;
       padding: 4px 15px;
-      color: var(--gold);
-      font-weight: 400;
+      color: var(--chocolate-deep);
+      font-weight: 500;
       line-height: 1;
     }
 
@@ -125,37 +126,37 @@
 
     .names-single {
       font-family: 'Cormorant Garamond', serif;
-      font-weight: 300;
-      color: var(--gold);
+      font-weight: 500;
+      color: var(--chocolate);
       text-transform: uppercase;
-      font-size: clamp(28px, 10vw, 46px);
+      font-size: clamp(27px, 9.8vw, 44px);
       line-height: 1;
       letter-spacing: 0.04em;
       white-space: nowrap;
       text-align: center;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      text-shadow: 0 1px 8px rgba(255, 250, 242, 0.55);
       margin: 0;
       display: inline-block;
     }
 
     .names-single .amp {
       font-style: italic;
-      font-weight: 300;
+      font-weight: 400;
       font-size: 0.78em;
-      color: var(--gold-soft);
+      color: var(--chocolate-soft);
       margin: 0 0.12em;
       vertical-align: baseline;
     }
 
     .date {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 400;
-      font-size: clamp(15px, 4.5vw, 19px);
+      font-weight: 500;
+      font-size: clamp(15px, 4.4vw, 19px);
       letter-spacing: 0.14em;
-      color: var(--gold);
+      color: var(--chocolate);
       margin-top: clamp(10px, 1.8dvh, 16px);
       text-align: center;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+      text-shadow: 0 1px 6px rgba(255, 250, 242, 0.55);
       display: inline-block;
     }
 
@@ -185,8 +186,8 @@
       font-weight: 400;
       font-size: clamp(44px, 13vw, 58px);
       line-height: 1.05;
-      color: var(--gold);
-      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+      color: var(--chocolate-deep);
+      text-shadow: 0 1px 8px rgba(255, 250, 242, 0.55);
       margin-left: 12px;
       display: inline-block;
       white-space: nowrap;
@@ -195,19 +196,19 @@
     .forever-text {
       display: block;
       font-family: 'Montserrat', sans-serif;
-      font-weight: 400;
+      font-weight: 500;
       font-size: clamp(11px, 3.1vw, 12.5px);
       letter-spacing: 0.03em;
-      color: var(--gold-soft);
+      color: var(--chocolate);
       text-align: right;
       margin-top: -2px;
       padding-right: 18px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      text-shadow: 0 1px 6px rgba(255, 250, 242, 0.6);
       white-space: nowrap;
     }
 
-    /* Элементы, которые анимирует JS (до запуска скрыты, чтобы не было вспышки) */
-    .js-anim-ready .js-char {
+    /* Символы до запуска JS скрыты, чтобы не было вспышки */
+    .js-char {
       display: inline-block;
       opacity: 0;
       will-change: transform, opacity, filter;
@@ -216,6 +217,7 @@
 
     .js-char.space {
       white-space: pre;
+      opacity: 1;
     }
 
     /* Очень узкие экраны */
@@ -228,7 +230,7 @@
         padding: 3px 10px;
       }
       .names-single {
-        font-size: clamp(25px, 9.2vw, 32px);
+        font-size: clamp(24px, 9vw, 31px);
       }
       .today-script {
         margin-left: 6px;
@@ -254,16 +256,16 @@
     <!-- Верхние плашки -->
     <nav class="top-labels" aria-label="Свадебные теги">
       <span class="label" data-anim="top" data-delay="0.05">любовь</span>
-      <span class="label pill" data-anim="top" data-delay="0.18">свадьба</span>
-      <span class="label" data-anim="top" data-delay="0.31">счастье</span>
+      <span class="label pill" data-anim="top" data-delay="0.16">свадьба</span>
+      <span class="label" data-anim="top" data-delay="0.27">счастье</span>
     </nav>
 
     <!-- Имена на одной строке по центру + дата по центру -->
     <header class="header-block">
-      <h1 class="names-single" id="namesLine" data-anim="names" data-delay="0.45">
+      <h1 class="names-single" id="namesLine" data-anim="names" data-delay="0.42">
         Ева <span class="amp">&amp;</span> Марк
       </h1>
-      <p class="date" id="dateLine" data-anim="date" data-delay="1.05">14.09.2027</p>
+      <p class="date" id="dateLine" data-anim="date" data-delay="0.95">14.09.2027</p>
     </header>
 
     <!-- Пространство для пары на фоне -->
@@ -271,8 +273,8 @@
 
     <!-- Нижняя подпись -->
     <footer class="bottom-caption">
-      <span class="today-script" id="todayLine" data-anim="today" data-delay="1.25">сегодня</span>
-      <span class="forever-text" id="foreverLine" data-anim="forever" data-delay="1.65">и навсегда вместе...</span>
+      <span class="today-script" id="todayLine" data-anim="today" data-delay="1.15">сегодня</span>
+      <span class="forever-text" id="foreverLine" data-anim="forever" data-delay="1.5">и навсегда вместе...</span>
     </footer>
   </main>
 
@@ -280,7 +282,7 @@
     (() => {
       /**
        * 1. Разбиение текста на отдельные символы (<span class="js-char">)
-       *    с сохранением пробелов, символа & и вложенных тегов.
+       *    с сохранением пробелов и вложенных тегов (например, <span class="amp">&</span>).
        */
       function splitElementIntoChars(el) {
         const chars = [];
@@ -296,7 +298,6 @@
 
               if (ch === ' ') {
                 span.className = `js-char space ${inheritedClass}`.trim();
-                span.innerHTML = '&nbsp;';
                 span.textContent = '\u00A0';
               } else {
                 span.className = `js-char ${inheritedClass}`.trim();
@@ -322,179 +323,152 @@
       }
 
       /**
-       * 2. Сбор всех анимируемых элементов и подготовка метаданных
+       * 2. Подготовка всех текстовых блоков к появлению
        */
       const animTargets = Array.from(document.querySelectorAll('[data-anim]'));
-      const allChars = [];
+      const animatedChars = [];
 
       animTargets.forEach((el) => {
         const group = el.dataset.anim;
         const baseDelay = parseFloat(el.dataset.delay || '0') * 1000;
         const chars = splitElementIntoChars(el);
 
-        // Настройки траектории для разных текстовых блоков
+        // Параметры плавного появления для каждого блока
         const config = {
-          top:     { stagger: 28, dur: 750, y: -12, blur: 3, floatAmp: 1.4, rotAmp: 0.6, speed: 1.15 },
-          names:   { stagger: 58, dur: 950, y: 26,  blur: 6, floatAmp: 2.6, rotAmp: 1.5, speed: 0.95 },
-          date:    { stagger: 36, dur: 800, y: 16,  blur: 4, floatAmp: 1.8, rotAmp: 0.7, speed: 1.05 },
-          today:   { stagger: 52, dur: 950, y: 22,  blur: 5, floatAmp: 2.2, rotAmp: 2.2, speed: 0.85 },
-          forever: { stagger: 26, dur: 720, y: 12,  blur: 3, floatAmp: 1.3, rotAmp: 0.6, speed: 1.2 }
-        }[group] || { stagger: 35, dur: 800, y: 16, blur: 4, floatAmp: 1.5, rotAmp: 0.8, speed: 1 };
+          top:     { stagger: 26, dur: 680, y: -10, blur: 3, scaleFrom: 0.96 },
+          names:   { stagger: 52, dur: 860, y: 22,  blur: 5, scaleFrom: 0.92 },
+          date:    { stagger: 32, dur: 720, y: 14,  blur: 3.5, scaleFrom: 0.95 },
+          today:   { stagger: 48, dur: 860, y: 20,  blur: 4.5, scaleFrom: 0.93 },
+          forever: { stagger: 22, dur: 660, y: 10,  blur: 2.5, scaleFrom: 0.96 }
+        }[group] || { stagger: 30, dur: 720, y: 14, blur: 3, scaleFrom: 0.95 };
 
         chars.forEach((span, idx) => {
-          // Пробелы не анимируем визуально, но держим видимыми
           if (span.classList.contains('space')) {
             span.style.opacity = '1';
             return;
           }
 
           span.style.opacity = '0';
-          allChars.push({
+          animatedChars.push({
             el: span,
-            group,
-            index: idx,
             delay: baseDelay + idx * config.stagger,
             dur: config.dur,
             startY: config.y,
             blur: config.blur,
-            floatAmp: config.floatAmp,
-            rotAmp: config.rotAmp,
-            speed: config.speed,
-            phase: idx * 0.55 + Math.random() * 0.4
+            scaleFrom: config.scaleFrom,
+            done: false
           });
         });
       });
 
-      // Помечаем документ, что JS-анимация готова
-      document.documentElement.classList.add('js-anim-ready');
-
       /**
-       * 3. Функции плавности (easing)
+       * 3. Плавность (easeOutCubic)
        */
       function easeOutCubic(t) {
         return 1 - Math.pow(1 - t, 3);
       }
 
-      function easeOutQuart(t) {
-        return 1 - Math.pow(1 - t, 4);
-      }
-
       /**
-       * 4. Главный цикл анимации на requestAnimationFrame:
-       *    - поэтапное появление (fade + подъём + снятие blur + масштаб)
-       *    - бесконечное мягкое плавание, покачивание и «дыхание» каждой буквы
+       * 4. Анимация ТОЛЬКО появления текста на requestAnimationFrame.
+       *    После завершения каждой буквы анимация останавливается,
+       *    а когда проявятся все символы — цикл RAF полностью останавливается.
        */
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let startTime = null;
       let rafId = null;
 
-      function renderFrame(timestamp) {
+      function setFinalState(item) {
+        item.el.style.opacity = '1';
+        item.el.style.transform = 'none';
+        item.el.style.filter = 'none';
+        item.done = true;
+      }
+
+      function renderAppear(timestamp) {
         if (startTime === null) startTime = timestamp;
         const elapsed = timestamp - startTime;
+        let allDone = true;
 
-        for (let i = 0; i < allChars.length; i++) {
-          const item = allChars[i];
+        for (let i = 0; i < animatedChars.length; i++) {
+          const item = animatedChars[i];
+          if (item.done) continue;
+
           const raw = (elapsed - item.delay) / item.dur;
 
-          // Время после полного появления буквы
-          const appear = Math.max(0, Math.min(1, raw));
-          const eased = easeOutQuart(appear);
-
-          // Если ещё не началось появление — буква скрыта
           if (raw <= 0) {
+            allDone = false;
             item.el.style.opacity = '0';
-            item.el.style.transform = `translate3d(0, ${item.startY}px, 0) scale(0.92) rotate(4deg)`;
+            item.el.style.transform = `translate3d(0, ${item.startY}px, 0) scale(${item.scaleFrom})`;
             item.el.style.filter = `blur(${item.blur}px)`;
             continue;
           }
 
-          // Появление
-          const opacity = eased;
-          const yIntro = (1 - eased) * item.startY;
-          const scaleIntro = 0.92 + 0.08 * eased;
-          const rotIntro = (1 - eased) * 5;
-          const blurValue = (1 - eased) * item.blur;
-
-          // Непрерывное плавное покачивание после появления
-          const ambientWeight = easeOutCubic(Math.max(0, Math.min(1, (raw - 0.35) / 0.65)));
-          const tSec = elapsed * 0.001 * item.speed;
-
-          const waveY = Math.sin(tSec * 1.8 + item.phase) * item.floatAmp * ambientWeight;
-          const waveRot = Math.cos(tSec * 1.35 + item.phase * 0.8) * item.rotAmp * ambientWeight;
-          const pulse = 1 + Math.sin(tSec * 1.5 + item.phase) * 0.018 * ambientWeight;
-
-          item.el.style.opacity = String(opacity);
-          item.el.style.transform =
-            `translate3d(0, ${(yIntro + waveY).toFixed(2)}px, 0) ` +
-            `rotate(${(rotIntro + waveRot).toFixed(2)}deg) ` +
-            `scale(${(scaleIntro * pulse).toFixed(4)})`;
-
-          // Убираем filter после завершения появления (меньше нагрузка на GPU)
-          if (appear >= 1) {
-            item.el.style.filter = 'none';
-          } else {
-            item.el.style.filter = `blur(${blurValue.toFixed(2)}px)`;
+          if (raw >= 1) {
+            setFinalState(item);
+            continue;
           }
+
+          allDone = false;
+          const eased = easeOutCubic(raw);
+          const opacity = eased;
+          const y = (1 - eased) * item.startY;
+          const scale = item.scaleFrom + (1 - item.scaleFrom) * eased;
+          const blur = (1 - eased) * item.blur;
+
+          item.el.style.opacity = opacity.toFixed(3);
+          item.el.style.transform =
+            `translate3d(0, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+          item.el.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : 'none';
         }
 
-        rafId = requestAnimationFrame(renderFrame);
+        if (allDone) {
+          rafId = null;
+          return;
+        }
+
+        rafId = requestAnimationFrame(renderAppear);
       }
 
-      function startAnimation() {
+      function startAppearAnimation() {
         if (reduceMotion) {
-          allChars.forEach((item) => {
-            item.el.style.opacity = '1';
-            item.el.style.transform = 'none';
-            item.el.style.filter = 'none';
-          });
+          animatedChars.forEach(setFinalState);
           return;
         }
         if (rafId === null) {
           startTime = null;
-          rafId = requestAnimationFrame(renderFrame);
+          rafId = requestAnimationFrame(renderAppear);
         }
       }
 
-      function stopAnimation() {
+      function stopAppearAnimation() {
         if (rafId !== null) {
           cancelAnimationFrame(rafId);
           rafId = null;
         }
       }
 
-      // Запуск после загрузки шрифтов (чтобы не было скачка ширины) или сразу
+      // Запуск после готовности шрифтов (чтобы не было сдвигов ширины)
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => {
-          startAnimation();
-        });
-        // Подстраховка запуска через 300мс, если шрифты грузятся долго
-        setTimeout(startAnimation, 300);
+        document.fonts.ready.then(startAppearAnimation);
+        setTimeout(startAppearAnimation, 280);
       } else {
-        startAnimation();
+        startAppearAnimation();
       }
 
-      // Пауза при сворачивании вкладки/экрана для экономии батареи
+      // Если вкладка скрыта — ставим на паузу, при возврате продолжаем
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
-          stopAnimation();
+          stopAppearAnimation();
         } else {
-          startAnimation();
+          startAppearAnimation();
         }
       });
 
-      // При изменении размера/повороте экрана перезапускаем цикл чисто
-      window.addEventListener('orientationchange', () => {
-        stopAnimation();
-        setTimeout(startAnimation, 120);
-      });
-
-      /**
-       * 5. Проверка загрузки Изображение 20.jpeg (если файла нет — показываем аккуратный фон)
-       */
+      // Резервный фон, если файл Изображение 20.jpeg не найден
       const bgPhoto = document.getElementById('bgPhoto');
       bgPhoto.addEventListener('error', () => {
-        const poster = document.getElementById('poster');
-        poster.style.background = 'linear-gradient(160deg, #3a3836 0%, #232221 100%)';
+        document.getElementById('poster').style.background =
+          'linear-gradient(160deg, #e3dcd2 0%, #cfc6ba 100%)';
       });
     })();
   </script>
