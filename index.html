@@ -8,20 +8,18 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Ева &amp; Марк — 14.09.2027</title>
 
-  <!-- Два шрифта: Cormorant Garamond (заголовки/имена/даты) + Montserrat (основной текст) -->
+  <!-- Два шрифта: Cormorant Garamond (заголовки/имена/числа) + Montserrat (основной текст) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      /* Шоколадный фон и сливочное масло */
+      /* Палитра: шоколад + сливочное масло #f2e8c9 */
       --chocolate-bg: #3b2114;
-      --chocolate-deep: #2a150b;
-      --butter: #f8edd6;
-      --butter-soft: rgba(248, 237, 214, 0.92);
-      --butter-dim: rgba(248, 237, 214, 0.78);
-
+      --chocolate-deep: #28140a;
+      --butter: #f2e8c9;
+      --butter-soft: rgba(242, 232, 201, 0.92);
       --page-bg: #180d07;
 
       --font-heading: 'Cormorant Garamond', Georgia, serif;
@@ -86,11 +84,11 @@
       flex-direction: column;
       padding: 18px 18px 20px;
       isolation: isolate;
-      background: #1a120d;
+      background: #18100b;
       flex-shrink: 0;
     }
 
-    /* Фото Изображение 20.jpeg — сильнее затемнено */
+    /* Фото Изображение 20.jpeg — затемнено */
     .bg-photo {
       position: absolute;
       inset: 0;
@@ -102,20 +100,20 @@
       display: block;
       pointer-events: none;
       user-select: none;
-      filter: brightness(0.62) contrast(1.06) saturate(0.95);
+      filter: brightness(0.60) contrast(1.08) saturate(0.94);
     }
 
-    /* Дополнительная мягкая вуаль */
+    /* Дополнительная мягкая тёмная вуаль */
     .poster::after {
       content: "";
       position: absolute;
       inset: 0;
       z-index: 1;
-      background: rgba(16, 9, 5, 0.26);
+      background: rgba(14, 8, 4, 0.28);
       pointer-events: none;
     }
 
-    /* Верхние плашки — сливочный текст без подложек и рамок */
+    /* Верхние теги — сливочный текст #f2e8c9, без рамок и подложек */
     .top-labels {
       position: relative;
       z-index: 5;
@@ -130,15 +128,15 @@
       color: var(--butter);
       padding: 2px 2px 0;
       flex-shrink: 0;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
     }
 
     .top-labels .label {
       white-space: nowrap;
       display: inline-block;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
     }
 
-    /* Имена на одной строке по центру + дата по центру — сливочный цвет */
+    /* Имена на одной строке по центру + дата по центру */
     .header-block {
       position: relative;
       z-index: 5;
@@ -164,14 +162,14 @@
       margin: 0;
       display: inline-block;
       max-width: 100%;
-      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.6);
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.65);
     }
 
     .names-single .amp {
       font-style: italic;
       font-weight: 600;
       font-size: 0.8em;
-      color: var(--butter-soft);
+      color: var(--butter);
       margin: 0 0.1em;
       vertical-align: baseline;
     }
@@ -185,10 +183,10 @@
       margin-top: clamp(8px, 1.6dvh, 14px);
       text-align: center;
       display: inline-block;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
     }
 
-    /* Центральная область для пары на фото */
+    /* Центральное пространство для пары на фоне */
     .photo-stage {
       position: relative;
       flex: 1 1 auto;
@@ -208,7 +206,6 @@
       pointer-events: none;
     }
 
-    /* Слово «сегодня» — курсивный заголовочный шрифт */
     .today-script {
       font-family: var(--font-heading);
       font-style: italic;
@@ -219,22 +216,21 @@
       margin-left: 8px;
       display: inline-block;
       white-space: nowrap;
-      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.7);
     }
 
-    /* Подпись «и навсегда вместе...» — основной шрифт */
     .forever-text {
       display: block;
       font-family: var(--font-body);
       font-weight: 500;
       font-size: clamp(11px, 3.1vw, 13px);
       letter-spacing: 0.03em;
-      color: var(--butter-soft);
+      color: var(--butter);
       text-align: right;
       margin-top: -2px;
       padding-right: 14px;
       line-height: 1.25;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
     }
 
     /* ================= ШОКОЛАДНЫЙ БЛОК ================= */
@@ -249,7 +245,6 @@
       isolation: isolate;
     }
 
-    /* Заголовок — Cormorant Garamond, сливочное масло */
     .block-heading {
       font-family: var(--font-heading);
       font-weight: 700;
@@ -262,7 +257,6 @@
       margin-bottom: 20px;
     }
 
-    /* Основной текст — Montserrat, сливочное масло */
     .block-paragraph {
       font-family: var(--font-body);
       font-weight: 400;
@@ -274,13 +268,13 @@
       margin-bottom: 28px;
     }
 
-    /* ================= КАЛЕНДАРЬ ПО НОВОМУ РЕФЕРЕНСУ ================= */
+    /* ================= КАЛЕНДАРЬ (7 КОЛОНОК В РЯД) ================= */
     .calendar {
       width: 100%;
       margin-top: 4px;
+      overflow: visible;
     }
 
-    /* СЕНТЯБРЬ ... 2027 */
     .calendar-header {
       display: flex;
       align-items: baseline;
@@ -288,44 +282,49 @@
       gap: 12px;
       font-family: var(--font-body);
       font-weight: 600;
-      font-size: clamp(13px, 3.6vw, 15px);
-      letter-spacing: 0.05em;
+      font-size: clamp(12.5px, 3.5vw, 15px);
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--butter);
-      margin-bottom: 16px;
+      margin-bottom: clamp(12px, 3.2vw, 18px);
     }
 
-    /* Сетка из 7 колонок: ПН ВТ СР ЧТ ПТ СБ ВС */
+    /* Строго 7 равных колонок, без переносов */
     .calendar-weekdays,
     .calendar-days {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
       align-items: center;
       justify-items: center;
-      text-align: center;
+      width: 100%;
+      overflow: visible;
     }
 
     .calendar-weekdays {
       font-family: var(--font-body);
       font-weight: 500;
-      font-size: clamp(11px, 3.2vw, 13.5px);
-      letter-spacing: 0.03em;
+      font-size: clamp(9.5px, 2.8vw, 12.5px);
+      letter-spacing: 0.02em;
       text-transform: uppercase;
-      color: var(--butter-soft);
-      margin-bottom: clamp(10px, 2.4vw, 14px);
+      color: var(--butter);
+      margin-bottom: clamp(10px, 2.6vw, 15px);
     }
 
     .calendar-days {
       font-family: var(--font-heading);
       font-weight: 700;
-      font-size: clamp(20px, 5.8vw, 28px);
+      font-size: clamp(18px, 5.4vw, 27px);
       line-height: 1;
       color: var(--butter);
+      overflow: visible;
     }
 
     .weekday {
       display: block;
       width: 100%;
+      text-align: center;
+      white-space: nowrap;
+      line-height: 1.2;
     }
 
     /* Ячейка с числом */
@@ -334,12 +333,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: clamp(30px, 9.5vw, 42px);
-      height: clamp(30px, 9.5vw, 42px);
+      width: clamp(28px, 8.4vw, 38px);
+      height: clamp(28px, 8.4vw, 38px);
+      white-space: nowrap;
       user-select: none;
+      overflow: visible;
     }
 
-    /* 14 сентября — сердце цвета сливочного масла с шоколадной цифрой 14 */
+    /* 14 сентября — сердце цвета сливочного масла #f2e8c9 */
     .day.heart-day {
       isolation: isolate;
     }
@@ -348,17 +349,17 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 132%;
-      height: 132%;
+      width: 136%;
+      height: 136%;
       transform: translate(-50%, -50%);
       z-index: 1;
       pointer-events: none;
       overflow: visible;
-      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.35));
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.38));
     }
 
     .heart-day .heart-svg path {
-      fill: var(--butter);
+      fill: #f2e8c9;
     }
 
     .heart-day .heart-number {
@@ -385,18 +386,20 @@
     }
 
     /* ================= АДАПТАЦИЯ ПОД ВСЕ УСТРОЙСТВА ================= */
+
+    /* Очень узкие телефоны (320–350px) */
     @media (max-width: 350px) {
       .poster {
         padding: 14px 12px 16px;
       }
       .chocolate-block {
-        padding: 22px 16px 26px;
+        padding: 22px 14px 26px;
       }
       .top-labels {
         font-size: 10px;
       }
       .names-single {
-        font-size: clamp(22px, 8.6vw, 29px);
+        font-size: clamp(21px, 8.4vw, 28px);
       }
       .today-script {
         margin-left: 4px;
@@ -404,21 +407,19 @@
       .forever-text {
         padding-right: 6px;
       }
-      .calendar-header {
-        font-size: 12px;
-      }
       .calendar-weekdays {
-        font-size: 10px;
+        font-size: 9px;
       }
       .calendar-days {
-        font-size: 18px;
+        font-size: 17px;
       }
       .day {
-        width: 28px;
-        height: 28px;
+        width: 26px;
+        height: 26px;
       }
     }
 
+    /* Невысокие экраны и альбомная ориентация телефонов */
     @media (max-height: 600px) and (max-width: 859px) {
       .header-block {
         margin-top: 12px;
@@ -427,11 +428,11 @@
         min-height: 90px;
       }
       .today-script {
-        font-size: clamp(32px, 9.5vw, 44px);
+        font-size: clamp(30px, 9.2vw, 42px);
       }
     }
 
-    /* Планшеты и десктоп: две колонки */
+    /* Планшеты и десктоп: две колонки по центру */
     @media (min-width: 860px) {
       body {
         align-items: center;
@@ -443,9 +444,9 @@
         flex-direction: row;
         align-items: stretch;
         border-radius: 20px;
-        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7);
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
         min-height: 640px;
-        max-height: 820px;
+        max-height: 840px;
       }
 
       .poster {
@@ -488,8 +489,16 @@
         font-size: clamp(15px, 1.7vw, 17.5px);
       }
 
+      .calendar-header {
+        font-size: 15px;
+      }
+
+      .calendar-weekdays {
+        font-size: 12.5px;
+      }
+
       .calendar-days {
-        font-size: clamp(24px, 2.8vw, 32px);
+        font-size: 28px;
       }
 
       .day {
@@ -502,7 +511,7 @@
       .invitation-shell {
         max-width: 1000px;
         min-height: 680px;
-        max-height: 840px;
+        max-height: 860px;
       }
     }
 
@@ -557,38 +566,40 @@
         Этот день станет началом нашей новой истории. Мы будем искренне счастливы, если вы будете рядом — разделите с нами радость, улыбки и самые тёплые воспоминания!
       </p>
 
-      <!-- Календарь по новому референсу -->
+      <!-- Календарь: строго 7 колонок в ряд -->
       <div class="calendar" aria-label="Календарь: сентябрь 2027">
-        <div class="calendar-header" data-anim="calMonth" data-delay="0.9" data-reveal-on-scroll="true">
+        <div class="calendar-header" data-anim="calMonth" data-delay="0.88" data-reveal-on-scroll="true">
           <span>Сентябрь</span>
           <span>2027</span>
         </div>
 
-        <div class="calendar-weekdays" data-anim="calWeekdays" data-delay="1.02" data-reveal-on-scroll="true">
-          <span class="weekday">ПН</span>
-          <span class="weekday">ВТ</span>
-          <span class="weekday">СР</span>
-          <span class="weekday">ЧТ</span>
-          <span class="weekday">ПТ</span>
-          <span class="weekday">СБ</span>
-          <span class="weekday">ВС</span>
+        <!-- Контейнер дней недели НЕ пересобирается JS, сохраняется 7 колонок -->
+        <div class="calendar-weekdays" role="row">
+          <span class="weekday" data-whole="true" data-delay="0.98" data-reveal-on-scroll="true">ПН</span>
+          <span class="weekday" data-whole="true" data-delay="1.04" data-reveal-on-scroll="true">ВТ</span>
+          <span class="weekday" data-whole="true" data-delay="1.10" data-reveal-on-scroll="true">СР</span>
+          <span class="weekday" data-whole="true" data-delay="1.16" data-reveal-on-scroll="true">ЧТ</span>
+          <span class="weekday" data-whole="true" data-delay="1.22" data-reveal-on-scroll="true">ПТ</span>
+          <span class="weekday" data-whole="true" data-delay="1.28" data-reveal-on-scroll="true">СБ</span>
+          <span class="weekday" data-whole="true" data-delay="1.34" data-reveal-on-scroll="true">ВС</span>
         </div>
 
-        <div class="calendar-days" aria-label="Даты 9–15 сентября">
-          <span class="day" data-anim="calNum" data-delay="1.16" data-reveal-on-scroll="true">9</span>
-          <span class="day" data-anim="calNum" data-delay="1.22" data-reveal-on-scroll="true">10</span>
-          <span class="day" data-anim="calNum" data-delay="1.28" data-reveal-on-scroll="true">11</span>
-          <span class="day" data-anim="calNum" data-delay="1.34" data-reveal-on-scroll="true">12</span>
-          <span class="day" data-anim="calNum" data-delay="1.40" data-reveal-on-scroll="true">13</span>
+        <!-- Контейнер чисел: 7 колонок в один ряд -->
+        <div class="calendar-days" role="row">
+          <span class="day" data-whole="true" data-delay="1.40" data-reveal-on-scroll="true">9</span>
+          <span class="day" data-whole="true" data-delay="1.45" data-reveal-on-scroll="true">10</span>
+          <span class="day" data-whole="true" data-delay="1.50" data-reveal-on-scroll="true">11</span>
+          <span class="day" data-whole="true" data-delay="1.55" data-reveal-on-scroll="true">12</span>
+          <span class="day" data-whole="true" data-delay="1.60" data-reveal-on-scroll="true">13</span>
 
-          <span class="day heart-day" id="heartDay" data-reveal-on-scroll="true">
+          <span class="day heart-day" data-whole="true" data-delay="1.66" data-reveal-on-scroll="true">
             <svg class="heart-svg" id="heartSvg" viewBox="0 0 100 92" aria-hidden="true">
-              <path fill="#f8edd6" d="M50 88 C50 88 6 60 6 31 C6 14 19 4 33 4 C42 4 48 10 50 16 C52 10 58 4 67 4 C81 4 94 14 94 31 C94 60 50 88 50 88 Z" />
+              <path fill="#f2e8c9" d="M50 88 C50 88 6 60 6 31 C6 14 19 4 33 4 C42 4 48 10 50 16 C52 10 58 4 67 4 C81 4 94 14 94 31 C94 60 50 88 50 88 Z" />
             </svg>
-            <span class="heart-number" data-anim="calHeartNum" data-delay="1.48" data-reveal-on-scroll="true">14</span>
+            <span class="heart-number">14</span>
           </span>
 
-          <span class="day" data-anim="calNum" data-delay="1.54" data-reveal-on-scroll="true">15</span>
+          <span class="day" data-whole="true" data-delay="1.72" data-reveal-on-scroll="true">15</span>
         </div>
       </div>
     </section>
@@ -597,95 +608,99 @@
   <script>
     (() => {
       /**
-       * 1. Разбиение текста на неразрывные слова и анимируемые буквы
+       * 1. Безопасное разбиение текста на буквы:
+       *    заменяет только текстовые узлы, НЕ ломая вложенные теги (<br>, <span class="amp">)
+       *    и не затрагивая сетку календаря.
        */
-      function splitElementIntoChars(el) {
+      function splitTextNodesIntoChars(rootEl) {
         const chars = [];
-        const fragRoot = document.createDocumentFragment();
 
-        function processNode(node, inheritedClass = '') {
-          if (node.nodeType === Node.TEXT_NODE) {
-            const text = node.nodeValue;
-            const parts = text.split(/(\s+)/);
+        function processTextNode(textNode, inheritedClass = '') {
+          const text = textNode.nodeValue;
+          const parts = text.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
 
-            parts.forEach((part) => {
-              if (!part) return;
+          parts.forEach((part) => {
+            if (!part) return;
 
-              if (/^\s+$/.test(part)) {
-                const spaceSpan = document.createElement('span');
-                spaceSpan.className = `js-char space ${inheritedClass}`.trim();
-                spaceSpan.textContent = ' ';
-                spaceSpan.style.opacity = '1';
-                spaceSpan.style.display = 'inline';
-                fragRoot.appendChild(spaceSpan);
-              } else {
-                const wordSpan = document.createElement('span');
-                wordSpan.className = 'js-word';
+            if (/^\s+$/.test(part)) {
+              const spaceSpan = document.createElement('span');
+              spaceSpan.className = `js-char space ${inheritedClass}`.trim();
+              spaceSpan.textContent = ' ';
+              spaceSpan.style.opacity = '1';
+              spaceSpan.style.display = 'inline';
+              frag.appendChild(spaceSpan);
+            } else {
+              const wordSpan = document.createElement('span');
+              wordSpan.className = 'js-word';
 
-                for (let i = 0; i < part.length; i++) {
-                  const span = document.createElement('span');
-                  span.className = `js-char ${inheritedClass}`.trim();
-                  span.textContent = part[i];
-                  wordSpan.appendChild(span);
-                  chars.push(span);
-                }
-                fragRoot.appendChild(wordSpan);
+              for (let i = 0; i < part.length; i++) {
+                const span = document.createElement('span');
+                span.className = `js-char ${inheritedClass}`.trim();
+                span.textContent = part[i];
+                wordSpan.appendChild(span);
+                chars.push(span);
               }
-            });
-          } else if (node.nodeType === Node.ELEMENT_NODE) {
-            if (node.tagName === 'BR') {
-              fragRoot.appendChild(document.createElement('br'));
-              return;
+              frag.appendChild(wordSpan);
             }
+          });
+
+          textNode.parentNode.replaceChild(frag, textNode);
+        }
+
+        function walk(node, inheritedClass = '') {
+          if (node.nodeType === Node.TEXT_NODE) {
+            processTextNode(node, inheritedClass);
+          } else if (node.nodeType === Node.ELEMENT_NODE) {
+            if (node.tagName === 'BR') return;
             if (node.classList && node.classList.contains('heart-svg')) return;
 
-            const extraClass = node.classList ? Array.from(node.classList).join(' ') : '';
-            Array.from(node.childNodes).forEach((child) => processNode(child, extraClass));
+            const extraClass = node.classList
+              ? Array.from(node.classList).join(' ')
+              : '';
+            Array.from(node.childNodes).forEach((child) => walk(child, extraClass));
           }
         }
 
-        Array.from(el.childNodes).forEach((child) => processNode(child, ''));
-        el.innerHTML = '';
-        el.appendChild(fragRoot);
-
+        Array.from(rootEl.childNodes).forEach((child) => walk(child, ''));
         return chars;
       }
 
       /**
-       * 2. Сбор анимируемых элементов
+       * 2. Сбор элементов для анимации появления
        */
-      const animTargets = Array.from(document.querySelectorAll('[data-anim]'));
       const allItems = [];
       const scrollGroups = new Map();
 
-      animTargets.forEach((el) => {
+      // А) Элементы с побайтовым/побуквенным появлением [data-anim]
+      const charTargets = Array.from(document.querySelectorAll('[data-anim]'));
+
+      charTargets.forEach((el) => {
         const group = el.dataset.anim;
         const baseDelay = parseFloat(el.dataset.delay || '0') * 1000;
         const isScrollGroup = el.dataset.revealOnScroll === 'true';
 
         const configs = {
-          top:            { stagger: 24, dur: 620, y: -8, blur: 2,   scaleFrom: 0.97 },
-          names:          { stagger: 44, dur: 800, y: 20, blur: 4,   scaleFrom: 0.93 },
-          date:           { stagger: 26, dur: 660, y: 12, blur: 2.5, scaleFrom: 0.95 },
-          today:          { stagger: 40, dur: 800, y: 18, blur: 3.5, scaleFrom: 0.94 },
-          forever:        { stagger: 16, dur: 580, y: 8,  blur: 1.8, scaleFrom: 0.97 },
-          blockHeading:   { stagger: 26, dur: 700, y: 18, blur: 3,   scaleFrom: 0.94 },
-          blockParagraph: { stagger: 8,  dur: 480, y: 8,  blur: 1,   scaleFrom: 0.98 },
-          calMonth:       { stagger: 18, dur: 540, y: 8,  blur: 1.5, scaleFrom: 0.96 },
-          calWeekdays:    { stagger: 16, dur: 500, y: 8,  blur: 1.2, scaleFrom: 0.96 },
-          calNum:         { stagger: 0,  dur: 520, y: 10, blur: 1.8, scaleFrom: 0.94 },
-          calHeartNum:    { stagger: 0,  dur: 520, y: 8,  blur: 1.5, scaleFrom: 0.94 }
+          top:            { stagger: 22, dur: 600, y: -8, blur: 2,   scaleFrom: 0.97 },
+          names:          { stagger: 42, dur: 780, y: 20, blur: 4,   scaleFrom: 0.93 },
+          date:           { stagger: 24, dur: 640, y: 12, blur: 2.5, scaleFrom: 0.95 },
+          today:          { stagger: 38, dur: 780, y: 18, blur: 3.5, scaleFrom: 0.94 },
+          forever:        { stagger: 15, dur: 560, y: 8,  blur: 1.8, scaleFrom: 0.97 },
+          blockHeading:   { stagger: 24, dur: 680, y: 18, blur: 3,   scaleFrom: 0.94 },
+          blockParagraph: { stagger: 7,  dur: 460, y: 8,  blur: 1,   scaleFrom: 0.98 },
+          calMonth:       { stagger: 16, dur: 520, y: 8,  blur: 1.4, scaleFrom: 0.96 }
         };
 
-        const cfg = configs[group] || { stagger: 18, dur: 560, y: 10, blur: 2, scaleFrom: 0.95 };
-        const chars = splitElementIntoChars(el);
+        const cfg = configs[group] || { stagger: 16, dur: 540, y: 10, blur: 2, scaleFrom: 0.95 };
+        const chars = splitTextNodesIntoChars(el);
         const groupItems = [];
 
         chars.forEach((span, idx) => {
+          if (span.classList.contains('space')) return;
+
           span.style.opacity = '0';
           const item = {
             el: span,
-            group,
             isScrollGroup,
             delay: baseDelay + idx * cfg.stagger,
             dur: cfg.dur,
@@ -701,8 +716,38 @@
           groupItems.push(item);
         });
 
-        if (isScrollGroup) {
+        if (isScrollGroup && groupItems.length) {
           scrollGroups.set(el, groupItems);
+        }
+      });
+
+      // Б) Целые ячейки календаря [data-whole="true"] — не разбиваются, чтобы сохранять сетку
+      const wholeTargets = Array.from(document.querySelectorAll('[data-whole="true"]'));
+
+      wholeTargets.forEach((el) => {
+        const baseDelay = parseFloat(el.dataset.delay || '0') * 1000;
+        const isScrollGroup = el.dataset.revealOnScroll === 'true';
+        const isHeartDay = el.classList.contains('heart-day');
+
+        el.style.opacity = '0';
+        const item = {
+          el,
+          isScrollGroup,
+          delay: baseDelay,
+          dur: 560,
+          startY: isHeartDay ? 12 : 10,
+          blur: 1.8,
+          scaleFrom: isHeartDay ? 0.78 : 0.94,
+          started: !isScrollGroup,
+          done: false,
+          activatedAt: undefined
+        };
+
+        allItems.push(item);
+
+        if (isScrollGroup) {
+          if (!scrollGroups.has(el)) scrollGroups.set(el, []);
+          scrollGroups.get(el).push(item);
         }
       });
 
@@ -723,17 +768,17 @@
       }
 
       /**
-       * Плавное появление сердца на 14 сентября (само сердце всегда в DOM и видно)
+       * Плавное «биение» сердца после появления календаря
        */
-      function animateHeart() {
+      function animateHeartBeat() {
         const heartSvg = document.getElementById('heartSvg');
         if (!heartSvg || reduceMotion || !heartSvg.animate) return;
 
         heartSvg.animate(
           [
-            { transform: 'translate(-50%, -50%) scale(0.7)', opacity: 0.6 },
-            { transform: 'translate(-50%, -50%) scale(1.12)', opacity: 1, offset: 0.65 },
-            { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 }
+            { transform: 'translate(-50%, -50%) scale(1)' },
+            { transform: 'translate(-50%, -50%) scale(1.12)', offset: 0.45 },
+            { transform: 'translate(-50%, -50%) scale(1)' }
           ],
           {
             duration: 650,
@@ -754,7 +799,7 @@
           });
         });
 
-        setTimeout(animateHeart, 1450);
+        setTimeout(animateHeartBeat, 1750);
         ensureLoopRunning();
       }
 
@@ -832,7 +877,7 @@
       function checkBlockVisible() {
         const rect = chocolateBlock.getBoundingClientRect();
         const vh = window.innerHeight || document.documentElement.clientHeight;
-        if (rect.top < vh * 0.9 && rect.bottom > 0) {
+        if (rect.top < vh * 0.92 && rect.bottom > 0) {
           activateScrollBlock();
           return true;
         }
@@ -853,7 +898,7 @@
                 }
               });
             },
-            { threshold: 0.1 }
+            { threshold: 0.08 }
           );
           observer.observe(chocolateBlock);
         }
