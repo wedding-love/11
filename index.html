@@ -3,27 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#140d12" />
+  <meta name="theme-color" content="#2b2a29" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Анастасия и Владимир — Приглашение на свадьбу</title>
+  <title>Анастасия & Владимир — 20.08.2026</title>
 
-  <!-- Шрифты с кириллицей -->
+  <!-- Шрифты с поддержкой кириллицы -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Montserrat:wght@300;400;500&family=Playfair+Display:wght@600;700&family=Prata&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Marck+Script&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      /* Палитра: глубокий сливово-винный + терракотово-янтарный + сливочный */
-      --bg-page: #140d12;
-      --bg-poster: #2a1723;
-      --accent-love: #d97a54;
-      --accent-glow: #f0a37e;
-      --text-cream: #f6efe6;
-      --text-muted: #d9cbbd;
-      --bottom-bg: #f6efe6;
-      --bottom-text: #2a1723;
+      /* Палитра референса: графит + тёплый серый свет + шампань-золото */
+      --bg-dark: #242322;
+      --bg-mid: #454341;
+      --bg-glow: #6b6864;
+      --gold: #f0dfc0;
+      --gold-soft: #e6d4b3;
+      --gold-dim: rgba(240, 223, 192, 0.72);
 
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -36,213 +34,163 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
+    html, body {
       height: 100%;
-      background: var(--bg-page);
-      overscroll-behavior-y: none;
+      background: #1c1b1a;
+      overscroll-behavior: none;
     }
 
     body {
       min-height: 100vh;
       min-height: 100dvh;
-      background: radial-gradient(circle at 50% 15%, #331e2b 0%, var(--bg-page) 72%);
-      font-family: 'Montserrat', sans-serif;
-      color: var(--text-cream);
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: calc(var(--safe-top) + 8px) 0 calc(var(--safe-bottom) + 12px);
+      justify-content: center;
+      align-items: stretch;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--gold);
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
       touch-action: manipulation;
-      -webkit-font-smoothing: antialiased;
     }
 
-    /* Компактная верхняя строка для мобильного */
-    .top-preview-text {
-      width: 100%;
-      max-width: 430px;
-      text-align: center;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 300;
-      font-size: clamp(13px, 3.6vw, 16px);
-      letter-spacing: 0.14em;
-      color: rgba(246, 239, 230, 0.72);
-      text-transform: uppercase;
-      padding: 4px 16px 10px;
-      flex-shrink: 0;
-    }
-
-    /* Основной постер — на мобильном занимает всю ширину */
-    .poster-card {
-      width: 100%;
-      max-width: 430px;
-      flex: 1 0 auto;
-      background: var(--bg-poster);
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.7);
+    /* Постер на весь экран телефона */
+    .poster {
       position: relative;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      min-height: 100dvh;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      border-radius: 2px;
-    }
-
-    /* Верхняя тёмная часть постера */
-    .poster-hero {
-      position: relative;
-      width: 100%;
-      flex: 1 1 auto;
-      min-height: clamp(470px, 68dvh, 610px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: clamp(24px, 5.5dvh, 38px) 16px 0;
-      overflow: hidden;
+      padding: calc(var(--safe-top) + 14px) 18px calc(var(--safe-bottom) + 16px);
       isolation: isolate;
-    }
 
-    /* Фоновый лес, перекрашенный в сливово-винные оттенки */
-    .foliage-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      z-index: -3;
-      filter: sepia(0.65) hue-rotate(295deg) saturate(1.35) brightness(0.54) contrast(1.12);
-      transform: scale(1.05);
-      pointer-events: none;
-    }
-
-    /* Виньетка и тёплое свечение в центре */
-    .poster-hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
+      /* Мягкий студийный градиент как на референсе */
       background:
-        radial-gradient(circle at 50% 42%, rgba(217, 122, 84, 0.16) 0%, transparent 56%),
-        linear-gradient(
-          180deg,
-          rgba(20, 13, 18, 0.52) 0%,
-          rgba(42, 23, 35, 0.20) 42%,
-          rgba(20, 13, 18, 0.72) 100%
-        );
-      z-index: -2;
-      pointer-events: none;
+        radial-gradient(ellipse 75% 58% at 42% 54%, var(--bg-glow) 0%, rgba(88, 85, 81, 0.75) 34%, rgba(54, 52, 50, 0.85) 66%, transparent 100%),
+        linear-gradient(180deg, #4e4c49 0%, #3c3a38 38%, #2e2d2b 72%, #232221 100%);
     }
 
-    /* Лёгкая текстура */
-    .poster-hero::after {
+    /* Лёгкое виньетирование по углам */
+    .poster::before {
       content: "";
       position: absolute;
       inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 0);
-      background-size: 16px 16px;
-      opacity: 0.35;
-      z-index: -1;
+      background: radial-gradient(circle at 50% 45%, transparent 48%, rgba(20, 19, 18, 0.55) 100%);
+      z-index: 1;
       pointer-events: none;
     }
 
-    /* Верхние строки */
-    .hero-top-text {
-      text-align: center;
-      margin-bottom: clamp(14px, 3dvh, 24px);
-      z-index: 2;
-      flex-shrink: 0;
-    }
-
-    .hero-top-text .inv-label {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 300;
-      font-size: clamp(11px, 3.2vw, 13px);
-      letter-spacing: 0.09em;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .hero-top-text .inv-date {
+    /* Верхняя навигационная строка */
+    .top-labels {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       font-family: 'Montserrat', sans-serif;
       font-weight: 400;
       font-size: clamp(10.5px, 3vw, 12px);
-      letter-spacing: 0.14em;
-      color: rgba(246, 239, 230, 0.85);
-    }
-
-    /* Блок LOVE + рукописные имена (пропорционально ширине карточки) */
-    .love-block {
-      position: relative;
-      width: 100%;
-      max-width: 340px;
-      text-align: center;
-      margin-bottom: clamp(38px, 7dvh, 56px);
-      z-index: 3;
-      flex-shrink: 0;
-      user-select: none;
-    }
-
-    .name-script-top {
-      position: absolute;
-      top: -32%;
-      left: 4%;
-      font-family: 'Caveat', cursive;
-      font-weight: 500;
-      font-size: clamp(28px, 8.8vw, 40px);
-      line-height: 1;
-      color: var(--text-cream);
-      transform: rotate(-6deg);
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
-      pointer-events: none;
-      z-index: 4;
-      animation: floatSoftTop 4.5s ease-in-out infinite;
-    }
-
-    .love-word {
-      font-family: 'Prata', 'Playfair Display', serif;
-      font-weight: 600;
-      font-size: clamp(66px, 21vw, 94px);
-      line-height: 0.9;
       letter-spacing: 0.03em;
-      color: var(--accent-love);
-      text-transform: uppercase;
-      text-shadow:
-        0 6px 24px rgba(0, 0, 0, 0.6),
-        0 0 20px rgba(217, 122, 84, 0.28);
-      display: inline-block;
-      cursor: pointer;
-    }
-
-    .name-script-bottom {
-      position: absolute;
-      bottom: -36%;
-      right: 5%;
-      font-family: 'Caveat', cursive;
-      font-weight: 500;
-      font-size: clamp(28px, 8.8vw, 40px);
-      line-height: 1;
-      color: var(--text-cream);
-      transform: rotate(-4deg);
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
-      pointer-events: none;
-      z-index: 4;
-      animation: floatSoftBottom 5s ease-in-out 0.7s infinite;
-    }
-
-    /* Область фото пары в нижней части постера */
-    .couple-photo-area {
-      position: relative;
-      width: 100%;
-      height: clamp(205px, 32dvh, 280px);
-      margin-top: auto;
-      z-index: 2;
+      color: var(--gold-dim);
+      padding: 2px 4px 0;
       flex-shrink: 0;
-      overflow: hidden;
     }
 
-    .couple-canvas-wrap {
+    .top-labels .label {
+      white-space: nowrap;
+    }
+
+    .top-labels .pill {
+      border: 1px solid rgba(240, 223, 192, 0.58);
+      border-radius: 999px;
+      padding: 4px 14px;
+      color: var(--gold);
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    /* Блок с именами и датой */
+    .header-block {
       position: relative;
+      z-index: 5;
       width: 100%;
+      margin-top: clamp(18px, 4.2dvh, 34px);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .name-line-1,
+    .name-line-2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      color: var(--gold);
+      text-transform: uppercase;
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+      margin: 0;
+    }
+
+    .name-line-1 {
+      font-size: clamp(42px, 12.6vw, 56px);
+      padding-right: 2px;
+    }
+
+    .name-line-2 {
+      font-size: clamp(42px, 12.6vw, 56px);
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 2px;
+      padding-right: 2px;
+    }
+
+    .amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 0.56em;
+      color: var(--gold-soft);
+      transform: translateY(-4px);
+      letter-spacing: 0;
+    }
+
+    .date {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: clamp(15px, 4.4vw, 18px);
+      letter-spacing: 0.02em;
+      color: var(--gold);
+      margin-top: clamp(10px, 2dvh, 16px);
+      padding-right: 4px;
+    }
+
+    /* Центральная/нижняя область с фото пары */
+    .photo-stage {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 300px;
+      margin-top: -8px;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .photo-canvas-wrap {
+      position: relative;
+      width: 112%;
+      max-width: 470px;
       height: 100%;
-      display: block;
+      min-height: 340px;
+      margin: 0 -6%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
     }
 
     #coupleCanvas,
@@ -251,242 +199,143 @@
       height: 100%;
       display: block;
       object-fit: cover;
-      object-position: center 42%;
+      object-position: center 36%;
     }
 
     #fallbackPhoto {
       display: none;
     }
 
-    /* Мягкий переход к нижнему блоку */
-    .hero-bottom-fade {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 48px;
-      background: linear-gradient(
-        to bottom,
-        rgba(20, 13, 18, 0) 0%,
-        rgba(20, 13, 18, 0.55) 65%,
-        rgba(20, 13, 18, 0.92) 100%
-      );
-      z-index: 4;
+    /* Нижняя подпись поверх фото */
+    .bottom-caption {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      text-align: left;
+      padding: 0 8px 2px;
+      margin-top: -18px;
+      flex-shrink: 0;
       pointer-events: none;
     }
 
-    /* Нижняя светлая секция */
-    .poster-bottom {
-      background: var(--bottom-bg);
-      color: var(--bottom-text);
-      padding: 22px 20px calc(24px + var(--safe-bottom) * 0.4);
-      text-align: center;
-      position: relative;
-      z-index: 5;
-      flex-shrink: 0;
+    .today-script {
+      font-family: 'Marck Script', 'Caveat', cursive;
+      font-weight: 400;
+      font-size: clamp(36px, 10.5vw, 46px);
+      line-height: 0.95;
+      color: var(--gold);
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.45);
+      margin-left: 16px;
+      display: block;
     }
 
-    .bottom-big-title {
-      font-family: 'Playfair Display', 'Prata', serif;
-      font-weight: 600;
-      font-size: clamp(19px, 5.4vw, 25px);
-      letter-spacing: 0.08em;
-      line-height: 1.22;
-      text-transform: uppercase;
-      color: var(--bottom-text);
-      margin-bottom: 10px;
-    }
-
-    .bottom-subtitle {
+    .forever-text {
+      display: block;
       font-family: 'Montserrat', sans-serif;
       font-weight: 400;
       font-size: clamp(11px, 3.1vw, 12.5px);
-      line-height: 1.6;
-      letter-spacing: 0.03em;
-      color: rgba(42, 23, 35, 0.78);
-      max-width: 310px;
-      margin: 0 auto 14px;
+      letter-spacing: 0.02em;
+      color: var(--gold-soft);
+      text-align: right;
+      margin-top: 2px;
+      padding-right: 18px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
     }
 
-    .details-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(42, 23, 35, 0.16);
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(13.5px, 3.8vw, 16px);
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--bottom-text);
-    }
-
-    .details-row .dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--accent-love);
-      flex-shrink: 0;
-    }
-
-    /* Частицы */
-    .particles {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-    }
-
-    .particle {
-      position: absolute;
-      border-radius: 50%;
-      background: var(--accent-glow);
-      opacity: 0.45;
-      filter: blur(0.5px);
-      will-change: transform, opacity;
-      animation: riseParticle linear infinite;
-    }
-
-    @keyframes riseParticle {
-      0% { transform: translateY(0) scale(0.8); opacity: 0; }
-      20% { opacity: 0.55; }
-      80% { opacity: 0.35; }
-      100% { transform: translateY(-240px) scale(1.25); opacity: 0; }
-    }
-
-    @keyframes floatSoftTop {
-      0%, 100% { transform: translateY(0) rotate(-6deg); }
-      50% { transform: translateY(-3px) rotate(-4.5deg); }
-    }
-
-    @keyframes floatSoftBottom {
-      0%, 100% { transform: translateY(0) rotate(-4deg); }
-      50% { transform: translateY(-3px) rotate(-2.5deg); }
-    }
-
-    /* Совсем узкие экраны (320–350px) */
+    /* Очень узкие экраны */
     @media (max-width: 350px) {
-      .poster-hero {
+      .poster {
         padding-left: 12px;
         padding-right: 12px;
       }
-      .couple-photo-area {
-        height: 195px;
+      .top-labels .pill {
+        padding: 3px 10px;
       }
-      .details-row {
-        gap: 7px;
+      .today-script {
+        margin-left: 8px;
       }
-    }
-
-    /* Планшеты/десктоп: аккуратная карточка по центру */
-    @media (min-width: 500px) {
-      body {
-        padding-top: 24px;
-        padding-bottom: 24px;
-      }
-      .poster-card {
-        border-radius: 6px;
+      .forever-text {
+        padding-right: 8px;
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .particle,
-      .name-script-top,
-      .name-script-bottom {
-        animation: none !important;
+    /* Высокие экраны: чуть больше воздуха */
+    @media (min-height: 800px) {
+      .header-block {
+        margin-top: 34px;
       }
     }
   </style>
 </head>
 <body>
 
-  <div class="top-preview-text">Долгожданная свадьба</div>
+  <main class="poster">
+    <!-- Верхние плашки -->
+    <nav class="top-labels" aria-label="Свадебные теги">
+      <span class="label">любовь</span>
+      <span class="label pill">свадьба</span>
+      <span class="label">счастье</span>
+    </nav>
 
-  <main class="poster-card">
-    <section class="poster-hero">
-      <!-- Фоновый лес (тонируется в сливово-винный) -->
-      <img
-        class="foliage-bg"
-        src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=900&q=85"
-        alt=""
-        aria-hidden="true"
-      />
-
-      <div class="particles" id="particles" aria-hidden="true"></div>
-
-      <div class="hero-top-text">
-        <p class="inv-label">Приглашение на свадьбу</p>
-        <p class="inv-date">20.08.2026</p>
-      </div>
-
-      <div class="love-block">
-        <span class="name-script-top">Анастасия</span>
-        <h1 class="love-word" id="loveWord">LOVE</h1>
-        <span class="name-script-bottom">Владимир</span>
-      </div>
-
-      <div class="couple-photo-area" id="photoArea">
-        <div class="couple-canvas-wrap" id="canvasWrap">
-          <canvas id="coupleCanvas"></canvas>
-          <img id="fallbackPhoto" src="Изображение 19.jpeg" alt="Анастасия и Владимир" />
-        </div>
-      </div>
-
-      <div class="hero-bottom-fade"></div>
-    </section>
-
-    <section class="poster-bottom">
-      <h2 class="bottom-big-title">
-        Долгожданное<br>событие
-      </h2>
-      <p class="bottom-subtitle">
-        С радостью и трепетом приглашаем вас разделить с нами самый счастливый день нашей жизни.
+    <!-- Имена и дата -->
+    <header class="header-block">
+      <h1 class="name-line-1">Анастасия</h1>
+      <p class="name-line-2">
+        <span class="amp">&amp;</span>
+        <span>Владимир</span>
       </p>
-      <div class="details-row">
-        <span>20.08.2026</span>
-        <span class="dot"></span>
-        <span>Анастасия &amp; Владимир</span>
+      <p class="date">20.08.2026</p>
+    </header>
+
+    <!-- Фото пары из Изображение 19.jpeg -->
+    <section class="photo-stage" aria-label="Фото пары">
+      <div class="photo-canvas-wrap" id="canvasWrap">
+        <canvas id="coupleCanvas"></canvas>
+        <img id="fallbackPhoto" src="Изображение 19.jpeg" alt="Анастасия и Владимир" />
       </div>
     </section>
+
+    <!-- Нижняя рукописная подпись -->
+    <footer class="bottom-caption">
+      <span class="today-script">сегодня</span>
+      <span class="forever-text">и навсегда вместе...</span>
+    </footer>
   </main>
 
   <script>
     (() => {
       const photoSrc = 'Изображение 19.jpeg';
       const canvas = document.getElementById('coupleCanvas');
-      const fallbackPhoto = document.getElementById('fallbackPhoto');
-      const canvasWrap = document.getElementById('canvasWrap');
+      const fallback = document.getElementById('fallbackPhoto');
+      const wrap = document.getElementById('canvasWrap');
       const ctx = canvas.getContext('2d');
 
-      let sourceImg = new Image();
-      let imgLoaded = false;
-      let imgFailed = false;
+      const img = new Image();
+      let loaded = false;
+      let failed = false;
 
-      sourceImg.onload = () => {
-        imgLoaded = true;
-        renderCoupleCanvas();
+      img.onload = () => {
+        loaded = true;
+        drawMonochromeCouple();
       };
 
-      sourceImg.onerror = () => {
-        imgFailed = true;
+      img.onerror = () => {
+        failed = true;
         canvas.style.display = 'none';
-        fallbackPhoto.style.display = 'block';
+        fallback.style.display = 'block';
+        fallback.style.filter = 'grayscale(1) contrast(1.18) brightness(0.88)';
       };
 
-      sourceImg.src = photoSrc;
+      img.src = photoSrc;
 
       /**
-       * Отрисовка фото пары из скриншота Изображение 19.jpeg:
-       * - Автоматический ретина-размер под ширину телефона (DPR)
-       * - Режим cover (без искажений пропорций на любом экране)
-       * - Мягкое растворение краёв прямо внутри Canvas (100% кроссбраузерно на iOS/Android)
+       * Вырезает пару из Изображение 19.jpeg, переводит в монохром (ч/б)
+       * и растворяет края в серый фон постера.
        */
-      function renderCoupleCanvas() {
-        if (!imgLoaded || imgFailed) return;
+      function drawMonochromeCouple() {
+        if (!loaded || failed) return;
 
-        const rect = canvasWrap.getBoundingClientRect();
+        const rect = wrap.getBoundingClientRect();
         const cssW = Math.max(1, Math.round(rect.width));
         const cssH = Math.max(1, Math.round(rect.height));
         const dpr = Math.min(window.devicePixelRatio || 1, 3);
@@ -497,120 +346,95 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, cssW, cssH);
 
-        const sw = sourceImg.naturalWidth;
-        const sh = sourceImg.naturalHeight;
+        const sw = img.naturalWidth;
+        const sh = img.naturalHeight;
 
-        // Координаты пары внутри Изображение 19.jpeg (доли исходника)
-        const cropX = sw * 0.20;
-        const cropY = sh * 0.315;
-        const cropW = sw * 0.62;
-        const cropH = sh * 0.425;
+        // Точная область с парой внутри Изображение 19.jpeg (без чёрной зубчатой рамки и полей)
+        const cropX = sw * 0.205;
+        const cropY = sh * 0.345;
+        const cropW = sw * 0.615;
+        const cropH = sh * 0.325;
 
-        // Вычисляем cover-масштаб, чтобы сохранить пропорции без растяжения
         const scale = Math.max(cssW / cropW, cssH / cropH);
         const drawW = cropW * scale;
         const drawH = cropH * scale;
-        const offsetX = (cssW - drawW) / 2;
-        const offsetY = (cssH - drawH) * 0.45; // чуть выше центра, акцент на лицах
 
+        const offsetX = (cssW - drawW) * 0.5;
+        const offsetY = (cssH - drawH) * 0.28;
+
+        // Рисуем кадрированное фото
         ctx.drawImage(
-          sourceImg,
+          img,
           cropX, cropY, cropW, cropH,
           offsetX, offsetY, drawW, drawH
         );
 
-        // Тёплая тонировка под палитру постера
-        ctx.globalCompositeOperation = 'soft-light';
-        const tint = ctx.createLinearGradient(0, 0, 0, cssH);
-        tint.addColorStop(0, 'rgba(120, 65, 95, 0.34)');
-        tint.addColorStop(1, 'rgba(217, 122, 84, 0.26)');
-        ctx.fillStyle = tint;
-        ctx.fillRect(0, 0, cssW, cssH);
+        // Переводим в ч/б монохром и тонируем под графит референса
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const data = imageData.data;
 
-        // Мягкое растворение верхнего и боковых краёв фото в фон постера
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+
+          // Натуральная яркость ч/б (luma)
+          let gray = 0.299 * r + 0.587 * g + 0.114 * b;
+
+          // Контраст под студийный портрет
+          gray = (gray - 128) * 1.24 + 118;
+
+          // Мягкая приглушённость и тёплый графитовый подтон
+          const v = Math.max(0, Math.min(255, gray));
+          data[i]     = Math.min(255, v * 1.02 + 6);
+          data[i + 1] = Math.min(255, v * 0.98 + 3);
+          data[i + 2] = Math.min(255, v * 0.92);
+        }
+
+        ctx.putImageData(imageData, 0, 0);
+
+        // Растворяем края в фон постера (мягкая маска)
         ctx.globalCompositeOperation = 'destination-in';
-        const maskGrad = ctx.createRadialGradient(
-          cssW * 0.5, cssH * 0.56, cssH * 0.12,
-          cssW * 0.5, cssH * 0.52, Math.max(cssW * 0.64, cssH * 0.86)
+
+        // Основная радиальная маска (убирает прямоугольные границы и фон кафе)
+        const cx = cssW * 0.50;
+        const cy = cssH * 0.56;
+        const rad = ctx.createRadialGradient(
+          cx, cy, Math.min(cssW, cssH) * 0.16,
+          cx, cy, Math.max(cssW, cssH) * 0.68
         );
-        maskGrad.addColorStop(0, 'rgba(0,0,0,1)');
-        maskGrad.addColorStop(0.62, 'rgba(0,0,0,0.96)');
-        maskGrad.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = maskGrad;
+        rad.addColorStop(0, 'rgba(0,0,0,1)');
+        rad.addColorStop(0.58, 'rgba(0,0,0,0.96)');
+        rad.addColorStop(0.82, 'rgba(0,0,0,0.55)');
+        rad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = rad;
         ctx.fillRect(0, 0, cssW, cssH);
 
-        // Дополнительное растворение самого верха фото
-        const topFade = ctx.createLinearGradient(0, 0, 0, cssH * 0.28);
-        topFade.addColorStop(0, 'rgba(0,0,0,0)');
-        topFade.addColorStop(1, 'rgba(0,0,0,1)');
-        ctx.fillStyle = topFade;
-        ctx.fillRect(0, 0, cssW, cssH * 0.28);
+        // Верхнее плавное растворение
+        const topGrad = ctx.createLinearGradient(0, 0, 0, cssH * 0.34);
+        topGrad.addColorStop(0, 'rgba(0,0,0,0)');
+        topGrad.addColorStop(0.55, 'rgba(0,0,0,0.45)');
+        topGrad.addColorStop(1, 'rgba(0,0,0,1)');
+        ctx.fillStyle = topGrad;
+        ctx.fillRect(0, 0, cssW, cssH * 0.34);
+
+        // Нижнее растворение в глубокий графит
+        const botGrad = ctx.createLinearGradient(0, cssH * 0.72, 0, cssH);
+        botGrad.addColorStop(0, 'rgba(0,0,0,1)');
+        botGrad.addColorStop(0.65, 'rgba(0,0,0,0.65)');
+        botGrad.addColorStop(1, 'rgba(0,0,0,0.08)');
+        ctx.fillStyle = botGrad;
+        ctx.fillRect(0, cssH * 0.72, cssW, cssH * 0.28);
 
         ctx.globalCompositeOperation = 'source-over';
       }
 
-      // Пересчёт при повороте экрана / ресайзе / смене адресной строки в мобильном браузере
       if ('ResizeObserver' in window) {
-        new ResizeObserver(renderCoupleCanvas).observe(canvasWrap);
+        new ResizeObserver(drawMonochromeCouple).observe(wrap);
       }
-      window.addEventListener('resize', renderCoupleCanvas);
+      window.addEventListener('resize', drawMonochromeCouple);
       window.addEventListener('orientationchange', () => {
-        setTimeout(renderCoupleCanvas, 160);
-      });
-
-      /**
-       * Фоновые частицы
-       */
-      const particlesContainer = document.getElementById('particles');
-      const particleCount = window.innerWidth < 380 ? 11 : 15;
-
-      function spawnParticle(xPercent = null) {
-        const p = document.createElement('span');
-        p.className = 'particle';
-        p.style.left = xPercent !== null ? `${xPercent}%` : `${Math.random() * 100}%`;
-        p.style.bottom = `${10 + Math.random() * 38}%`;
-        const size = 2 + Math.random() * 3.6;
-        p.style.width = `${size}px`;
-        p.style.height = `${size}px`;
-        p.style.animationDuration = `${5 + Math.random() * 6}s`;
-        p.style.animationDelay = `${Math.random() * 5}s`;
-        particlesContainer.appendChild(p);
-        return p;
-      }
-
-      for (let i = 0; i < particleCount; i++) {
-        spawnParticle();
-      }
-
-      /**
-       * Тап по слову LOVE: пульсация + тактильный отклик + всплеск частиц
-       */
-      const loveWord = document.getElementById('loveWord');
-
-      loveWord.addEventListener('pointerdown', () => {
-        if ('vibrate' in navigator) {
-          try { navigator.vibrate(12); } catch (e) {}
-        }
-
-        if (loveWord.animate) {
-          loveWord.animate(
-            [
-              { transform: 'scale(1)' },
-              { transform: 'scale(1.07)' },
-              { transform: 'scale(1)' }
-            ],
-            { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
-          );
-        }
-
-        // Всплеск нескольких частиц рядом с центром
-        for (let i = 0; i < 4; i++) {
-          const burst = spawnParticle(35 + Math.random() * 30);
-          burst.style.bottom = '48%';
-          burst.style.animationDuration = '2.6s';
-          burst.style.animationDelay = '0s';
-          setTimeout(() => burst.remove(), 2800);
-        }
+        setTimeout(drawMonochromeCouple, 160);
       });
     })();
   </script>
