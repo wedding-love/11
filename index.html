@@ -18,7 +18,6 @@
       /* Палитра: шоколад + сливочное масло #f2e8c9 */
       --chocolate-bg: #3b2114;
       --chocolate-deep: #28140a;
-      --location-bg: #2b160b;
       --butter: #f2e8c9;
       --butter-soft: rgba(242, 232, 201, 0.92);
       --page-bg: #180d07;
@@ -276,26 +275,20 @@
       overflow: visible;
     }
 
-    /* «Сентябрь 2027» вместе в одну строку */
+    /* «Сентябрь 2027» по центру, без полоски */
     .calendar-header {
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: center;
+      text-align: center;
       font-family: var(--font-body);
       font-weight: 600;
       font-size: clamp(12.5px, 3.5vw, 15px);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--butter);
-      margin-bottom: clamp(12px, 3.2vw, 18px);
+      margin-bottom: clamp(14px, 3.4vw, 20px);
       white-space: nowrap;
-    }
-
-    .calendar-header::after {
-      content: "";
-      flex: 1 1 auto;
-      height: 1px;
-      background: rgba(242, 232, 201, 0.42);
     }
 
     .calendar-weekdays,
@@ -379,89 +372,83 @@
       transform: translateY(-1px);
     }
 
-    /* ================= БЛОК ЛОКАЦИИ (НЕОБЫЧНАЯ КОМПОЗИЦИЯ) ================= */
+    /* ================= БЛОК ЛОКАЦИИ (ФОН СЛИВОЧНОЕ МАСЛО) ================= */
     .location-block {
       position: relative;
       width: 100%;
-      background: var(--location-bg);
-      color: var(--butter);
-      padding: 34px 20px 42px;
+      background: var(--butter);
+      color: var(--chocolate-bg);
+      padding: 34px 20px 44px;
       overflow: hidden;
       flex-shrink: 0;
       isolation: isolate;
-      border-top: 1px solid rgba(242, 232, 201, 0.14);
     }
 
-    /* Крупное «призрачное» слово на фоне контуром */
-    .loc-ghost {
+    /* Тонкая декоративная дуга на фоне */
+    .loc-arc-decor {
       position: absolute;
-      top: 18px;
-      left: -8px;
-      font-family: var(--font-heading);
-      font-style: italic;
-      font-weight: 700;
-      font-size: clamp(84px, 26vw, 150px);
-      line-height: 1;
-      letter-spacing: 0.02em;
-      color: transparent;
-      -webkit-text-stroke: 1px rgba(242, 232, 201, 0.13);
+      left: 50%;
+      top: 120px;
+      width: 92%;
+      height: 280px;
+      transform: translateX(-50%);
+      border: 1px solid rgba(59, 33, 20, 0.18);
+      border-radius: 999px 999px 0 0;
       pointer-events: none;
-      user-select: none;
       z-index: 0;
-      white-space: nowrap;
-    }
-
-    .loc-header {
-      position: relative;
-      z-index: 3;
-      margin-bottom: 10px;
-    }
-
-    .loc-eyebrow {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-weight: 600;
-      font-size: clamp(10.5px, 3vw, 12px);
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--butter-soft);
-      margin-bottom: 6px;
     }
 
     .loc-heading {
+      position: relative;
+      z-index: 3;
       font-family: var(--font-heading);
       font-weight: 700;
       font-size: clamp(30px, 9vw, 46px);
       line-height: 0.94;
       letter-spacing: 0.015em;
       text-transform: uppercase;
-      color: var(--butter);
-      text-align: left;
+      color: var(--chocolate-bg);
+      text-align: center;
+      margin-bottom: 24px;
     }
 
-    /* Коллаж с двойной аркой и билетом */
+    /* Необычная композиция: арка + контурная арка + шоколадный билет */
     .loc-collage {
       position: relative;
       z-index: 2;
       width: 100%;
-      padding-top: 14px;
-      min-height: 320px;
+      padding-top: 8px;
+      min-height: 350px;
     }
 
-    /* Фото в форме высокой арки */
+    /* Контурная арка со смещением */
+    .loc-arch-back {
+      position: absolute;
+      top: 16px;
+      left: 10px;
+      width: 70%;
+      max-width: 265px;
+      aspect-ratio: 3 / 4.15;
+      border-radius: 999px 999px 26px 26px;
+      border: 1.6px solid var(--chocolate-bg);
+      transform: rotate(4.2deg);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Фото Изображение 21.jpeg в форме высокой арки */
     .loc-arch {
       position: relative;
       z-index: 2;
       width: 72%;
       max-width: 275px;
       aspect-ratio: 3 / 4.15;
-      margin-left: auto;
-      margin-right: 10px;
-      border-radius: 999px 999px 24px 24px;
+      margin-left: 16px;
+      border-radius: 999px 999px 26px 26px;
       overflow: hidden;
-      transform: rotate(3.2deg);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
-      background: #1f120a;
+      transform: rotate(-3.4deg);
+      box-shadow: 0 20px 38px rgba(59, 33, 20, 0.26);
+      background: #2a160b;
     }
 
     .loc-arch img {
@@ -472,82 +459,31 @@
       display: block;
     }
 
-    /* Вторая контурная арка со смещением */
-    .loc-arch-back {
-      position: absolute;
-      top: 26px;
-      left: 8px;
-      width: 72%;
-      max-width: 275px;
-      aspect-ratio: 3 / 4.15;
-      border-radius: 999px 999px 24px 24px;
-      border: 1.5px solid rgba(242, 232, 201, 0.85);
-      transform: rotate(-4.5deg);
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    /* Круглая печать-штамп */
-    .loc-badge {
-      position: absolute;
-      top: 4px;
-      left: 14px;
-      z-index: 5;
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: var(--butter);
-      color: var(--chocolate-bg);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transform: rotate(-12deg);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
-      border: 2px solid var(--location-bg);
-      line-height: 1;
-      user-select: none;
-    }
-
-    .loc-badge span {
-      font-family: var(--font-heading);
-      font-weight: 700;
-      font-size: 25px;
-    }
-
-    .loc-badge small {
-      font-family: var(--font-body);
-      font-weight: 600;
-      font-size: 9.5px;
-      letter-spacing: 0.12em;
-      margin-top: 2px;
-    }
-
-    /* Карточка-билет с вырезами, наложенная на арку */
+    /* Шоколадная карточка-билет, наложенная на арку */
     .loc-card {
       position: relative;
       z-index: 6;
-      width: 90%;
-      max-width: 330px;
-      margin: -36px 0 0 2px;
-      padding: 18px 18px 16px;
-      background: var(--butter);
-      color: var(--chocolate-bg);
-      border-radius: 4px 20px 20px 20px;
-      transform: rotate(-1.4deg);
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.42);
+      width: 88%;
+      max-width: 320px;
+      margin: -46px 0 0 auto;
+      padding: 20px 20px 18px;
+      background: var(--chocolate-bg);
+      color: var(--butter);
+      border-radius: 22px 6px 22px 22px;
+      transform: rotate(1.8deg);
+      box-shadow: 0 16px 32px rgba(40, 20, 10, 0.32);
     }
 
-    /* Боковые вырезы билета */
+    /* Боковые вырезы билета цвета сливочного фона */
     .loc-card::before,
     .loc-card::after {
       content: "";
       position: absolute;
-      top: 52%;
+      top: 50%;
       width: 16px;
       height: 16px;
       border-radius: 50%;
-      background: var(--location-bg);
+      background: var(--butter);
       transform: translateY(-50%);
     }
 
@@ -557,70 +493,19 @@
     .loc-venue {
       font-family: var(--font-heading);
       font-weight: 700;
-      font-size: clamp(19px, 5.4vw, 24px);
+      font-size: clamp(21px, 5.8vw, 26px);
       line-height: 1.08;
-      letter-spacing: 0.01em;
-      color: var(--chocolate-bg);
-      margin-bottom: 6px;
+      letter-spacing: 0.015em;
+      color: var(--butter);
+      margin-bottom: 8px;
     }
 
     .loc-address {
       font-family: var(--font-body);
       font-weight: 400;
       font-size: clamp(11.5px, 3.2vw, 13px);
-      line-height: 1.45;
-      color: rgba(59, 33, 20, 0.86);
-      margin-bottom: 10px;
-    }
-
-    .loc-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px 10px;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(59, 33, 20, 0.32);
-      font-family: var(--font-body);
-      font-weight: 600;
-      font-size: clamp(10px, 2.9vw, 11.5px);
-      letter-spacing: 0.02em;
-      color: var(--chocolate-bg);
-      margin-bottom: 10px;
-    }
-
-    .loc-dot {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--chocolate-bg);
-      opacity: 0.6;
-      display: inline-block;
-    }
-
-    .loc-coords {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border: 1px solid rgba(59, 33, 20, 0.48);
-      border-radius: 999px;
-      font-family: var(--font-body);
-      font-weight: 600;
-      font-size: clamp(10px, 2.8vw, 11.5px);
-      letter-spacing: 0.04em;
-      color: var(--chocolate-bg);
-      white-space: nowrap;
-    }
-
-    .loc-coords svg {
-      width: 13px;
-      height: 13px;
-      flex-shrink: 0;
-      fill: none;
-      stroke: var(--chocolate-bg);
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      line-height: 1.5;
+      color: var(--butter-soft);
     }
 
     /* Символы для JS-анимации */
@@ -668,16 +553,13 @@
         width: 26px;
         height: 26px;
       }
-      .loc-badge {
-        width: 58px;
-        height: 58px;
-      }
-      .loc-badge span {
-        font-size: 21px;
+      .loc-arch,
+      .loc-arch-back {
+        width: 74%;
       }
       .loc-card {
-        padding: 15px 14px 14px;
-        width: 94%;
+        width: 93%;
+        padding: 16px 15px 15px;
       }
     }
 
@@ -693,7 +575,7 @@
       }
     }
 
-    /* Планшеты и десктоп: две колонки, справа прокручиваемая лента блоков */
+    /* Планшеты и десктоп */
     @media (min-width: 860px) {
       body {
         align-items: center;
@@ -783,19 +665,24 @@
       }
 
       .location-block {
-        padding-top: 36px;
-        padding-bottom: 38px;
+        padding-top: 38px;
+        padding-bottom: 42px;
+      }
+
+      .loc-heading {
+        font-size: clamp(34px, 4vw, 46px);
       }
 
       .loc-arch,
       .loc-arch-back {
-        width: 66%;
-        max-width: 250px;
+        width: 64%;
+        max-width: 240px;
       }
 
       .loc-card {
-        width: 86%;
-        max-width: 310px;
+        width: 82%;
+        max-width: 295px;
+        margin-top: -42px;
       }
     }
 
@@ -860,7 +747,7 @@
           Этот день станет началом нашей новой истории. Мы будем искренне счастливы, если вы будете рядом — разделите с нами радость, улыбки и самые тёплые воспоминания!
         </p>
 
-        <!-- Календарь: строго 7 колонок в ряд, месяц и год вместе -->
+        <!-- Календарь: Сентябрь 2027 по центру, без полоски, 7 колонок в ряд -->
         <div class="calendar" aria-label="Календарь: сентябрь 2027">
           <div class="calendar-header">
             <span data-anim="calMonth" data-delay="0.86" data-reveal-on-scroll="true">Сентябрь 2027</span>
@@ -895,14 +782,13 @@
         </div>
       </section>
 
-      <!-- ================= НОВЫЙ БЛОК ЛОКАЦИИ ================= -->
-      <section class="location-block" id="locationBlock" data-scroll-block aria-label="Локация">
-        <div class="loc-ghost" aria-hidden="true">МЕСТО</div>
+      <!-- ================= БЛОК ЛОКАЦИИ (СЛИВОЧНЫЙ ФОН) ================= -->
+      <section class="location-block" id="locationBlock" data-scroll-block aria-label="Где мы встретимся">
+        <div class="loc-arc-decor" aria-hidden="true"></div>
 
-        <div class="loc-header">
-          <span class="loc-eyebrow" data-anim="locEyebrow" data-delay="0.05" data-reveal-on-scroll="true">локация</span>
-          <h2 class="loc-heading" data-anim="locHeading" data-delay="0.22" data-reveal-on-scroll="true">Где мы<br>встретимся</h2>
-        </div>
+        <h2 class="loc-heading" data-anim="locHeading" data-delay="0.08" data-reveal-on-scroll="true">
+          Где мы<br>встретимся
+        </h2>
 
         <div class="loc-collage">
           <div class="loc-arch-back" id="locArchBack" aria-hidden="true"></div>
@@ -911,37 +797,18 @@
             <img
               id="locPhoto"
               src="Изображение 21.jpeg"
-              alt="Локация свадьбы Евы и Марка"
+              alt="Место встречи Евы и Марка"
               decoding="async"
             />
           </div>
 
-          <div class="loc-badge" id="locBadge" aria-hidden="true">
-            <span>14</span>
-            <small>09 · 27</small>
-          </div>
-
           <div class="loc-card" id="locCard">
-            <h3 class="loc-venue" data-anim="locVenue" data-delay="0.55" data-reveal-on-scroll="true">
+            <h3 class="loc-venue" data-anim="locVenue" data-delay="0.52" data-reveal-on-scroll="true">
               Загородный клуб «Лесная усадьба»
             </h3>
-            <p class="loc-address" data-anim="locAddress" data-delay="0.78" data-reveal-on-scroll="true">
+            <p class="loc-address" data-anim="locAddress" data-delay="0.82" data-reveal-on-scroll="true">
               Московская область, деревня Сосновка, улица Парковая, 12
             </p>
-
-            <div class="loc-meta">
-              <span data-whole="true" data-delay="1.0" data-reveal-on-scroll="true">Сбор гостей 15:30</span>
-              <span class="loc-dot" aria-hidden="true"></span>
-              <span data-whole="true" data-delay="1.08" data-reveal-on-scroll="true">Церемония 16:00</span>
-            </div>
-
-            <div class="loc-coords" data-whole="true" data-delay="1.2" data-reveal-on-scroll="true">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z" />
-                <circle cx="12" cy="10" r="2.6" />
-              </svg>
-              <span>55.7512° N · 37.6184° E</span>
-            </div>
           </div>
         </div>
       </section>
@@ -998,7 +865,6 @@
           } else if (node.nodeType === Node.ELEMENT_NODE) {
             if (node.tagName === 'BR') return;
             if (node.classList && node.classList.contains('heart-svg')) return;
-            if (node.classList && node.classList.contains('loc-coords')) return;
 
             const extraClass = node.classList
               ? Array.from(node.classList).join(' ')
@@ -1012,7 +878,7 @@
       }
 
       /**
-       * 2. Сбор анимируемых элементов и привязка к scroll-блокам
+       * 2. Сбор анимируемых элементов
        */
       const allItems = [];
       const blockItems = new Map();
@@ -1025,7 +891,6 @@
         }
       }
 
-      // Побуквенные/пословные блоки
       const charTargets = Array.from(document.querySelectorAll('[data-anim]'));
 
       charTargets.forEach((el) => {
@@ -1042,7 +907,6 @@
           blockHeading:   { stagger: 24, dur: 680, y: 18, blur: 3,   scaleFrom: 0.94 },
           blockParagraph: { stagger: 7,  dur: 460, y: 8,  blur: 1,   scaleFrom: 0.98 },
           calMonth:       { stagger: 16, dur: 520, y: 8,  blur: 1.4, scaleFrom: 0.96 },
-          locEyebrow:     { stagger: 18, dur: 500, y: 8,  blur: 1.2, scaleFrom: 0.96 },
           locHeading:     { stagger: 26, dur: 680, y: 18, blur: 3,   scaleFrom: 0.94 },
           locVenue:       { stagger: 18, dur: 560, y: 10, blur: 1.6, scaleFrom: 0.96 },
           locAddress:     { stagger: 7,  dur: 440, y: 7,  blur: 1,   scaleFrom: 0.98 }
@@ -1070,7 +934,6 @@
         });
       });
 
-      // Целые ячейки (календарь, время, координаты) — не разбиваются
       const wholeTargets = Array.from(document.querySelectorAll('[data-whole="true"]'));
 
       wholeTargets.forEach((el) => {
@@ -1094,15 +957,14 @@
       });
 
       /**
-       * 3. Визуальные элементы локации (арка, фон-арка, штамп, билет)
+       * 3. Визуальные элементы локации (арка, контурная арка, карточка-билет)
        */
       const locArch = document.getElementById('locArch');
       const locArchBack = document.getElementById('locArchBack');
-      const locBadge = document.getElementById('locBadge');
       const locCard = document.getElementById('locCard');
       const locationBlock = document.getElementById('locationBlock');
 
-      const locVisuals = [locArchBack, locArch, locBadge, locCard].filter(Boolean);
+      const locVisuals = [locArchBack, locArch, locCard].filter(Boolean);
 
       if (!reduceMotion) {
         locVisuals.forEach((el) => { el.style.opacity = '0'; });
@@ -1115,17 +977,15 @@
         }
 
         const baseTransform = {
-          [locArchBack]: 'rotate(-4.5deg)',
-          [locArch]: 'rotate(3.2deg)',
-          [locBadge]: 'rotate(-12deg)',
-          [locCard]: 'rotate(-1.4deg)'
+          [locArchBack]: 'rotate(4.2deg)',
+          [locArch]: 'rotate(-3.4deg)',
+          [locCard]: 'rotate(1.8deg)'
         };
 
         const anims = [
           { el: locArchBack, delay: 60,  fromY: 22, fromScale: 0.94 },
-          { el: locArch,     delay: 140, fromY: 26, fromScale: 0.92 },
-          { el: locBadge,    delay: 520, fromY: 0,  fromScale: 0.6 },
-          { el: locCard,     delay: 420, fromY: 24, fromScale: 0.95 }
+          { el: locArch,     delay: 150, fromY: 26, fromScale: 0.92 },
+          { el: locCard,     delay: 430, fromY: 24, fromScale: 0.95 }
         ];
 
         anims.forEach(({ el, delay, fromY, fromScale }) => {
@@ -1147,7 +1007,7 @@
       }
 
       /**
-       * 4. Плавное биение сердца в календаре
+       * 4. Биение сердца в календаре
        */
       function animateHeartBeat() {
         const heartSvg = document.getElementById('heartSvg');
@@ -1331,7 +1191,7 @@
         });
       }, { passive: true });
 
-      // Резервный фон, если файлы не найдены
+      // Резервные состояния, если файлы не найдены
       const bgPhoto = document.getElementById('bgPhoto');
       bgPhoto.addEventListener('error', () => {
         document.getElementById('poster').style.background =
