@@ -68,11 +68,11 @@
       left: 0;
       right: 0;
       z-index: 1000;
-      background: linear-gradient(180deg, #201008 0%, var(--chocolate-deep) 100%);
-      border-bottom: 1px solid rgba(242, 232, 201, 0.28);
+      background: var(--butter);
+      border-bottom: 1px solid rgba(59, 33, 20, 0.26);
       padding-top: var(--safe-top);
       overflow: hidden;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 3px 12px rgba(40, 20, 10, 0.22);
       pointer-events: none;
     }
 
@@ -80,7 +80,11 @@
       display: flex;
       width: max-content;
       will-change: transform;
-      animation: ribbonScroll 24s linear infinite;
+    }
+
+    .ribbon-half {
+      display: flex;
+      flex-shrink: 0;
     }
 
     .ribbon-group {
@@ -88,30 +92,21 @@
       align-items: center;
       flex-shrink: 0;
       gap: 10px;
-      padding: 7px 10px;
+      padding: 8px 12px;
       font-family: var(--font-body);
-      font-weight: 500;
+      font-weight: 600;
       font-size: clamp(10px, 2.7vw, 12px);
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--butter);
+      color: var(--chocolate-bg);
       white-space: nowrap;
     }
 
     .ribbon-dot {
-      color: var(--butter-soft);
-      opacity: 0.85;
-      font-size: 0.9em;
+      color: var(--chocolate-bg);
+      opacity: 0.62;
+      font-size: 0.95em;
       line-height: 1;
-    }
-
-    @keyframes ribbonScroll {
-      0% {
-        transform: translateX(0);
-      }
-      100% {
-        transform: translateX(-50%);
-      }
     }
 
     .invitation-shell {
@@ -140,7 +135,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      padding: 48px 18px 20px;
+      padding: 50px 18px 20px;
       isolation: isolate;
       background: #18100b;
       flex-shrink: 0;
@@ -380,7 +375,6 @@
       transform-origin: center center;
     }
 
-    /* Постоянная пульсация сердца (двойной удар) */
     .chocolate-block.is-active .heart-day .heart-svg {
       animation: heartPulse 1.75s ease-in-out infinite;
     }
@@ -435,6 +429,7 @@
       isolation: isolate;
     }
 
+    /* Заголовок вправо, цвет шоколадный как фон шоколадного блока */
     .loc-heading {
       position: relative;
       z-index: 3;
@@ -444,7 +439,7 @@
       line-height: 0.94;
       letter-spacing: 0.015em;
       text-transform: uppercase;
-      color: var(--chocolate-bg);
+      color: #3b2114;
       text-align: right;
       margin-bottom: 18px;
       padding-right: 4px;
@@ -733,13 +728,13 @@
       border-radius: 1px;
     }
 
-    /* ================= БЛОК ПРОГРАММЫ (ЗМЕЙКА) ================= */
+    /* ================= БЛОК ПРОГРАММЫ (КОМПАКТНАЯ ЗМЕЙКА) ================= */
     .program-block {
       position: relative;
       width: 100%;
       background: var(--chocolate-bg);
       color: var(--butter);
-      padding: 30px 22px 44px;
+      padding: 26px 22px 34px;
       overflow: hidden;
       flex-shrink: 0;
       isolation: isolate;
@@ -756,7 +751,7 @@
       text-transform: uppercase;
       color: var(--butter);
       text-align: left;
-      margin-bottom: 26px;
+      margin-bottom: 18px;
     }
 
     .program-timeline {
@@ -764,7 +759,8 @@
       width: 100%;
       max-width: 380px;
       margin: 0;
-      aspect-ratio: 320 / 480;
+      aspect-ratio: 320 / 380;
+      overflow: visible;
     }
 
     .program-svg {
@@ -786,7 +782,7 @@
       vector-effect: non-scaling-stroke;
       stroke-dasharray: 1;
       stroke-dashoffset: 1;
-      transition: stroke-dashoffset 3.6s cubic-bezier(0.33, 1, 0.68, 1);
+      transition: stroke-dashoffset 3.4s cubic-bezier(0.33, 1, 0.68, 1);
     }
 
     .program-block.is-active .program-path {
@@ -815,8 +811,8 @@
       transform: translateY(-100%);
       font-family: var(--font-heading);
       font-weight: 700;
-      font-size: clamp(14px, 4vw, 18px);
-      line-height: 1.15;
+      font-size: clamp(16px, 4.6vw, 20px);
+      line-height: 1.08;
       letter-spacing: 0.01em;
       color: var(--butter);
       white-space: nowrap;
@@ -824,12 +820,17 @@
     }
 
     .program-label-left {
-      left: 16%;
+      left: 12%;
       text-align: left;
     }
 
     .program-label-right {
-      right: 16%;
+      right: 12%;
+      text-align: right;
+    }
+
+    .program-label-last {
+      right: 10%;
       text-align: right;
     }
 
@@ -868,7 +869,7 @@
         padding: 26px 10px 36px;
       }
       .program-block {
-        padding: 24px 14px 34px;
+        padding: 20px 14px 30px;
       }
       .names-single {
         font-size: clamp(26px, 10vw, 34px);
@@ -906,13 +907,16 @@
         font-size: clamp(26px, 8.2vw, 34px);
       }
       .program-label {
-        font-size: clamp(12.5px, 3.8vw, 15px);
+        font-size: clamp(14px, 4.2vw, 17px);
       }
       .program-label-left {
-        left: 12%;
+        left: 10%;
       }
       .program-label-right {
-        right: 12%;
+        right: 10%;
+      }
+      .program-label-last {
+        right: 8%;
       }
     }
 
@@ -1052,12 +1056,13 @@
       }
 
       .program-block {
-        padding-top: 38px;
-        padding-bottom: 48px;
+        padding-top: 32px;
+        padding-bottom: 38px;
       }
 
       .program-heading {
         font-size: clamp(34px, 4vw, 48px);
+        margin-bottom: 20px;
       }
 
       .program-timeline {
@@ -1065,7 +1070,7 @@
       }
 
       .program-label {
-        font-size: clamp(15px, 1.8vw, 18px);
+        font-size: clamp(18px, 2vw, 22px);
       }
     }
 
@@ -1081,12 +1086,6 @@
       html {
         scroll-behavior: auto;
       }
-      .ribbon-track {
-        animation: none;
-      }
-      .chocolate-block.is-active .heart-day .heart-svg {
-        animation: none;
-      }
       .program-path {
         stroke-dashoffset: 0 !important;
         transition: none !important;
@@ -1101,22 +1100,17 @@
 </head>
 <body>
 
-  <!-- ================= ВЕРХНЯЯ БЕСКОНЕЧНАЯ ЛЕНТА ================= -->
+  <!-- ================= ВЕРХНЯЯ БЕСКОНЕЧНАЯ ЛЕНТА (СЛИВОЧНАЯ) ================= -->
   <div class="top-ribbon" aria-hidden="true">
-    <div class="ribbon-track">
-      <div class="ribbon-group">
-        <span>любовь</span><span class="ribbon-dot">•</span>
-        <span>свадьба</span><span class="ribbon-dot">•</span>
-        <span>счастье</span><span class="ribbon-dot">•</span>
-        <span>Ева &amp; Марк</span><span class="ribbon-dot">•</span>
-        <span>14.09.2027</span><span class="ribbon-dot">•</span>
-      </div>
-      <div class="ribbon-group" aria-hidden="true">
-        <span>любовь</span><span class="ribbon-dot">•</span>
-        <span>свадьба</span><span class="ribbon-dot">•</span>
-        <span>счастье</span><span class="ribbon-dot">•</span>
-        <span>Ева &amp; Марк</span><span class="ribbon-dot">•</span>
-        <span>14.09.2027</span><span class="ribbon-dot">•</span>
+    <div class="ribbon-track" id="ribbonTrack">
+      <div class="ribbon-half" id="ribbonHalf">
+        <div class="ribbon-group">
+          <span>любовь</span><span class="ribbon-dot">•</span>
+          <span>свадьба</span><span class="ribbon-dot">•</span>
+          <span>счастье</span><span class="ribbon-dot">•</span>
+          <span>Ева &amp; Марк</span><span class="ribbon-dot">•</span>
+          <span>14.09.2027</span><span class="ribbon-dot">•</span>
+        </div>
       </div>
     </div>
   </div>
@@ -1271,41 +1265,41 @@
         </h2>
 
         <div class="program-timeline" id="programTimeline">
-          <svg class="program-svg" viewBox="0 0 320 480" preserveAspectRatio="none" aria-hidden="true">
+          <svg class="program-svg" viewBox="0 0 320 380" preserveAspectRatio="none" aria-hidden="true">
             <path
               class="program-path"
               pathLength="1"
-              d="M60 40 L260 40 A40 40 0 0 1 260 120 L60 120 A40 40 0 0 0 60 200 L260 200 A40 40 0 0 1 260 280 L60 280 A40 40 0 0 0 60 360 L260 360 A40 40 0 0 1 260 440 L60 440"
+              d="M60 34 L260 34 A31 31 0 0 1 260 96 L60 96 A31 31 0 0 0 60 158 L260 158 A31 31 0 0 1 260 220 L60 220 A31 31 0 0 0 60 282 L260 282 A31 31 0 0 1 260 344 L60 344"
             />
-            <circle class="program-dot" cx="60" cy="40" r="4.6" style="--dot-delay:0.15s"></circle>
-            <circle class="program-dot" cx="260" cy="120" r="4.6" style="--dot-delay:0.75s"></circle>
-            <circle class="program-dot" cx="60" cy="200" r="4.6" style="--dot-delay:1.35s"></circle>
-            <circle class="program-dot" cx="260" cy="280" r="4.6" style="--dot-delay:1.95s"></circle>
-            <circle class="program-dot" cx="60" cy="360" r="4.6" style="--dot-delay:2.55s"></circle>
-            <circle class="program-dot" cx="260" cy="440" r="4.6" style="--dot-delay:3.15s"></circle>
+            <circle class="program-dot" cx="60" cy="34" r="4.6" style="--dot-delay:0.15s"></circle>
+            <circle class="program-dot" cx="260" cy="96" r="4.6" style="--dot-delay:0.75s"></circle>
+            <circle class="program-dot" cx="60" cy="158" r="4.6" style="--dot-delay:1.35s"></circle>
+            <circle class="program-dot" cx="260" cy="220" r="4.6" style="--dot-delay:1.95s"></circle>
+            <circle class="program-dot" cx="60" cy="282" r="4.6" style="--dot-delay:2.55s"></circle>
+            <circle class="program-dot" cx="260" cy="344" r="4.6" style="--dot-delay:3.15s"></circle>
           </svg>
 
-          <div class="program-label program-label-left" style="top: calc(8.33% - 10px)" data-anim="programStep" data-delay="0.22" data-reveal-on-scroll="true">
+          <div class="program-label program-label-left" style="top: calc(8.95% - 6px)" data-anim="programStep" data-delay="0.22" data-reveal-on-scroll="true">
             <span class="program-time">12:00</span><span class="program-dash"> — </span>Встреча гостей
           </div>
 
-          <div class="program-label program-label-right" style="top: calc(25% - 10px)" data-anim="programStep" data-delay="0.82" data-reveal-on-scroll="true">
+          <div class="program-label program-label-right" style="top: calc(25.26% - 6px)" data-anim="programStep" data-delay="0.82" data-reveal-on-scroll="true">
             <span class="program-time">12:30</span><span class="program-dash"> — </span>Церемония
           </div>
 
-          <div class="program-label program-label-left" style="top: calc(41.67% - 10px)" data-anim="programStep" data-delay="1.42" data-reveal-on-scroll="true">
+          <div class="program-label program-label-left" style="top: calc(41.58% - 6px)" data-anim="programStep" data-delay="1.42" data-reveal-on-scroll="true">
             <span class="program-time">14:00</span><span class="program-dash"> — </span>Фуршет
           </div>
 
-          <div class="program-label program-label-right" style="top: calc(58.33% - 10px)" data-anim="programStep" data-delay="2.02" data-reveal-on-scroll="true">
+          <div class="program-label program-label-right" style="top: calc(57.89% - 6px)" data-anim="programStep" data-delay="2.02" data-reveal-on-scroll="true">
             <span class="program-time">16:00</span><span class="program-dash"> — </span>Банкет
           </div>
 
-          <div class="program-label program-label-left" style="top: calc(75% - 10px)" data-anim="programStep" data-delay="2.62" data-reveal-on-scroll="true">
+          <div class="program-label program-label-left" style="top: calc(74.21% - 6px)" data-anim="programStep" data-delay="2.62" data-reveal-on-scroll="true">
             <span class="program-time">19:00</span><span class="program-dash"> — </span>Танцы
           </div>
 
-          <div class="program-label program-label-right" style="top: calc(91.67% - 10px)" data-anim="programStep" data-delay="3.22" data-reveal-on-scroll="true">
+          <div class="program-label program-label-right program-label-last" style="top: calc(90.53% - 6px)" data-anim="programStep" data-delay="3.22" data-reveal-on-scroll="true">
             <span class="program-time">22:00</span><span class="program-dash"> — </span>Торт и фейерверк
           </div>
         </div>
@@ -1521,7 +1515,98 @@
       }
 
       /**
-       * 6. Активация блоков при прокрутке
+       * 6. Верхняя бесконечная лента (JS-анимация, не зависит от prefers-reduced-motion)
+       */
+      let ribbonRafId = null;
+      let ribbonOffset = 0;
+      let ribbonHalfWidth = 0;
+      let ribbonLastTs = 0;
+      let ribbonResizeTimer = null;
+      const ribbonSpeed = 58; // px/sec
+
+      function rebuildRibbon() {
+        const track = document.getElementById('ribbonTrack');
+        const half = document.getElementById('ribbonHalf');
+        if (!track || !half) return;
+
+        track.querySelectorAll('.ribbon-half.second').forEach((el) => el.remove());
+
+        const groups = Array.from(half.querySelectorAll('.ribbon-group'));
+        for (let i = 1; i < groups.length; i++) groups[i].remove();
+
+        const baseGroup = half.querySelector('.ribbon-group');
+        if (!baseGroup) return;
+
+        const baseWidth = baseGroup.getBoundingClientRect().width;
+        if (!baseWidth) return;
+
+        const viewportW = Math.max(window.innerWidth || 0, 360);
+        const neededWidth = viewportW + 80;
+        const count = Math.max(1, Math.ceil(neededWidth / baseWidth));
+
+        for (let i = 1; i < count; i++) {
+          const clone = baseGroup.cloneNode(true);
+          clone.setAttribute('aria-hidden', 'true');
+          half.appendChild(clone);
+        }
+
+        const secondHalf = half.cloneNode(true);
+        secondHalf.classList.add('second');
+        secondHalf.removeAttribute('id');
+        secondHalf.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+        track.appendChild(secondHalf);
+
+        ribbonHalfWidth = half.getBoundingClientRect().width;
+        ribbonOffset = 0;
+        track.style.transform = 'translate3d(0, 0, 0)';
+      }
+
+      function startRibbonLoop() {
+        if (ribbonRafId) cancelAnimationFrame(ribbonRafId);
+        ribbonLastTs = 0;
+
+        function step(ts) {
+          if (!ribbonLastTs) ribbonLastTs = ts;
+          const dt = Math.min((ts - ribbonLastTs) / 1000, 0.05);
+          ribbonLastTs = ts;
+
+          if (ribbonHalfWidth > 0) {
+            ribbonOffset -= ribbonSpeed * dt;
+            if (ribbonOffset <= -ribbonHalfWidth) {
+              ribbonOffset += ribbonHalfWidth;
+            }
+            const track = document.getElementById('ribbonTrack');
+            if (track) {
+              track.style.transform = `translate3d(${ribbonOffset.toFixed(2)}px, 0, 0)`;
+            }
+          }
+
+          ribbonRafId = requestAnimationFrame(step);
+        }
+
+        ribbonRafId = requestAnimationFrame(step);
+      }
+
+      function initRibbon() {
+        rebuildRibbon();
+        startRibbonLoop();
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(initRibbon);
+      }
+      window.addEventListener('load', initRibbon);
+      setTimeout(initRibbon, 350);
+
+      window.addEventListener('resize', () => {
+        clearTimeout(ribbonResizeTimer);
+        ribbonResizeTimer = setTimeout(() => {
+          rebuildRibbon();
+        }, 160);
+      }, { passive: true });
+
+      /**
+       * 7. Активация блоков при прокрутке
        */
       const activatedBlocks = new Set();
       let rafId = null;
@@ -1581,6 +1666,7 @@
         });
         locVisuals.forEach((el) => { el.style.opacity = '1'; });
         if (programBlock) programBlock.classList.add('is-active');
+        if (chocolateBlock) chocolateBlock.classList.add('is-active');
       } else {
         scrollBlocks.forEach((block) => {
           if (isInViewport(block)) {
@@ -1619,7 +1705,7 @@
       }
 
       /**
-       * 7. Анимация появления на requestAnimationFrame
+       * 8. Анимация появления на requestAnimationFrame
        */
       function easeOutCubic(t) {
         return 1 - Math.pow(1 - t, 3);
