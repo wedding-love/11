@@ -61,7 +61,7 @@
       text-rendering: optimizeLegibility;
     }
 
-    /* ================= ВЕРХНЯЯ ЛЕНТА-ТИКЕР ================= */
+    /* ================= ВЕРХНЯЯ СТАТИЧНАЯ ЛЕНТА ================= */
     .top-ribbon {
       position: fixed;
       top: 0;
@@ -69,7 +69,8 @@
       right: 0;
       z-index: 1000;
       background: var(--butter);
-      border-bottom: 1px solid rgba(59, 33, 20, 0.26);
+      border-top: 2px solid var(--chocolate-bg);
+      border-bottom: 2px solid var(--chocolate-bg);
       padding-top: var(--safe-top);
       overflow: hidden;
       box-shadow: 0 3px 12px rgba(40, 20, 10, 0.22);
@@ -429,7 +430,6 @@
       isolation: isolate;
     }
 
-    /* Заголовок вправо, цвет шоколадный как фон шоколадного блока */
     .loc-heading {
       position: relative;
       z-index: 3;
@@ -728,7 +728,7 @@
       border-radius: 1px;
     }
 
-    /* ================= БЛОК ПРОГРАММЫ (КОМПАКТНАЯ ЗМЕЙКА) ================= */
+    /* ================= БЛОК ПРОГРАММЫ ================= */
     .program-block {
       position: relative;
       width: 100%;
@@ -771,6 +771,7 @@
       display: block;
       overflow: visible;
       pointer-events: none;
+      z-index: 1;
     }
 
     .program-path {
@@ -808,7 +809,8 @@
 
     .program-label {
       position: absolute;
-      transform: translateY(-100%);
+      z-index: 5;
+      transform: translateY(calc(-100% - 10px));
       font-family: var(--font-heading);
       font-weight: 700;
       font-size: clamp(16px, 4.6vw, 20px);
@@ -816,21 +818,21 @@
       letter-spacing: 0.01em;
       color: var(--butter);
       white-space: nowrap;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
     }
 
     .program-label-left {
-      left: 12%;
+      left: 17%;
       text-align: left;
     }
 
     .program-label-right {
-      right: 12%;
+      right: 17%;
       text-align: right;
     }
 
     .program-label-last {
-      right: 10%;
+      right: 17%;
       text-align: right;
     }
 
@@ -910,13 +912,11 @@
         font-size: clamp(14px, 4.2vw, 17px);
       }
       .program-label-left {
-        left: 10%;
+        left: 15%;
       }
-      .program-label-right {
-        right: 10%;
-      }
+      .program-label-right,
       .program-label-last {
-        right: 8%;
+        right: 15%;
       }
     }
 
@@ -1100,7 +1100,7 @@
 </head>
 <body>
 
-  <!-- ================= ВЕРХНЯЯ БЕСКОНЕЧНАЯ ЛЕНТА (СЛИВОЧНАЯ) ================= -->
+  <!-- ================= ВЕРХНЯЯ СТАТИЧНАЯ ЛЕНТА ================= -->
   <div class="top-ribbon" aria-hidden="true">
     <div class="ribbon-track" id="ribbonTrack">
       <div class="ribbon-half" id="ribbonHalf">
@@ -1279,27 +1279,27 @@
             <circle class="program-dot" cx="260" cy="344" r="4.6" style="--dot-delay:3.15s"></circle>
           </svg>
 
-          <div class="program-label program-label-left" style="top: calc(8.95% - 6px)" data-anim="programStep" data-delay="0.22" data-reveal-on-scroll="true">
+          <div class="program-label program-label-left" style="top: 8.947%" data-anim="programStep" data-delay="0.22" data-reveal-on-scroll="true">
             <span class="program-time">12:00</span><span class="program-dash"> — </span>Встреча гостей
           </div>
 
-          <div class="program-label program-label-right" style="top: calc(25.26% - 6px)" data-anim="programStep" data-delay="0.82" data-reveal-on-scroll="true">
+          <div class="program-label program-label-right" style="top: 25.263%" data-anim="programStep" data-delay="0.82" data-reveal-on-scroll="true">
             <span class="program-time">12:30</span><span class="program-dash"> — </span>Церемония
           </div>
 
-          <div class="program-label program-label-left" style="top: calc(41.58% - 6px)" data-anim="programStep" data-delay="1.42" data-reveal-on-scroll="true">
+          <div class="program-label program-label-left" style="top: 41.579%" data-anim="programStep" data-delay="1.42" data-reveal-on-scroll="true">
             <span class="program-time">14:00</span><span class="program-dash"> — </span>Фуршет
           </div>
 
-          <div class="program-label program-label-right" style="top: calc(57.89% - 6px)" data-anim="programStep" data-delay="2.02" data-reveal-on-scroll="true">
+          <div class="program-label program-label-right" style="top: 57.895%" data-anim="programStep" data-delay="2.02" data-reveal-on-scroll="true">
             <span class="program-time">16:00</span><span class="program-dash"> — </span>Банкет
           </div>
 
-          <div class="program-label program-label-left" style="top: calc(74.21% - 6px)" data-anim="programStep" data-delay="2.62" data-reveal-on-scroll="true">
+          <div class="program-label program-label-left" style="top: 74.211%" data-anim="programStep" data-delay="2.62" data-reveal-on-scroll="true">
             <span class="program-time">19:00</span><span class="program-dash"> — </span>Танцы
           </div>
 
-          <div class="program-label program-label-right program-label-last" style="top: calc(90.53% - 6px)" data-anim="programStep" data-delay="3.22" data-reveal-on-scroll="true">
+          <div class="program-label program-label-right program-label-last" style="top: 90.526%" data-anim="programStep" data-delay="3.22" data-reveal-on-scroll="true">
             <span class="program-time">22:00</span><span class="program-dash"> — </span>Торт и фейерверк
           </div>
         </div>
@@ -1515,7 +1515,7 @@
       }
 
       /**
-       * 6. Верхняя бесконечная лента (JS-анимация, не зависит от prefers-reduced-motion)
+       * 6. Верхняя статичная лента: бесконечная прокрутка слов внутри
        */
       let ribbonRafId = null;
       let ribbonOffset = 0;
