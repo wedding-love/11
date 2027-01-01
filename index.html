@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#2b2a29" />
+  <meta name="theme-color" content="#1f1e1d" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Анастасия & Владимир — 20.08.2026</title>
@@ -15,13 +15,10 @@
 
   <style>
     :root {
-      /* Палитра референса: графит + тёплый серый свет + шампань-золото */
-      --bg-dark: #242322;
-      --bg-mid: #454341;
-      --bg-glow: #6b6864;
-      --gold: #f0dfc0;
-      --gold-soft: #e6d4b3;
-      --gold-dim: rgba(240, 223, 192, 0.72);
+      /* Золотисто-шампань палитра текста как в референсе */
+      --gold: #f2e0bf;
+      --gold-soft: #e6d3b1;
+      --gold-dim: rgba(242, 224, 191, 0.8);
 
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -36,7 +33,7 @@
 
     html, body {
       height: 100%;
-      background: #1c1b1a;
+      background: #151413;
       overscroll-behavior: none;
     }
 
@@ -65,21 +62,49 @@
       flex-direction: column;
       padding: calc(var(--safe-top) + 14px) 18px calc(var(--safe-bottom) + 16px);
       isolation: isolate;
-
-      /* Мягкий студийный градиент как на референсе */
-      background:
-        radial-gradient(ellipse 75% 58% at 42% 54%, var(--bg-glow) 0%, rgba(88, 85, 81, 0.75) 34%, rgba(54, 52, 50, 0.85) 66%, transparent 100%),
-        linear-gradient(180deg, #4e4c49 0%, #3c3a38 38%, #2e2d2b 72%, #232221 100%);
+      background: #2b2927;
     }
 
-    /* Лёгкое виньетирование по углам */
+    /* Полноэкранный фон из Изображение 19.jpeg */
+    #bgCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block;
+    }
+
+    /* Запасной фон, если Canvas недоступен */
+    #bgFallback {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      z-index: 0;
+      display: none;
+      filter: contrast(1.06) brightness(0.86) saturate(0.88);
+    }
+
+    /* Мягкие затемнения сверху и снизу + виньетка для читаемости текста поверх фото */
     .poster::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 45%, transparent 48%, rgba(20, 19, 18, 0.55) 100%);
       z-index: 1;
       pointer-events: none;
+      background:
+        radial-gradient(ellipse 85% 62% at 50% 48%, rgba(20, 19, 18, 0.06) 0%, rgba(20, 19, 18, 0.42) 100%),
+        linear-gradient(
+          180deg,
+          rgba(20, 18, 17, 0.72) 0%,
+          rgba(20, 18, 17, 0.34) 26%,
+          rgba(20, 18, 17, 0.08) 48%,
+          rgba(20, 18, 17, 0.30) 72%,
+          rgba(18, 16, 15, 0.78) 100%
+        );
     }
 
     /* Верхняя навигационная строка */
@@ -96,6 +121,7 @@
       color: var(--gold-dim);
       padding: 2px 4px 0;
       flex-shrink: 0;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
     }
 
     .top-labels .label {
@@ -103,12 +129,14 @@
     }
 
     .top-labels .pill {
-      border: 1px solid rgba(240, 223, 192, 0.58);
+      border: 1px solid rgba(242, 224, 191, 0.65);
       border-radius: 999px;
       padding: 4px 14px;
       color: var(--gold);
       font-weight: 400;
       line-height: 1;
+      background: rgba(24, 22, 21, 0.18);
+      backdrop-filter: blur(2px);
     }
 
     /* Блок с именами и датой */
@@ -129,17 +157,17 @@
       text-transform: uppercase;
       line-height: 0.96;
       letter-spacing: 0.02em;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
       margin: 0;
     }
 
     .name-line-1 {
-      font-size: clamp(42px, 12.6vw, 56px);
+      font-size: clamp(40px, 12vw, 54px);
       padding-right: 2px;
     }
 
     .name-line-2 {
-      font-size: clamp(42px, 12.6vw, 56px);
+      font-size: clamp(40px, 12vw, 54px);
       display: flex;
       align-items: baseline;
       justify-content: flex-end;
@@ -166,44 +194,16 @@
       color: var(--gold);
       margin-top: clamp(10px, 2dvh, 16px);
       padding-right: 4px;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
     }
 
-    /* Центральная/нижняя область с фото пары */
+    /* Центральная область: фон уже общий, здесь только распорка для композиции */
     .photo-stage {
       position: relative;
       flex: 1 1 auto;
       width: 100%;
-      min-height: 300px;
-      margin-top: -8px;
+      min-height: 260px;
       z-index: 2;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    .photo-canvas-wrap {
-      position: relative;
-      width: 112%;
-      max-width: 470px;
-      height: 100%;
-      min-height: 340px;
-      margin: 0 -6%;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    #coupleCanvas,
-    #fallbackPhoto {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      object-position: center 36%;
-    }
-
-    #fallbackPhoto {
-      display: none;
     }
 
     /* Нижняя подпись поверх фото */
@@ -213,7 +213,6 @@
       width: 100%;
       text-align: left;
       padding: 0 8px 2px;
-      margin-top: -18px;
       flex-shrink: 0;
       pointer-events: none;
     }
@@ -224,7 +223,7 @@
       font-size: clamp(36px, 10.5vw, 46px);
       line-height: 0.95;
       color: var(--gold);
-      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.45);
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.65);
       margin-left: 16px;
       display: block;
     }
@@ -239,7 +238,7 @@
       text-align: right;
       margin-top: 2px;
       padding-right: 18px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
     }
 
     /* Очень узкие экраны */
@@ -258,18 +257,15 @@
         padding-right: 8px;
       }
     }
-
-    /* Высокие экраны: чуть больше воздуха */
-    @media (min-height: 800px) {
-      .header-block {
-        margin-top: 34px;
-      }
-    }
   </style>
 </head>
 <body>
 
   <main class="poster">
+    <!-- Полноэкранный фон из Изображение 19.jpeg -->
+    <canvas id="bgCanvas" aria-hidden="true"></canvas>
+    <img id="bgFallback" src="Изображение 19.jpeg" alt="" aria-hidden="true" />
+
     <!-- Верхние плашки -->
     <nav class="top-labels" aria-label="Свадебные теги">
       <span class="label">любовь</span>
@@ -287,13 +283,8 @@
       <p class="date">20.08.2026</p>
     </header>
 
-    <!-- Фото пары из Изображение 19.jpeg -->
-    <section class="photo-stage" aria-label="Фото пары">
-      <div class="photo-canvas-wrap" id="canvasWrap">
-        <canvas id="coupleCanvas"></canvas>
-        <img id="fallbackPhoto" src="Изображение 19.jpeg" alt="Анастасия и Владимир" />
-      </div>
-    </section>
+    <!-- Пространство для пары на фоне -->
+    <section class="photo-stage" aria-hidden="true"></section>
 
     <!-- Нижняя рукописная подпись -->
     <footer class="bottom-caption">
@@ -305,9 +296,9 @@
   <script>
     (() => {
       const photoSrc = 'Изображение 19.jpeg';
-      const canvas = document.getElementById('coupleCanvas');
-      const fallback = document.getElementById('fallbackPhoto');
-      const wrap = document.getElementById('canvasWrap');
+      const canvas = document.getElementById('bgCanvas');
+      const fallback = document.getElementById('bgFallback');
+      const poster = document.querySelector('.poster');
       const ctx = canvas.getContext('2d');
 
       const img = new Image();
@@ -316,26 +307,27 @@
 
       img.onload = () => {
         loaded = true;
-        drawMonochromeCouple();
+        renderFullBackground();
       };
 
       img.onerror = () => {
         failed = true;
         canvas.style.display = 'none';
         fallback.style.display = 'block';
-        fallback.style.filter = 'grayscale(1) contrast(1.18) brightness(0.88)';
       };
 
       img.src = photoSrc;
 
       /**
-       * Вырезает пару из Изображение 19.jpeg, переводит в монохром (ч/б)
-       * и растворяет края в серый фон постера.
+       * Заполняет весь постер фото из Изображение 19.jpeg:
+       * - Вырезает центральную область с парой (без чёрной зубчатой рамки и белых полей)
+       * - Масштабирует cover на весь экран телефона с учётом DPR (Retina)
+       * - Слегка тонирует под тёплый кинематографичный графит
        */
-      function drawMonochromeCouple() {
+      function renderFullBackground() {
         if (!loaded || failed) return;
 
-        const rect = wrap.getBoundingClientRect();
+        const rect = poster.getBoundingClientRect();
         const cssW = Math.max(1, Math.round(rect.width));
         const cssH = Math.max(1, Math.round(rect.height));
         const dpr = Math.min(window.devicePixelRatio || 1, 3);
@@ -349,92 +341,45 @@
         const sw = img.naturalWidth;
         const sh = img.naturalHeight;
 
-        // Точная область с парой внутри Изображение 19.jpeg (без чёрной зубчатой рамки и полей)
-        const cropX = sw * 0.205;
-        const cropY = sh * 0.345;
-        const cropW = sw * 0.615;
-        const cropH = sh * 0.325;
+        // Внутреннее фото пары в Изображение 19.jpeg (без рамки/скриншота)
+        const cropX = sw * 0.185;
+        const cropY = sh * 0.235;
+        const cropW = sw * 0.65;
+        const cropH = sh * 0.545;
 
+        // Масштаб cover, чтобы заполнить весь экран без искажений
         const scale = Math.max(cssW / cropW, cssH / cropH);
         const drawW = cropW * scale;
         const drawH = cropH * scale;
 
-        const offsetX = (cssW - drawW) * 0.5;
-        const offsetY = (cssH - drawH) * 0.28;
+        // Центрируем по горизонтали; по вертикали чуть смещаем акцент на пару
+        const offsetX = (cssW - drawW) / 2;
+        const offsetY = (cssH - drawH) * 0.52;
 
-        // Рисуем кадрированное фото
         ctx.drawImage(
           img,
           cropX, cropY, cropW, cropH,
           offsetX, offsetY, drawW, drawH
         );
 
-        // Переводим в ч/б монохром и тонируем под графит референса
-        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        const data = imageData.data;
-
-        for (let i = 0; i < data.length; i += 4) {
-          const r = data[i];
-          const g = data[i + 1];
-          const b = data[i + 2];
-
-          // Натуральная яркость ч/б (luma)
-          let gray = 0.299 * r + 0.587 * g + 0.114 * b;
-
-          // Контраст под студийный портрет
-          gray = (gray - 128) * 1.24 + 118;
-
-          // Мягкая приглушённость и тёплый графитовый подтон
-          const v = Math.max(0, Math.min(255, gray));
-          data[i]     = Math.min(255, v * 1.02 + 6);
-          data[i + 1] = Math.min(255, v * 0.98 + 3);
-          data[i + 2] = Math.min(255, v * 0.92);
-        }
-
-        ctx.putImageData(imageData, 0, 0);
-
-        // Растворяем края в фон постера (мягкая маска)
-        ctx.globalCompositeOperation = 'destination-in';
-
-        // Основная радиальная маска (убирает прямоугольные границы и фон кафе)
-        const cx = cssW * 0.50;
-        const cy = cssH * 0.56;
-        const rad = ctx.createRadialGradient(
-          cx, cy, Math.min(cssW, cssH) * 0.16,
-          cx, cy, Math.max(cssW, cssH) * 0.68
-        );
-        rad.addColorStop(0, 'rgba(0,0,0,1)');
-        rad.addColorStop(0.58, 'rgba(0,0,0,0.96)');
-        rad.addColorStop(0.82, 'rgba(0,0,0,0.55)');
-        rad.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = rad;
+        // Лёгкая художественная цветокоррекция (тёплый графит + контраст)
+        ctx.globalCompositeOperation = 'soft-light';
+        const grade = ctx.createLinearGradient(0, 0, 0, cssH);
+        grade.addColorStop(0, 'rgba(38, 34, 30, 0.38)');
+        grade.addColorStop(0.5, 'rgba(92, 78, 62, 0.16)');
+        grade.addColorStop(1, 'rgba(24, 21, 19, 0.48)');
+        ctx.fillStyle = grade;
         ctx.fillRect(0, 0, cssW, cssH);
-
-        // Верхнее плавное растворение
-        const topGrad = ctx.createLinearGradient(0, 0, 0, cssH * 0.34);
-        topGrad.addColorStop(0, 'rgba(0,0,0,0)');
-        topGrad.addColorStop(0.55, 'rgba(0,0,0,0.45)');
-        topGrad.addColorStop(1, 'rgba(0,0,0,1)');
-        ctx.fillStyle = topGrad;
-        ctx.fillRect(0, 0, cssW, cssH * 0.34);
-
-        // Нижнее растворение в глубокий графит
-        const botGrad = ctx.createLinearGradient(0, cssH * 0.72, 0, cssH);
-        botGrad.addColorStop(0, 'rgba(0,0,0,1)');
-        botGrad.addColorStop(0.65, 'rgba(0,0,0,0.65)');
-        botGrad.addColorStop(1, 'rgba(0,0,0,0.08)');
-        ctx.fillStyle = botGrad;
-        ctx.fillRect(0, cssH * 0.72, cssW, cssH * 0.28);
 
         ctx.globalCompositeOperation = 'source-over';
       }
 
       if ('ResizeObserver' in window) {
-        new ResizeObserver(drawMonochromeCouple).observe(wrap);
+        new ResizeObserver(renderFullBackground).observe(poster);
       }
-      window.addEventListener('resize', drawMonochromeCouple);
+      window.addEventListener('resize', renderFullBackground);
       window.addEventListener('orientationchange', () => {
-        setTimeout(drawMonochromeCouple, 160);
+        setTimeout(renderFullBackground, 160);
       });
     })();
   </script>
