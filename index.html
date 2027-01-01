@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#1f1e1d" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Ева & Марк — 14.09.2027</title>
+  <title>Ева &amp; Марк — 14.09.2027</title>
 
   <!-- Шрифты с поддержкой кириллицы -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +17,7 @@
     :root {
       --gold: #f4e4c3;
       --gold-soft: #ead7b3;
-      --gold-dim: rgba(244, 228, 195, 0.88);
+      --gold-dim: rgba(244, 228, 195, 0.92);
 
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -59,30 +59,24 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      padding: calc(var(--safe-top) + 14px) 18px calc(var(--safe-bottom) + 16px);
+      padding: calc(var(--safe-top) + 16px) 18px calc(var(--safe-bottom) + 18px);
       isolation: isolate;
-      background: #2b2927;
+      background: #1f1e1d;
     }
 
-    /* Оригинальный фон из Изображение 19.jpeg без эффектов и затемнений */
-    #bgCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      display: block;
-    }
-
-    #bgFallback {
+    /* Оригинальное фото Изображение 20.jpeg без эффектов, фильтров и затемнений */
+    .bg-photo {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
+      object-position: center center;
       z-index: 0;
-      display: none;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      image-rendering: auto;
     }
 
     /* Верхняя навигационная строка */
@@ -99,99 +93,70 @@
       color: var(--gold-dim);
       padding: 2px 4px 0;
       flex-shrink: 0;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
     }
 
     .top-labels .label {
       white-space: nowrap;
       display: inline-block;
-      opacity: 0;
-      animation: fadeSlideDown 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-                 softPulse 4.5s ease-in-out 1.2s infinite;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
     }
 
-    .top-labels .label:nth-child(1) { animation-delay: 0.15s, 1.2s; }
-    .top-labels .label:nth-child(2) { animation-delay: 0.3s, 1.45s; }
-    .top-labels .label:nth-child(3) { animation-delay: 0.45s, 1.7s; }
-
     .top-labels .pill {
-      border: 1px solid rgba(244, 228, 195, 0.75);
+      border: 1px solid rgba(244, 228, 195, 0.8);
       border-radius: 999px;
-      padding: 4px 14px;
+      padding: 4px 15px;
       color: var(--gold);
       font-weight: 400;
       line-height: 1;
     }
 
-    /* Блок с именами и датой */
+    /* Блок с именами на одной строке и датой по центру */
     .header-block {
       position: relative;
       z-index: 5;
       width: 100%;
-      margin-top: clamp(18px, 4.2dvh, 34px);
-      text-align: right;
+      margin-top: clamp(20px, 4.5dvh, 38px);
+      text-align: center;
       flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
-    .name-line-1,
-    .name-line-2 {
+    .names-single {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 300;
       color: var(--gold);
       text-transform: uppercase;
-      line-height: 0.95;
+      font-size: clamp(28px, 10vw, 46px);
+      line-height: 1;
       letter-spacing: 0.04em;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+      text-align: center;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
       margin: 0;
+      display: inline-block;
     }
 
-    .name-line-1 {
-      font-size: clamp(54px, 16.5vw, 74px);
-      padding-right: 2px;
-      opacity: 0;
-      transform: translateY(26px) scale(0.96);
-      animation: revealName 1s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards,
-                 gentleFloat 5.5s ease-in-out 1.7s infinite;
-    }
-
-    .name-line-2 {
-      font-size: clamp(54px, 16.5vw, 74px);
-      display: flex;
-      align-items: baseline;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 2px;
-      padding-right: 2px;
-      opacity: 0;
-      transform: translateY(26px) scale(0.96);
-      animation: revealName 1s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards,
-                 gentleFloat 5.5s ease-in-out 2s infinite;
-    }
-
-    .amp {
-      font-family: 'Cormorant Garamond', serif;
+    .names-single .amp {
       font-style: italic;
       font-weight: 300;
-      font-size: 0.52em;
+      font-size: 0.78em;
       color: var(--gold-soft);
-      transform: translateY(-4px);
-      letter-spacing: 0;
-      display: inline-block;
-      animation: ampSpinIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.15s both;
+      margin: 0 0.12em;
+      vertical-align: baseline;
     }
 
     .date {
       font-family: 'Montserrat', sans-serif;
       font-weight: 400;
-      font-size: clamp(15px, 4.4vw, 18px);
-      letter-spacing: 0.04em;
+      font-size: clamp(15px, 4.5vw, 19px);
+      letter-spacing: 0.14em;
       color: var(--gold);
-      margin-top: clamp(10px, 2dvh, 16px);
-      padding-right: 4px;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
-      opacity: 0;
-      animation: fadeSlideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards,
-                 softPulse 4s ease-in-out 2.2s infinite;
+      margin-top: clamp(10px, 1.8dvh, 16px);
+      text-align: center;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+      display: inline-block;
     }
 
     /* Центральная область для пары на фоне */
@@ -199,7 +164,7 @@
       position: relative;
       flex: 1 1 auto;
       width: 100%;
-      min-height: 260px;
+      min-height: 240px;
       z-index: 2;
     }
 
@@ -209,25 +174,22 @@
       z-index: 6;
       width: 100%;
       text-align: left;
-      padding: 0 8px 2px;
+      padding: 0 6px 2px;
       flex-shrink: 0;
       pointer-events: none;
     }
 
-    /* Слово «сегодня» новым рукописным шрифтом Comforter Brush */
+    /* Слово «сегодня» рукописным шрифтом Comforter Brush */
     .today-script {
       font-family: 'Comforter Brush', cursive;
       font-weight: 400;
       font-size: clamp(44px, 13vw, 58px);
       line-height: 1.05;
       color: var(--gold);
-      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.5);
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
       margin-left: 12px;
       display: inline-block;
-      opacity: 0;
-      transform: translateY(24px) rotate(-4deg);
-      animation: scriptReveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) 1.4s forwards,
-                 scriptSway 4.8s ease-in-out 2.6s infinite;
+      white-space: nowrap;
     }
 
     .forever-text {
@@ -241,95 +203,19 @@
       margin-top: -2px;
       padding-right: 18px;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      white-space: nowrap;
+    }
+
+    /* Элементы, которые анимирует JS (до запуска скрыты, чтобы не было вспышки) */
+    .js-anim-ready .js-char {
+      display: inline-block;
       opacity: 0;
-      animation: fadeSlideLeft 0.95s cubic-bezier(0.22, 1, 0.36, 1) 1.7s forwards,
-                 softPulse 4.2s ease-in-out 2.8s infinite;
+      will-change: transform, opacity, filter;
+      backface-visibility: hidden;
     }
 
-    /* Анимации текста */
-    @keyframes fadeSlideDown {
-      0% {
-        opacity: 0;
-        transform: translateY(-14px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes revealName {
-      0% {
-        opacity: 0;
-        transform: translateY(28px) scale(0.94);
-        filter: blur(4px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0);
-      }
-    }
-
-    @keyframes ampSpinIn {
-      0% {
-        opacity: 0;
-        transform: translateY(-4px) rotate(-25deg) scale(0.6);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(-4px) rotate(0deg) scale(1);
-      }
-    }
-
-    @keyframes fadeSlideUp {
-      0% {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes fadeSlideLeft {
-      0% {
-        opacity: 0;
-        transform: translateX(22px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-
-    @keyframes scriptReveal {
-      0% {
-        opacity: 0;
-        transform: translateY(26px) rotate(-7deg) scale(0.92);
-        clip-path: inset(0 100% 0 0);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) rotate(0deg) scale(1);
-        clip-path: inset(0 0 0 0);
-      }
-    }
-
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
-    }
-
-    @keyframes scriptSway {
-      0%, 100% { transform: rotate(0deg) translateY(0); }
-      50% { transform: rotate(-1.5deg) translateY(-2px); }
-    }
-
-    @keyframes softPulse {
-      0%, 100% { opacity: 0.92; }
-      50% { opacity: 1; }
+    .js-char.space {
+      white-space: pre;
     }
 
     /* Очень узкие экраны */
@@ -341,6 +227,9 @@
       .top-labels .pill {
         padding: 3px 10px;
       }
+      .names-single {
+        font-size: clamp(25px, 9.2vw, 32px);
+      }
       .today-script {
         margin-left: 6px;
       }
@@ -348,123 +237,264 @@
         padding-right: 8px;
       }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-      }
-    }
   </style>
 </head>
 <body>
 
-  <main class="poster">
-    <!-- Оригинальный фон из Изображение 19.jpeg без эффектов и затемнений -->
-    <canvas id="bgCanvas" aria-hidden="true"></canvas>
-    <img id="bgFallback" src="Изображение 19.jpeg" alt="" aria-hidden="true" />
+  <main class="poster" id="poster">
+    <!-- Оригинальное фото Изображение 20.jpeg без эффектов и затемнений -->
+    <img
+      class="bg-photo"
+      id="bgPhoto"
+      src="Изображение 20.jpeg"
+      alt="Ева и Марк"
+      decoding="async"
+    />
 
     <!-- Верхние плашки -->
     <nav class="top-labels" aria-label="Свадебные теги">
-      <span class="label">любовь</span>
-      <span class="label pill">свадьба</span>
-      <span class="label">счастье</span>
+      <span class="label" data-anim="top" data-delay="0.05">любовь</span>
+      <span class="label pill" data-anim="top" data-delay="0.18">свадьба</span>
+      <span class="label" data-anim="top" data-delay="0.31">счастье</span>
     </nav>
 
-    <!-- Короткие имена и дата (сентябрь 2027) -->
+    <!-- Имена на одной строке по центру + дата по центру -->
     <header class="header-block">
-      <h1 class="name-line-1">Ева</h1>
-      <p class="name-line-2">
-        <span class="amp">&amp;</span>
-        <span>Марк</span>
-      </p>
-      <p class="date">14.09.2027</p>
+      <h1 class="names-single" id="namesLine" data-anim="names" data-delay="0.45">
+        Ева <span class="amp">&amp;</span> Марк
+      </h1>
+      <p class="date" id="dateLine" data-anim="date" data-delay="1.05">14.09.2027</p>
     </header>
 
-    <!-- Центральное пространство для пары -->
+    <!-- Пространство для пары на фоне -->
     <section class="photo-stage" aria-hidden="true"></section>
 
     <!-- Нижняя подпись -->
     <footer class="bottom-caption">
-      <span class="today-script">сегодня</span>
-      <span class="forever-text">и навсегда вместе...</span>
+      <span class="today-script" id="todayLine" data-anim="today" data-delay="1.25">сегодня</span>
+      <span class="forever-text" id="foreverLine" data-anim="forever" data-delay="1.65">и навсегда вместе...</span>
     </footer>
   </main>
 
   <script>
     (() => {
-      const photoSrc = 'Изображение 19.jpeg';
-      const canvas = document.getElementById('bgCanvas');
-      const fallback = document.getElementById('bgFallback');
-      const poster = document.querySelector('.poster');
-      const ctx = canvas.getContext('2d');
+      /**
+       * 1. Разбиение текста на отдельные символы (<span class="js-char">)
+       *    с сохранением пробелов, символа & и вложенных тегов.
+       */
+      function splitElementIntoChars(el) {
+        const chars = [];
 
-      const img = new Image();
-      let loaded = false;
-      let failed = false;
+        function processNode(node, inheritedClass = '') {
+          if (node.nodeType === Node.TEXT_NODE) {
+            const text = node.nodeValue;
+            const frag = document.createDocumentFragment();
 
-      img.onload = () => {
-        loaded = true;
-        renderOriginalBackground();
-      };
+            for (let i = 0; i < text.length; i++) {
+              const ch = text[i];
+              const span = document.createElement('span');
 
-      img.onerror = () => {
-        failed = true;
-        canvas.style.display = 'none';
-        fallback.style.display = 'block';
-      };
+              if (ch === ' ') {
+                span.className = `js-char space ${inheritedClass}`.trim();
+                span.innerHTML = '&nbsp;';
+                span.textContent = '\u00A0';
+              } else {
+                span.className = `js-char ${inheritedClass}`.trim();
+                span.textContent = ch;
+              }
 
-      img.src = photoSrc;
+              chars.push(span);
+              frag.appendChild(span);
+            }
+
+            node.parentNode.replaceChild(frag, node);
+          } else if (node.nodeType === Node.ELEMENT_NODE) {
+            const extraClass = node.classList ? Array.from(node.classList).join(' ') : '';
+            const children = Array.from(node.childNodes);
+            children.forEach((child) => processNode(child, extraClass));
+          }
+        }
+
+        const originalChildren = Array.from(el.childNodes);
+        originalChildren.forEach((child) => processNode(child, ''));
+
+        return chars;
+      }
 
       /**
-       * Выводит оригинальное цветное фото из Изображение 19.jpeg
-       * без фильтров, тонировки и затемнения.
-       * Обрезается только область скриншота вокруг фото пары.
+       * 2. Сбор всех анимируемых элементов и подготовка метаданных
        */
-      function renderOriginalBackground() {
-        if (!loaded || failed) return;
+      const animTargets = Array.from(document.querySelectorAll('[data-anim]'));
+      const allChars = [];
 
-        const rect = poster.getBoundingClientRect();
-        const cssW = Math.max(1, Math.round(rect.width));
-        const cssH = Math.max(1, Math.round(rect.height));
-        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      animTargets.forEach((el) => {
+        const group = el.dataset.anim;
+        const baseDelay = parseFloat(el.dataset.delay || '0') * 1000;
+        const chars = splitElementIntoChars(el);
 
-        canvas.width = Math.round(cssW * dpr);
-        canvas.height = Math.round(cssH * dpr);
+        // Настройки траектории для разных текстовых блоков
+        const config = {
+          top:     { stagger: 28, dur: 750, y: -12, blur: 3, floatAmp: 1.4, rotAmp: 0.6, speed: 1.15 },
+          names:   { stagger: 58, dur: 950, y: 26,  blur: 6, floatAmp: 2.6, rotAmp: 1.5, speed: 0.95 },
+          date:    { stagger: 36, dur: 800, y: 16,  blur: 4, floatAmp: 1.8, rotAmp: 0.7, speed: 1.05 },
+          today:   { stagger: 52, dur: 950, y: 22,  blur: 5, floatAmp: 2.2, rotAmp: 2.2, speed: 0.85 },
+          forever: { stagger: 26, dur: 720, y: 12,  blur: 3, floatAmp: 1.3, rotAmp: 0.6, speed: 1.2 }
+        }[group] || { stagger: 35, dur: 800, y: 16, blur: 4, floatAmp: 1.5, rotAmp: 0.8, speed: 1 };
 
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, cssW, cssH);
+        chars.forEach((span, idx) => {
+          // Пробелы не анимируем визуально, но держим видимыми
+          if (span.classList.contains('space')) {
+            span.style.opacity = '1';
+            return;
+          }
 
-        const sw = img.naturalWidth;
-        const sh = img.naturalHeight;
+          span.style.opacity = '0';
+          allChars.push({
+            el: span,
+            group,
+            index: idx,
+            delay: baseDelay + idx * config.stagger,
+            dur: config.dur,
+            startY: config.y,
+            blur: config.blur,
+            floatAmp: config.floatAmp,
+            rotAmp: config.rotAmp,
+            speed: config.speed,
+            phase: idx * 0.55 + Math.random() * 0.4
+          });
+        });
+      });
 
-        // Внутреннее фото пары в Изображение 19.jpeg (без рамки и интерфейса)
-        const cropX = sw * 0.185;
-        const cropY = sh * 0.235;
-        const cropW = sw * 0.65;
-        const cropH = sh * 0.545;
+      // Помечаем документ, что JS-анимация готова
+      document.documentElement.classList.add('js-anim-ready');
 
-        const scale = Math.max(cssW / cropW, cssH / cropH);
-        const drawW = cropW * scale;
-        const drawH = cropH * scale;
-
-        const offsetX = (cssW - drawW) / 2;
-        const offsetY = (cssH - drawH) * 0.52;
-
-        // Рисуем оригинал без каких-либо эффектов
-        ctx.drawImage(
-          img,
-          cropX, cropY, cropW, cropH,
-          offsetX, offsetY, drawW, drawH
-        );
+      /**
+       * 3. Функции плавности (easing)
+       */
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
       }
 
-      if ('ResizeObserver' in window) {
-        new ResizeObserver(renderOriginalBackground).observe(poster);
+      function easeOutQuart(t) {
+        return 1 - Math.pow(1 - t, 4);
       }
-      window.addEventListener('resize', renderOriginalBackground);
+
+      /**
+       * 4. Главный цикл анимации на requestAnimationFrame:
+       *    - поэтапное появление (fade + подъём + снятие blur + масштаб)
+       *    - бесконечное мягкое плавание, покачивание и «дыхание» каждой буквы
+       */
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let startTime = null;
+      let rafId = null;
+
+      function renderFrame(timestamp) {
+        if (startTime === null) startTime = timestamp;
+        const elapsed = timestamp - startTime;
+
+        for (let i = 0; i < allChars.length; i++) {
+          const item = allChars[i];
+          const raw = (elapsed - item.delay) / item.dur;
+
+          // Время после полного появления буквы
+          const appear = Math.max(0, Math.min(1, raw));
+          const eased = easeOutQuart(appear);
+
+          // Если ещё не началось появление — буква скрыта
+          if (raw <= 0) {
+            item.el.style.opacity = '0';
+            item.el.style.transform = `translate3d(0, ${item.startY}px, 0) scale(0.92) rotate(4deg)`;
+            item.el.style.filter = `blur(${item.blur}px)`;
+            continue;
+          }
+
+          // Появление
+          const opacity = eased;
+          const yIntro = (1 - eased) * item.startY;
+          const scaleIntro = 0.92 + 0.08 * eased;
+          const rotIntro = (1 - eased) * 5;
+          const blurValue = (1 - eased) * item.blur;
+
+          // Непрерывное плавное покачивание после появления
+          const ambientWeight = easeOutCubic(Math.max(0, Math.min(1, (raw - 0.35) / 0.65)));
+          const tSec = elapsed * 0.001 * item.speed;
+
+          const waveY = Math.sin(tSec * 1.8 + item.phase) * item.floatAmp * ambientWeight;
+          const waveRot = Math.cos(tSec * 1.35 + item.phase * 0.8) * item.rotAmp * ambientWeight;
+          const pulse = 1 + Math.sin(tSec * 1.5 + item.phase) * 0.018 * ambientWeight;
+
+          item.el.style.opacity = String(opacity);
+          item.el.style.transform =
+            `translate3d(0, ${(yIntro + waveY).toFixed(2)}px, 0) ` +
+            `rotate(${(rotIntro + waveRot).toFixed(2)}deg) ` +
+            `scale(${(scaleIntro * pulse).toFixed(4)})`;
+
+          // Убираем filter после завершения появления (меньше нагрузка на GPU)
+          if (appear >= 1) {
+            item.el.style.filter = 'none';
+          } else {
+            item.el.style.filter = `blur(${blurValue.toFixed(2)}px)`;
+          }
+        }
+
+        rafId = requestAnimationFrame(renderFrame);
+      }
+
+      function startAnimation() {
+        if (reduceMotion) {
+          allChars.forEach((item) => {
+            item.el.style.opacity = '1';
+            item.el.style.transform = 'none';
+            item.el.style.filter = 'none';
+          });
+          return;
+        }
+        if (rafId === null) {
+          startTime = null;
+          rafId = requestAnimationFrame(renderFrame);
+        }
+      }
+
+      function stopAnimation() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      // Запуск после загрузки шрифтов (чтобы не было скачка ширины) или сразу
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          startAnimation();
+        });
+        // Подстраховка запуска через 300мс, если шрифты грузятся долго
+        setTimeout(startAnimation, 300);
+      } else {
+        startAnimation();
+      }
+
+      // Пауза при сворачивании вкладки/экрана для экономии батареи
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stopAnimation();
+        } else {
+          startAnimation();
+        }
+      });
+
+      // При изменении размера/повороте экрана перезапускаем цикл чисто
       window.addEventListener('orientationchange', () => {
-        setTimeout(renderOriginalBackground, 160);
+        stopAnimation();
+        setTimeout(startAnimation, 120);
+      });
+
+      /**
+       * 5. Проверка загрузки Изображение 20.jpeg (если файла нет — показываем аккуратный фон)
+       */
+      const bgPhoto = document.getElementById('bgPhoto');
+      bgPhoto.addEventListener('error', () => {
+        const poster = document.getElementById('poster');
+        poster.style.background = 'linear-gradient(160deg, #3a3836 0%, #232221 100%)';
       });
     })();
   </script>
