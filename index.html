@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -8,14 +9,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Ева &amp; Марк — 14.09.2027</title>
 
-  <!-- Два шрифта: Cormorant Garamond (заголовки/имена/числа) + Montserrat (основной текст) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      /* Палитра: шоколад + сливочное масло #f2e8c9 */
       --chocolate-bg: #3b2114;
       --chocolate-deep: #28140a;
       --butter: #f2e8c9;
@@ -275,7 +274,6 @@
       overflow: visible;
     }
 
-    /* «Сентябрь 2027» по центру, без полоски */
     .calendar-header {
       display: flex;
       align-items: center;
@@ -384,7 +382,6 @@
       isolation: isolate;
     }
 
-    /* Тонкая декоративная дуга на фоне */
     .loc-arc-decor {
       position: absolute;
       left: 50%;
@@ -412,7 +409,6 @@
       margin-bottom: 24px;
     }
 
-    /* Необычная композиция: арка + контурная арка + шоколадный билет */
     .loc-collage {
       position: relative;
       z-index: 2;
@@ -421,7 +417,6 @@
       min-height: 350px;
     }
 
-    /* Контурная арка со смещением */
     .loc-arch-back {
       position: absolute;
       top: 16px;
@@ -436,7 +431,6 @@
       pointer-events: none;
     }
 
-    /* Фото Изображение 21.jpeg в форме высокой арки */
     .loc-arch {
       position: relative;
       z-index: 2;
@@ -459,45 +453,116 @@
       display: block;
     }
 
-    /* Шоколадная карточка-билет, наложенная на арку */
+    /* ================= БИЛЕТ-КАРТОЧКА ================= */
     .loc-card {
+      --ticket-stub: 58px;
+
       position: relative;
       z-index: 6;
-      width: 88%;
-      max-width: 320px;
+      width: 94%;
+      max-width: 340px;
       margin: -46px 0 0 auto;
-      padding: 20px 20px 18px;
+      padding: 0;
       background: var(--chocolate-bg);
       color: var(--butter);
-      border-radius: 22px 6px 22px 22px;
+      border-radius: 18px 10px 18px 18px;
       transform: rotate(1.8deg);
       box-shadow: 0 16px 32px rgba(40, 20, 10, 0.32);
+
+      display: grid;
+      grid-template-columns: var(--ticket-stub) minmax(0, 1fr);
+      border: 1.5px solid rgba(242, 232, 201, 0.46);
+      overflow: visible;
+      isolation: isolate;
     }
 
-    /* Боковые вырезы билета цвета сливочного фона */
+    /* Вырезы сверху и снизу на линии перфорации */
     .loc-card::before,
     .loc-card::after {
       content: "";
       position: absolute;
-      top: 50%;
-      width: 16px;
-      height: 16px;
+      left: calc(var(--ticket-stub) - 7px);
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       background: var(--butter);
-      transform: translateY(-50%);
+      z-index: 9;
+      pointer-events: none;
     }
 
-    .loc-card::before { left: -8px; }
-    .loc-card::after { right: -8px; }
+    .loc-card::before {
+      top: -7px;
+    }
+
+    .loc-card::after {
+      bottom: -7px;
+    }
+
+    .loc-ticket-stub {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 6px;
+      border-right: 2px dotted rgba(242, 232, 201, 0.62);
+      border-radius: 18px 0 0 18px;
+      background: rgba(242, 232, 201, 0.055);
+      text-align: center;
+      min-width: 0;
+    }
+
+    .loc-ticket-date {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: clamp(14px, 4.2vw, 18px);
+      letter-spacing: 0.06em;
+      line-height: 1;
+      color: var(--butter);
+      white-space: nowrap;
+    }
+
+    .loc-ticket-mark {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: clamp(8.5px, 2.4vw, 10px);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--butter-soft);
+      white-space: nowrap;
+    }
+
+    .loc-ticket-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      min-width: 0;
+      padding: 14px 14px 13px 16px;
+      border-radius: 0 10px 18px 0;
+    }
+
+    .loc-ticket-dash {
+      width: 100%;
+      height: 0;
+      border-top: 2px dashed rgba(242, 232, 201, 0.5);
+    }
+
+    .loc-ticket-content {
+      text-align: right;
+      min-width: 0;
+    }
 
     .loc-venue {
       font-family: var(--font-heading);
       font-weight: 700;
-      font-size: clamp(21px, 5.8vw, 26px);
+      font-size: clamp(18px, 5.2vw, 23px);
       line-height: 1.08;
       letter-spacing: 0.015em;
       color: var(--butter);
       margin-bottom: 8px;
+      text-align: right;
+      overflow-wrap: anywhere;
     }
 
     .loc-address {
@@ -506,6 +571,8 @@
       font-size: clamp(11.5px, 3.2vw, 13px);
       line-height: 1.5;
       color: var(--butter-soft);
+      text-align: right;
+      overflow-wrap: anywhere;
     }
 
     /* Символы для JS-анимации */
@@ -557,9 +624,14 @@
       .loc-arch-back {
         width: 74%;
       }
+
       .loc-card {
-        width: 93%;
-        padding: 16px 15px 15px;
+        width: 96%;
+        --ticket-stub: 52px;
+      }
+
+      .loc-ticket-main {
+        padding: 12px 10px 11px 12px;
       }
     }
 
@@ -680,9 +752,10 @@
       }
 
       .loc-card {
-        width: 82%;
-        max-width: 295px;
+        width: 86%;
+        max-width: 315px;
         margin-top: -42px;
+        --ticket-stub: 54px;
       }
     }
 
@@ -747,7 +820,6 @@
           Этот день станет началом нашей новой истории. Мы будем искренне счастливы, если вы будете рядом — разделите с нами радость, улыбки и самые тёплые воспоминания!
         </p>
 
-        <!-- Календарь: Сентябрь 2027 по центру, без полоски, 7 колонок в ряд -->
         <div class="calendar" aria-label="Календарь: сентябрь 2027">
           <div class="calendar-header">
             <span data-anim="calMonth" data-delay="0.86" data-reveal-on-scroll="true">Сентябрь 2027</span>
@@ -782,7 +854,7 @@
         </div>
       </section>
 
-      <!-- ================= БЛОК ЛОКАЦИИ (СЛИВОЧНЫЙ ФОН) ================= -->
+      <!-- ================= БЛОК ЛОКАЦИИ ================= -->
       <section class="location-block" id="locationBlock" data-scroll-block aria-label="Где мы встретимся">
         <div class="loc-arc-decor" aria-hidden="true"></div>
 
@@ -802,13 +874,49 @@
             />
           </div>
 
+          <!-- Билет -->
           <div class="loc-card" id="locCard">
-            <h3 class="loc-venue" data-anim="locVenue" data-delay="0.52" data-reveal-on-scroll="true">
-              Загородный клуб «Лесная усадьба»
-            </h3>
-            <p class="loc-address" data-anim="locAddress" data-delay="0.82" data-reveal-on-scroll="true">
-              Московская область, деревня Сосновка, улица Парковая, 12
-            </p>
+            <div class="loc-ticket-stub">
+              <span
+                class="loc-ticket-date"
+                data-anim="locTicketDate"
+                data-delay="0.48"
+                data-reveal-on-scroll="true"
+              >14.09</span>
+
+              <span
+                class="loc-ticket-mark"
+                data-whole="true"
+                data-delay="0.76"
+                data-reveal-on-scroll="true"
+              >Е &amp; М</span>
+            </div>
+
+            <div class="loc-ticket-main">
+              <div class="loc-ticket-dash" aria-hidden="true"></div>
+
+              <div class="loc-ticket-content">
+                <h3
+                  class="loc-venue"
+                  data-anim="locVenue"
+                  data-delay="0.58"
+                  data-reveal-on-scroll="true"
+                >
+                  Загородный клуб «Лесная усадьба»
+                </h3>
+
+                <p
+                  class="loc-address"
+                  data-anim="locAddress"
+                  data-delay="0.88"
+                  data-reveal-on-scroll="true"
+                >
+                  Московская область, деревня Сосновка, улица Парковая, 12
+                </p>
+              </div>
+
+              <div class="loc-ticket-dash" aria-hidden="true"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -821,7 +929,7 @@
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       /**
-       * 1. Безопасное разбиение текста на буквы (не ломает <br> и вложенные теги)
+       * 1. Безопасное разбиение текста на буквы
        */
       function splitTextNodesIntoChars(rootEl) {
         const chars = [];
@@ -908,6 +1016,7 @@
           blockParagraph: { stagger: 7,  dur: 460, y: 8,  blur: 1,   scaleFrom: 0.98 },
           calMonth:       { stagger: 16, dur: 520, y: 8,  blur: 1.4, scaleFrom: 0.96 },
           locHeading:     { stagger: 26, dur: 680, y: 18, blur: 3,   scaleFrom: 0.94 },
+          locTicketDate:  { stagger: 20, dur: 560, y: 8,  blur: 1.4, scaleFrom: 0.96 },
           locVenue:       { stagger: 18, dur: 560, y: 10, blur: 1.6, scaleFrom: 0.96 },
           locAddress:     { stagger: 7,  dur: 440, y: 7,  blur: 1,   scaleFrom: 0.98 }
         };
@@ -957,7 +1066,7 @@
       });
 
       /**
-       * 3. Визуальные элементы локации (арка, контурная арка, карточка-билет)
+       * 3. Визуальные элементы локации
        */
       const locArch = document.getElementById('locArch');
       const locArchBack = document.getElementById('locArchBack');
