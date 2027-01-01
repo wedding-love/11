@@ -218,18 +218,20 @@
       text-shadow: 0 3px 16px rgba(0, 0, 0, 0.7);
     }
 
+    /* Такой же шрифт, как у "сегодня" */
     .forever-text {
       display: block;
-      font-family: var(--font-body);
-      font-weight: 500;
-      font-size: clamp(11px, 3.1vw, 13px);
-      letter-spacing: 0.03em;
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(21px, 6.2vw, 31px);
+      line-height: 1.05;
+      letter-spacing: 0.01em;
       color: var(--butter);
       text-align: right;
       margin-top: -2px;
       padding-right: 14px;
-      line-height: 1.25;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
     }
 
     /* ================= ШОКОЛАДНЫЙ БЛОК С КАЛЕНДАРЁМ ================= */
@@ -370,32 +372,19 @@
       transform: translateY(-1px);
     }
 
-    /* ================= БЛОК ЛОКАЦИИ (ФОН СЛИВОЧНОЕ МАСЛО) ================= */
+    /* ================= БЛОК ЛОКАЦИИ (СЛИВОЧНЫЙ ФОН) ================= */
     .location-block {
       position: relative;
       width: 100%;
       background: var(--butter);
       color: var(--chocolate-bg);
-      padding: 34px 20px 44px;
+      padding: 34px 20px 48px;
       overflow: hidden;
       flex-shrink: 0;
       isolation: isolate;
     }
 
-    .loc-arc-decor {
-      position: absolute;
-      left: 50%;
-      top: 120px;
-      width: 92%;
-      height: 280px;
-      transform: translateX(-50%);
-      border: 1px solid rgba(59, 33, 20, 0.18);
-      border-radius: 999px 999px 0 0;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Выравнивание заголовка по правому краю, как в шоколадном блоке (не по центру) */
+    /* Заголовок вправо */
     .loc-heading {
       position: relative;
       z-index: 3;
@@ -407,230 +396,231 @@
       text-transform: uppercase;
       color: var(--chocolate-bg);
       text-align: right;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .loc-collage {
       position: relative;
       z-index: 2;
       width: 100%;
-      padding-top: 10px;
-      min-height: 300px;
-    }
-
-    /* Декоративная контурная арка на фоне слева */
-    .loc-arch-back {
-      position: absolute;
-      top: -6px;
-      left: 0;
-      width: 44%;
-      max-width: 175px;
-      aspect-ratio: 3 / 4.1;
-      border-radius: 999px 999px 22px 22px;
-      border: 1.6px solid rgba(59, 33, 20, 0.5);
-      transform: rotate(-4.5deg);
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    /* ================= БИЛЕТ ТОЧЬ-В-ТОЧЬ ================= */
-    .loc-card {
-      --ticket-stub: 56px;
-      --ticket-perf: 16px;
-      --scallop-r: 8px;
-      --cut-x: calc(var(--ticket-stub) + var(--ticket-perf) / 2);
-
-      position: relative;
-      z-index: 6;
-      width: 96%;
-      max-width: 390px;
-      margin: 34px 0 0 auto; /* прижат к правому краю */
-      min-height: 208px;
-      background: var(--chocolate-bg);
-      color: var(--butter);
-      border-radius: 7px;
-      transform: rotate(1.4deg);
-      filter: drop-shadow(0 16px 28px rgba(40, 20, 10, 0.34));
-
-      display: grid;
-      grid-template-columns: var(--ticket-stub) var(--ticket-perf) minmax(0, 1fr);
-      isolation: isolate;
-      overflow: visible;
-
-      /* Вырезы: 8 полукругов слева и справа + вырезы сверху/снизу на перфорации */
-      -webkit-mask-image:
-        radial-gradient(circle at 0 50%, transparent var(--scallop-r), #000 calc(var(--scallop-r) + 0.5px)),
-        radial-gradient(circle at 100% 50%, transparent var(--scallop-r), #000 calc(var(--scallop-r) + 0.5px)),
-        radial-gradient(circle at var(--cut-x) 0%, transparent var(--scallop-r), #000 calc(var(--scallop-r) + 0.5px)),
-        radial-gradient(circle at var(--cut-x) 100%, transparent var(--scallop-r), #000 calc(var(--scallop-r) + 0.5px));
-      -webkit-mask-size:
-        100% 12.5%,
-        100% 12.5%,
-        100% 100%,
-        100% 100%;
-      -webkit-mask-repeat:
-        repeat-y,
-        repeat-y,
-        no-repeat,
-        no-repeat;
-      -webkit-mask-composite: source-in;
-
-      mask-image:
-        radial-gradient(circle at 0 50%, transparent var(--scallop-r), #000 calc(var(--scallop-r) + 0.5px)),
-        radial-gradient(circle at 100% 50%, transparent var(--scallop-r), #000 calc(var(--scallop-r) + 0.5px)),
-        radial-gradient(circle at var(--cut-x) 0%, transparent var(--scallop-r), #000 calc(var(--scallop-r) + 0.5px)),
-        radial-gradient(circle at var(--cut-x) 100%, transparent var(--scallop-r), #000 calc(var(--scallop-r) + 0.5px));
-      mask-size:
-        100% 12.5%,
-        100% 12.5%,
-        100% 100%,
-        100% 100%;
-      mask-repeat:
-        repeat-y,
-        repeat-y,
-        no-repeat,
-        no-repeat;
-      mask-composite: intersect;
-    }
-
-    /* Левая часть билета (корешок с рамкой и вертикальным кодом) */
-    .loc-ticket-stub {
-      padding: 10px 7px;
       display: flex;
+      flex-direction: column;
       align-items: stretch;
-      justify-content: center;
-      min-width: 0;
     }
 
-    .loc-ticket-stub-box {
-      width: 100%;
-      border: 1.5px solid rgba(242, 232, 201, 0.72);
-      border-radius: 5px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px 2px;
-      min-height: 0;
-    }
-
-    .loc-ticket-code {
-      display: inline-block;
-      transform: rotate(90deg);
-      font-family: var(--font-body);
-      font-weight: 600;
-      font-size: clamp(11px, 3.1vw, 13.5px);
-      letter-spacing: 0.18em;
-      color: var(--butter);
-      white-space: nowrap;
-      line-height: 1;
-      text-transform: uppercase;
-    }
-
-    /* Вертикальная линия из точек */
-    .loc-ticket-perf {
-      width: 100%;
-      height: calc(100% - 16px);
-      margin: 8px auto;
-      background-image: radial-gradient(circle, rgba(242, 232, 201, 0.88) 2px, transparent 2.4px);
-      background-size: 100% 10px;
-      background-repeat: repeat-y;
-      background-position: center;
-    }
-
-    /* Правая основная часть билета */
-    .loc-ticket-main {
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      gap: 8px;
-      padding: 10px 12px 10px 4px;
-      min-width: 0;
-      min-height: 0;
-    }
-
-    /* Верхняя и нижняя полосы с пунктиром */
-    .loc-ticket-strip {
-      height: 16px;
-      background: rgba(242, 232, 201, 0.22);
-      border-radius: 3px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 9px;
-    }
-
-    .loc-ticket-strip-line {
-      display: block;
-      width: 100%;
-      height: 0;
-      border-top: 2px dashed rgba(242, 232, 201, 0.62);
-    }
-
-    /* Центральное окно с фото и текстом справа */
-    .loc-ticket-center {
+    /* Фото-карточка (как фон-пейзаж на референсе) */
+    .loc-photo-card {
       position: relative;
-      border-radius: 3px;
+      width: 100%;
+      aspect-ratio: 16 / 10.5;
+      border-radius: 22px;
       overflow: hidden;
-      border: 1.5px solid rgba(242, 232, 201, 0.36);
-      background: #26140a;
-      min-height: 114px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
+      background: #2a160b;
+      box-shadow: 0 18px 34px rgba(59, 33, 20, 0.22);
+      z-index: 1;
     }
 
-    .loc-ticket-photo {
-      position: absolute;
-      inset: 0;
+    .loc-photo-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center;
-      z-index: 0;
       display: block;
-      filter: brightness(0.62) contrast(1.06) saturate(0.92);
+      filter: brightness(0.86) contrast(1.04) saturate(0.95);
     }
 
-    .loc-ticket-overlay {
+    /* ================= БИЛЕТ В СТИЛЕ БОРДИНГ-ПАССА ================= */
+    .boarding-pass {
+      position: relative;
+      z-index: 4;
+      width: 96%;
+      max-width: 380px;
+      margin: -58px 0 0 auto; /* наезжает на фото и прижат вправо */
+      background: var(--chocolate-bg);
+      color: var(--butter);
+      border-radius: 16px;
+      border: 1.5px solid rgba(242, 232, 201, 0.52);
+      box-shadow: 0 16px 32px rgba(40, 20, 10, 0.36);
+
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 68px;
+      overflow: visible;
+      isolation: isolate;
+    }
+
+    /* Левая акцентная полоска (как голубая на референсе, только сливочная) */
+    .boarding-pass::before {
+      content: "";
       position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(
-        90deg,
-        rgba(24, 13, 7, 0.22) 0%,
-        rgba(24, 13, 7, 0.52) 42%,
-        rgba(24, 13, 7, 0.88) 100%
-      );
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: var(--butter);
+      border-radius: 15px 0 0 15px;
+      z-index: 5;
       pointer-events: none;
     }
 
-    .loc-ticket-text {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      padding: 10px 10px 9px 18px;
-      text-align: right;
+    /* Вырезы на перфорации сверху и снизу */
+    .boarding-pass::after {
+      content: "";
+      position: absolute;
+      left: calc(100% - 68px);
+      top: 0;
+      bottom: 0;
+      width: 0;
+      border-left: 1.5px dashed rgba(242, 232, 201, 0.48);
+      z-index: 4;
+      pointer-events: none;
     }
 
-    .loc-venue {
-      font-family: var(--font-heading);
-      font-weight: 700;
-      font-size: clamp(17px, 4.8vw, 21.5px);
-      line-height: 1.08;
-      letter-spacing: 0.015em;
-      color: var(--butter);
-      margin-bottom: 6px;
-      text-align: right;
-      overflow-wrap: anywhere;
+    .bp-notch {
+      position: absolute;
+      left: calc(100% - 68px - 7.5px);
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--butter);
+      z-index: 6;
+      pointer-events: none;
+      box-shadow: inset 0 0 0 1.5px rgba(59, 33, 20, 0.14);
     }
 
-    .loc-address {
+    .bp-notch-top { top: -8px; }
+    .bp-notch-bottom { bottom: -8px; }
+
+    /* Основная часть билета */
+    .bp-main {
+      padding: 16px 14px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .bp-serial {
       font-family: var(--font-body);
-      font-weight: 400;
-      font-size: clamp(11px, 3.1vw, 12.5px);
-      line-height: 1.48;
+      font-weight: 500;
+      font-size: clamp(9px, 2.5vw, 10.5px);
+      letter-spacing: 0.08em;
       color: var(--butter-soft);
       text-align: right;
-      overflow-wrap: anywhere;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bp-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: right;
+      margin-top: 2px;
+    }
+
+    .bp-title-line {
+      display: block;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(12.5px, 3.6vw, 15px);
+      line-height: 1.3;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--butter);
+      text-align: right;
+    }
+
+    .bp-title-line.venue-emph {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: clamp(16px, 4.5vw, 19px);
+      line-height: 1.08;
+      letter-spacing: 0.02em;
+    }
+
+    /* Нижняя строка из 4 колонок (как на референсе) */
+    .bp-meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(242, 232, 201, 0.2);
+      text-align: right;
+    }
+
+    .bp-meta-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .bp-meta-val {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: clamp(12px, 3.4vw, 14.5px);
+      line-height: 1.1;
+      color: var(--butter);
+      white-space: nowrap;
+    }
+
+    .bp-meta-label {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: clamp(8px, 2.2vw, 9.5px);
+      letter-spacing: 0.03em;
+      color: var(--butter-soft);
+      white-space: nowrap;
+    }
+
+    /* Правая часть с штрих-кодом */
+    .bp-stub {
+      padding: 14px 10px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .bp-barcode {
+      width: 100%;
+      height: 96px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        var(--butter) 0px,
+        var(--butter) 2px,
+        transparent 2px,
+        transparent 4px,
+        var(--butter) 4px,
+        var(--butter) 5px,
+        transparent 5px,
+        transparent 8px,
+        var(--butter) 8px,
+        var(--butter) 11px,
+        transparent 11px,
+        transparent 13px
+      );
+      opacity: 0.92;
+      border-radius: 2px;
+    }
+
+    .bp-stub-code {
+      display: inline-block;
+      transform: rotate(90deg);
+      transform-origin: center;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: var(--butter-soft);
+      white-space: nowrap;
+      text-transform: uppercase;
+      margin: 10px 0;
     }
 
     /* Символы для JS-анимации */
@@ -654,7 +644,7 @@
         padding: 22px 14px 26px;
       }
       .location-block {
-        padding: 26px 14px 34px;
+        padding: 26px 14px 36px;
       }
       .top-labels {
         font-size: 10px;
@@ -678,29 +668,21 @@
         width: 26px;
         height: 26px;
       }
-
-      .loc-card {
-        --ticket-stub: 48px;
-        --ticket-perf: 14px;
-        --scallop-r: 7px;
-        width: 99%;
+      .boarding-pass {
+        grid-template-columns: minmax(0, 1fr) 58px;
       }
-
-      .loc-ticket-main {
-        padding: 8px 8px 8px 2px;
-        gap: 6px;
+      .boarding-pass::after,
+      .bp-notch {
+        left: calc(100% - 58px);
       }
-
-      .loc-ticket-strip {
-        height: 14px;
+      .bp-notch {
+        left: calc(100% - 58px - 7.5px);
       }
-
-      .loc-ticket-center {
-        min-height: 104px;
+      .bp-main {
+        padding: 13px 10px 12px 15px;
       }
-
-      .loc-ticket-text {
-        padding: 8px 7px 7px 12px;
+      .bp-barcode {
+        height: 82px;
       }
     }
 
@@ -777,7 +759,7 @@
       }
 
       .forever-text {
-        font-size: clamp(12px, 1.4vw, 14px);
+        font-size: clamp(28px, 3.2vw, 38px);
       }
 
       .block-heading {
@@ -807,23 +789,41 @@
 
       .location-block {
         padding-top: 38px;
-        padding-bottom: 42px;
+        padding-bottom: 46px;
       }
 
       .loc-heading {
         font-size: clamp(34px, 4vw, 46px);
       }
 
-      .loc-card {
-        --ticket-stub: 58px;
-        --ticket-perf: 16px;
-        --scallop-r: 8.5px;
-        max-width: 375px;
-        margin-top: 38px;
+      .boarding-pass {
+        width: 94%;
+        max-width: 390px;
+        grid-template-columns: minmax(0, 1fr) 72px;
       }
 
-      .loc-ticket-center {
-        min-height: 118px;
+      .boarding-pass::after {
+        left: calc(100% - 72px);
+      }
+
+      .bp-notch {
+        left: calc(100% - 72px - 7.5px);
+      }
+
+      .bp-serial {
+        font-size: 11px;
+      }
+
+      .bp-title-line {
+        font-size: 15px;
+      }
+
+      .bp-title-line.venue-emph {
+        font-size: 20px;
+      }
+
+      .bp-barcode {
+        height: 104px;
       }
     }
 
@@ -924,75 +924,63 @@
 
       <!-- ================= БЛОК ЛОКАЦИИ ================= -->
       <section class="location-block" id="locationBlock" data-scroll-block aria-label="Где мы встретимся">
-        <div class="loc-arc-decor" aria-hidden="true"></div>
-
         <h2 class="loc-heading" data-anim="locHeading" data-delay="0.08" data-reveal-on-scroll="true">
           Где мы<br>встретимся
         </h2>
 
         <div class="loc-collage">
-          <div class="loc-arch-back" id="locArchBack" aria-hidden="true"></div>
+          <!-- Фото-карточка -->
+          <div class="loc-photo-card" id="locPhotoCard">
+            <img
+              id="locPhoto"
+              src="Изображение 21.jpeg"
+              alt="Место встречи Евы и Марка"
+              decoding="async"
+            />
+          </div>
 
-          <!-- Билет -->
-          <div class="loc-card" id="locCard">
-            <!-- Левый корешок -->
-            <div class="loc-ticket-stub">
-              <div class="loc-ticket-stub-box">
-                <span
-                  class="loc-ticket-code"
-                  data-anim="locTicketCode"
-                  data-delay="0.42"
-                  data-reveal-on-scroll="true"
-                >14.09.27</span>
+          <!-- Билет-бординг-пасс -->
+          <div class="boarding-pass" id="locCard">
+            <span class="bp-notch bp-notch-top" aria-hidden="true"></span>
+            <span class="bp-notch bp-notch-bottom" aria-hidden="true"></span>
+
+            <div class="bp-main">
+              <div
+                class="bp-serial"
+                data-anim="bpSerial"
+                data-delay="0.36"
+                data-reveal-on-scroll="true"
+              >№038765231930000</div>
+
+              <div class="bp-title">
+                <span class="bp-title-line" data-anim="bpTitle1" data-delay="0.52" data-reveal-on-scroll="true">НА КАМЧАТКУ, ГДЕ ГОРЫ</span>
+                <span class="bp-title-line venue-emph" data-anim="bpTitle2" data-delay="0.74" data-reveal-on-scroll="true">ВСТРЕЧАЮТ МОРЕ, А ВУЛКАНЫ</span>
+                <span class="bp-title-line" data-anim="bpTitle3" data-delay="0.96" data-reveal-on-scroll="true">РАССКАЗЫВАЮТ СВОИ ТАЙНЫ</span>
+              </div>
+
+              <div class="bp-meta">
+                <div class="bp-meta-col">
+                  <span class="bp-meta-val" data-anim="bpMetaV1" data-delay="1.16" data-reveal-on-scroll="true">14.09</span>
+                  <span class="bp-meta-label" data-anim="bpMetaL1" data-delay="1.22" data-reveal-on-scroll="true">дата</span>
+                </div>
+                <div class="bp-meta-col">
+                  <span class="bp-meta-val" data-anim="bpMetaV2" data-delay="1.26" data-reveal-on-scroll="true">16:00</span>
+                  <span class="bp-meta-label" data-anim="bpMetaL2" data-delay="1.32" data-reveal-on-scroll="true">время</span>
+                </div>
+                <div class="bp-meta-col">
+                  <span class="bp-meta-val" data-anim="bpMetaV3" data-delay="1.36" data-reveal-on-scroll="true">Е &amp; М</span>
+                  <span class="bp-meta-label" data-anim="bpMetaL3" data-delay="1.42" data-reveal-on-scroll="true">пара</span>
+                </div>
+                <div class="bp-meta-col">
+                  <span class="bp-meta-val" data-anim="bpMetaV4" data-delay="1.46" data-reveal-on-scroll="true">ЛЕСНАЯ</span>
+                  <span class="bp-meta-label" data-anim="bpMetaL4" data-delay="1.52" data-reveal-on-scroll="true">усадьба</span>
+                </div>
               </div>
             </div>
 
-            <!-- Линия перфорации из точек -->
-            <div class="loc-ticket-perf" aria-hidden="true"></div>
-
-            <!-- Основная часть -->
-            <div class="loc-ticket-main">
-              <!-- Верхняя полоса с пунктиром -->
-              <div class="loc-ticket-strip" aria-hidden="true">
-                <span class="loc-ticket-strip-line"></span>
-              </div>
-
-              <!-- Центральное окно: фото + текст справа -->
-              <div class="loc-ticket-center">
-                <img
-                  class="loc-ticket-photo"
-                  id="locPhoto"
-                  src="Изображение 21.jpeg"
-                  alt="Место встречи Евы и Марка"
-                  decoding="async"
-                />
-                <div class="loc-ticket-overlay" aria-hidden="true"></div>
-
-                <div class="loc-ticket-text">
-                  <h3
-                    class="loc-venue"
-                    data-anim="locVenue"
-                    data-delay="0.58"
-                    data-reveal-on-scroll="true"
-                  >
-                    Загородный клуб «Лесная усадьба»
-                  </h3>
-
-                  <p
-                    class="loc-address"
-                    data-anim="locAddress"
-                    data-delay="0.88"
-                    data-reveal-on-scroll="true"
-                  >
-                    Московская область, деревня Сосновка, улица Парковая, 12
-                  </p>
-                </div>
-              </div>
-
-              <!-- Нижняя полоса с пунктиром -->
-              <div class="loc-ticket-strip" aria-hidden="true">
-                <span class="loc-ticket-strip-line"></span>
-              </div>
+            <div class="bp-stub">
+              <div class="bp-barcode" aria-hidden="true"></div>
+              <span class="bp-stub-code" data-anim="bpStubCode" data-delay="1.58" data-reveal-on-scroll="true">14.09.27</span>
             </div>
           </div>
         </div>
@@ -1088,14 +1076,24 @@
           names:          { stagger: 42, dur: 780, y: 20, blur: 4,   scaleFrom: 0.93 },
           date:           { stagger: 24, dur: 640, y: 12, blur: 2.5, scaleFrom: 0.95 },
           today:          { stagger: 38, dur: 780, y: 18, blur: 3.5, scaleFrom: 0.94 },
-          forever:        { stagger: 15, dur: 560, y: 8,  blur: 1.8, scaleFrom: 0.97 },
+          forever:        { stagger: 18, dur: 620, y: 12, blur: 2.2, scaleFrom: 0.95 },
           blockHeading:   { stagger: 24, dur: 680, y: 18, blur: 3,   scaleFrom: 0.94 },
           blockParagraph: { stagger: 7,  dur: 460, y: 8,  blur: 1,   scaleFrom: 0.98 },
           calMonth:       { stagger: 16, dur: 520, y: 8,  blur: 1.4, scaleFrom: 0.96 },
           locHeading:     { stagger: 26, dur: 680, y: 18, blur: 3,   scaleFrom: 0.94 },
-          locTicketCode:  { stagger: 20, dur: 540, y: 8,  blur: 1.4, scaleFrom: 0.96 },
-          locVenue:       { stagger: 18, dur: 560, y: 10, blur: 1.6, scaleFrom: 0.96 },
-          locAddress:     { stagger: 7,  dur: 440, y: 7,  blur: 1,   scaleFrom: 0.98 }
+          bpSerial:       { stagger: 12, dur: 420, y: 6,  blur: 1,   scaleFrom: 0.98 },
+          bpTitle1:       { stagger: 14, dur: 460, y: 8,  blur: 1.2, scaleFrom: 0.97 },
+          bpTitle2:       { stagger: 16, dur: 520, y: 10, blur: 1.6, scaleFrom: 0.96 },
+          bpTitle3:       { stagger: 14, dur: 460, y: 8,  blur: 1.2, scaleFrom: 0.97 },
+          bpMetaV1:       { stagger: 16, dur: 440, y: 6,  blur: 1,   scaleFrom: 0.97 },
+          bpMetaL1:       { stagger: 10, dur: 380, y: 4,  blur: 0.8, scaleFrom: 0.98 },
+          bpMetaV2:       { stagger: 16, dur: 440, y: 6,  blur: 1,   scaleFrom: 0.97 },
+          bpMetaL2:       { stagger: 10, dur: 380, y: 4,  blur: 0.8, scaleFrom: 0.98 },
+          bpMetaV3:       { stagger: 16, dur: 440, y: 6,  blur: 1,   scaleFrom: 0.97 },
+          bpMetaL3:       { stagger: 10, dur: 380, y: 4,  blur: 0.8, scaleFrom: 0.98 },
+          bpMetaV4:       { stagger: 14, dur: 440, y: 6,  blur: 1,   scaleFrom: 0.97 },
+          bpMetaL4:       { stagger: 10, dur: 380, y: 4,  blur: 0.8, scaleFrom: 0.98 },
+          bpStubCode:     { stagger: 14, dur: 460, y: 6,  blur: 1,   scaleFrom: 0.98 }
         };
 
         const cfg = configs[group] || { stagger: 16, dur: 540, y: 10, blur: 2, scaleFrom: 0.95 };
@@ -1143,13 +1141,13 @@
       });
 
       /**
-       * 3. Визуальные элементы локации
+       * 3. Визуальные элементы локации (фото-карточка и билет)
        */
-      const locArchBack = document.getElementById('locArchBack');
+      const locPhotoCard = document.getElementById('locPhotoCard');
       const locCard = document.getElementById('locCard');
       const locationBlock = document.getElementById('locationBlock');
 
-      const locVisuals = [locArchBack, locCard].filter(Boolean);
+      const locVisuals = [locPhotoCard, locCard].filter(Boolean);
 
       if (!reduceMotion) {
         locVisuals.forEach((el) => { el.style.opacity = '0'; });
@@ -1161,32 +1159,35 @@
           return;
         }
 
-        const baseTransform = {
-          [locArchBack]: 'rotate(-4.5deg)',
-          [locCard]: 'rotate(1.4deg)'
-        };
-
-        const anims = [
-          { el: locArchBack, delay: 60,  fromY: 20, fromScale: 0.94 },
-          { el: locCard,     delay: 240, fromY: 26, fromScale: 0.95 }
-        ];
-
-        anims.forEach(({ el, delay, fromY, fromScale }) => {
-          if (!el || !el.animate) return;
-          const base = baseTransform[el] || '';
-          el.animate(
+        if (locPhotoCard && locPhotoCard.animate) {
+          locPhotoCard.animate(
             [
-              { opacity: 0, transform: `${base} translateY(${fromY}px) scale(${fromScale})` },
-              { opacity: 1, transform: `${base} translateY(0) scale(1)` }
+              { opacity: 0, transform: 'translateY(22px) scale(0.97)' },
+              { opacity: 1, transform: 'translateY(0) scale(1)' }
             ],
             {
-              duration: 820,
-              delay,
+              duration: 760,
+              delay: 40,
               easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
               fill: 'both'
             }
           );
-        });
+        }
+
+        if (locCard.animate) {
+          locCard.animate(
+            [
+              { opacity: 0, transform: 'translateY(28px) scale(0.95)' },
+              { opacity: 1, transform: 'translateY(0) scale(1)' }
+            ],
+            {
+              duration: 820,
+              delay: 180,
+              easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+              fill: 'both'
+            }
+          );
+        }
       }
 
       /**
@@ -1382,10 +1383,9 @@
       });
 
       const locImg = document.getElementById('locPhoto');
-      const locCenter = document.querySelector('.loc-ticket-center');
-      if (locImg && locCenter) {
+      if (locImg && locPhotoCard) {
         locImg.addEventListener('error', () => {
-          locCenter.style.background =
+          locPhotoCard.style.background =
             'linear-gradient(160deg, #4a2d1d 0%, #22120a 100%)';
           locImg.style.display = 'none';
         });
