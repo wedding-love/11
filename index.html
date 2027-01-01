@@ -77,37 +77,29 @@
       pointer-events: none;
     }
 
-    .ribbon-track {
-      display: flex;
-      width: max-content;
-      will-change: transform;
-    }
-
-    .ribbon-half {
-      display: flex;
-      flex-shrink: 0;
-    }
-
-    .ribbon-group {
+    .ribbon-inner {
       display: flex;
       align-items: center;
-      flex-shrink: 0;
-      gap: 10px;
-      padding: 8px 12px;
+      justify-content: center;
+      gap: 7px;
+      padding: 7px 10px;
+      width: 100%;
       font-family: var(--font-body);
       font-weight: 600;
-      font-size: clamp(10px, 2.7vw, 12px);
-      letter-spacing: 0.14em;
+      font-size: clamp(8.5px, 2.4vw, 11.5px);
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--chocolate-bg);
       white-space: nowrap;
+      overflow: hidden;
     }
 
     .ribbon-dot {
       color: var(--chocolate-bg);
-      opacity: 0.62;
+      opacity: 0.65;
       font-size: 0.95em;
       line-height: 1;
+      flex-shrink: 0;
     }
 
     .invitation-shell {
@@ -810,7 +802,7 @@
     .program-label {
       position: absolute;
       z-index: 5;
-      transform: translateY(calc(-100% - 10px));
+      transform: translateY(calc(-100% - 12px));
       font-family: var(--font-heading);
       font-weight: 700;
       font-size: clamp(16px, 4.6vw, 20px);
@@ -948,7 +940,7 @@
         height: min(84vh, 800px);
         max-height: 800px;
         overflow: hidden;
-        margin-top: 26px;
+        margin-top: 30px;
       }
 
       .poster {
@@ -1102,16 +1094,12 @@
 
   <!-- ================= ВЕРХНЯЯ СТАТИЧНАЯ ЛЕНТА ================= -->
   <div class="top-ribbon" aria-hidden="true">
-    <div class="ribbon-track" id="ribbonTrack">
-      <div class="ribbon-half" id="ribbonHalf">
-        <div class="ribbon-group">
-          <span>любовь</span><span class="ribbon-dot">•</span>
-          <span>свадьба</span><span class="ribbon-dot">•</span>
-          <span>счастье</span><span class="ribbon-dot">•</span>
-          <span>Ева &amp; Марк</span><span class="ribbon-dot">•</span>
-          <span>14.09.2027</span><span class="ribbon-dot">•</span>
-        </div>
-      </div>
+    <div class="ribbon-inner">
+      <span>любовь</span><span class="ribbon-dot">•</span>
+      <span>свадьба</span><span class="ribbon-dot">•</span>
+      <span>счастье</span><span class="ribbon-dot">•</span>
+      <span>Ева &amp; Марк</span><span class="ribbon-dot">•</span>
+      <span>14.09.2027</span>
     </div>
   </div>
 
@@ -1269,7 +1257,7 @@
             <path
               class="program-path"
               pathLength="1"
-              d="M60 34 L260 34 A31 31 0 0 1 260 96 L60 96 A31 31 0 0 0 60 158 L260 158 A31 31 0 0 1 260 220 L60 220 A31 31 0 0 0 60 282 L260 282 A31 31 0 0 1 260 344 L60 344"
+              d="M60 34 L260 34 A31 31 0 0 1 260 96 L60 96 A31 31 0 0 0 60 158 L260 158 A31 31 0 0 1 260 220 L60 220 A31 31 0 0 0 60 282 L260 282 A31 31 0 0 1 260 344"
             />
             <circle class="program-dot" cx="60" cy="34" r="4.6" style="--dot-delay:0.15s"></circle>
             <circle class="program-dot" cx="260" cy="96" r="4.6" style="--dot-delay:0.75s"></circle>
@@ -1515,98 +1503,7 @@
       }
 
       /**
-       * 6. Верхняя статичная лента: бесконечная прокрутка слов внутри
-       */
-      let ribbonRafId = null;
-      let ribbonOffset = 0;
-      let ribbonHalfWidth = 0;
-      let ribbonLastTs = 0;
-      let ribbonResizeTimer = null;
-      const ribbonSpeed = 58; // px/sec
-
-      function rebuildRibbon() {
-        const track = document.getElementById('ribbonTrack');
-        const half = document.getElementById('ribbonHalf');
-        if (!track || !half) return;
-
-        track.querySelectorAll('.ribbon-half.second').forEach((el) => el.remove());
-
-        const groups = Array.from(half.querySelectorAll('.ribbon-group'));
-        for (let i = 1; i < groups.length; i++) groups[i].remove();
-
-        const baseGroup = half.querySelector('.ribbon-group');
-        if (!baseGroup) return;
-
-        const baseWidth = baseGroup.getBoundingClientRect().width;
-        if (!baseWidth) return;
-
-        const viewportW = Math.max(window.innerWidth || 0, 360);
-        const neededWidth = viewportW + 80;
-        const count = Math.max(1, Math.ceil(neededWidth / baseWidth));
-
-        for (let i = 1; i < count; i++) {
-          const clone = baseGroup.cloneNode(true);
-          clone.setAttribute('aria-hidden', 'true');
-          half.appendChild(clone);
-        }
-
-        const secondHalf = half.cloneNode(true);
-        secondHalf.classList.add('second');
-        secondHalf.removeAttribute('id');
-        secondHalf.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
-        track.appendChild(secondHalf);
-
-        ribbonHalfWidth = half.getBoundingClientRect().width;
-        ribbonOffset = 0;
-        track.style.transform = 'translate3d(0, 0, 0)';
-      }
-
-      function startRibbonLoop() {
-        if (ribbonRafId) cancelAnimationFrame(ribbonRafId);
-        ribbonLastTs = 0;
-
-        function step(ts) {
-          if (!ribbonLastTs) ribbonLastTs = ts;
-          const dt = Math.min((ts - ribbonLastTs) / 1000, 0.05);
-          ribbonLastTs = ts;
-
-          if (ribbonHalfWidth > 0) {
-            ribbonOffset -= ribbonSpeed * dt;
-            if (ribbonOffset <= -ribbonHalfWidth) {
-              ribbonOffset += ribbonHalfWidth;
-            }
-            const track = document.getElementById('ribbonTrack');
-            if (track) {
-              track.style.transform = `translate3d(${ribbonOffset.toFixed(2)}px, 0, 0)`;
-            }
-          }
-
-          ribbonRafId = requestAnimationFrame(step);
-        }
-
-        ribbonRafId = requestAnimationFrame(step);
-      }
-
-      function initRibbon() {
-        rebuildRibbon();
-        startRibbonLoop();
-      }
-
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(initRibbon);
-      }
-      window.addEventListener('load', initRibbon);
-      setTimeout(initRibbon, 350);
-
-      window.addEventListener('resize', () => {
-        clearTimeout(ribbonResizeTimer);
-        ribbonResizeTimer = setTimeout(() => {
-          rebuildRibbon();
-        }, 160);
-      }, { passive: true });
-
-      /**
-       * 7. Активация блоков при прокрутке
+       * 6. Активация блоков при прокрутке
        */
       const activatedBlocks = new Set();
       let rafId = null;
@@ -1705,7 +1602,7 @@
       }
 
       /**
-       * 8. Анимация появления на requestAnimationFrame
+       * 7. Анимация появления на requestAnimationFrame
        */
       function easeOutCubic(t) {
         return 1 - Math.pow(1 - t, 3);
