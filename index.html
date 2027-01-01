@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Свадебное приглашение — Анастасия и Владимир</title>
+  <!-- Шрифты с поддержкой кириллицы -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Marck+Script&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Новая цветовая палитра (вместо желтого/белого — шалфей, терракота, сливки) */
+      --bg-outer: #26302b;         /* Глубокий лесной фон вокруг */
+      --bg-card: #fbf8f3;          /* Теплый сливочный фон карточки */
+      --accent-flower: #d88b82;    /* Пыльная роза / терракота для цветка */
+      --accent-flower-dark: #c4746b;
+      --text-main: #26302b;        /* Темно-зеленый графит для текста */
+      --text-date: #2b1d1c;        /* Темный шоколад для даты */
+      --overlay-text: #fffaf5;     /* Светлый оттенок для текста на фото */
+      --audio-color: #d88b82;      /* Цвет иконки звука */
+      --frame-shadow: rgba(18, 24, 21, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #36423c 0%, var(--bg-outer) 70%);
+      font-family: 'Cormorant Garamond', serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 12px 36px;
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    /* Верхняя плашка как в референсе */
+    .top-banner {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      position: relative;
+      letter-spacing: 0.18em;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-flower);
+      text-transform: uppercase;
+    }
+
+    .top-banner::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      opacity: 0.12;
+    }
+
+    .top-banner span {
+      opacity: 0.9;
+    }
+
+    /* Основная карточка приглашения */
+    .invitation-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-card);
+      border-radius: 6px;
+      padding: 24px 22px 28px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Контейнер для фото со штампованной рамкой */
+    .photo-frame-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4.15;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 10px 18px var(--frame-shadow));
+    }
+
+    .photo-frame {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      /* Заливка под clip-path */
+      background: #1f2421;
+      clip-path: url(#scallop-clip);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      user-select: none;
+    }
+
+    /* Легкое затемнение по краям, чтобы текст читался лучше */
+    .photo-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.12) 0%,
+        rgba(0, 0, 0, 0) 30%,
+        rgba(0, 0, 0, 0.05) 65%,
+        rgba(0, 0, 0, 0.42) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* Надпись Cafe сверху справа */
+    .cafe-script {
+      position: absolute;
+      top: 28px;
+      right: 22px;
+      font-family: 'Marck Script', cursive;
+      font-size: clamp(26px, 7vw, 34px);
+      line-height: 0.95;
+      color: var(--overlay-text);
+      opacity: 0.85;
+      transform: rotate(-8deg);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      z-index: 2;
+      text-align: left;
+      pointer-events: none;
+    }
+
+    .cafe-script small {
+      display: block;
+      font-size: 0.65em;
+      opacity: 0.9;
+      margin-left: 12px;
+    }
+
+    /* Имена справа снизу */
+    .names-script {
+      position: absolute;
+      bottom: 34px;
+      right: 20px;
+      font-family: 'Marck Script', cursive;
+      font-size: clamp(20px, 5.5vw, 25px);
+      line-height: 1.15;
+      color: var(--overlay-text);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      z-index: 2;
+      text-align: left;
+      pointer-events: none;
+    }
+
+    /* Цветок-клевер с датой */
+    .date-badge {
+      position: absolute;
+      left: -14px;
+      bottom: 18px;
+      width: 96px;
+      height: 96px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+      animation: gentleFloat 4s ease-in-out infinite;
+    }
+
+    .date-badge svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .date-text {
+      position: relative;
+      z-index: 2;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 1.1;
+      color: var(--text-date);
+      text-align: center;
+      transform: rotate(-10deg);
+      letter-spacing: 0.03em;
+    }
+
+    /* Нижний текст приглашения */
+    .invite-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: clamp(19px, 5.4vw, 23px);
+      line-height: 1.25;
+      letter-spacing: 0.06em;
+      text-align: center;
+      color: var(--text-main);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    /* Кнопка звука */
+    .audio-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--audio-color);
+      transition: transform 0.2s ease, color 0.2s ease;
+      border-radius: 50%;
+    }
+
+    .audio-btn:hover {
+      transform: scale(1.12);
+      color: var(--accent-flower-dark);
+    }
+
+    .audio-btn:active {
+      transform: scale(0.95);
+    }
+
+    .audio-btn svg {
+      width: 28px;
+      height: 28px;
+      overflow: visible;
+    }
+
+    .sound-wave {
+      opacity: 0.45;
+      transition: opacity 0.3s ease;
+      transform-origin: center;
+    }
+
+    .audio-btn.playing .sound-wave {
+      opacity: 1;
+      animation: wavePulse 1.2s ease-in-out infinite;
+    }
+
+    .audio-btn.playing .sound-wave-2 {
+      animation-delay: 0.25s;
+    }
+
+    @keyframes wavePulse {
+      0%, 100% {
+        transform: scale(0.92);
+        opacity: 0.55;
+      }
+      50% {
+        transform: scale(1.12);
+        opacity: 1;
+      }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-4px) rotate(2deg);
+      }
+    }
+
+    /* Скрытый SVG для маски */
+    .svg-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Скрытый SVG с clipPath для фигурной рамки -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <clipPath id="scallop-clip" clipPathUnits="userSpaceOnUse">
+        <!-- Координаты заполняются через JS -->
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- Верхний заголовок -->
+  <div class="top-banner">
+    <span>Wedding Invitation</span>
+  </div>
+
+  <!-- Карточка -->
+  <main class="invitation-card">
+    <div class="photo-frame-wrapper">
+      
+      <!-- Фигурная рамка с фото -->
+      <div class="photo-frame" id="photoFrame">
+        <!-- Фото из файла Изображение 19.jpeg -->
+        <img 
+          src="Изображение 19.jpeg" 
+          alt="Анастасия и Владимир" 
+          id="couplePhoto"
+        />
+      </div>
+
+      <!-- Надпись Cafe сверху справа -->
+      <div class="cafe-script" aria-hidden="true">
+        Cafe
+        <small>Vibes</small>
+      </div>
+
+      <!-- Имена снизу справа -->
+      <div class="names-script">
+        Анастасия<br>и Владимир
+      </div>
+
+      <!-- Цветок с датой -->
+      <div class="date-badge" aria-label="Дата свадьбы 20.08.2026">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <!-- 4-лепестковый цветок (квадрифолий) в новой терракотово-розовой гамме -->
+          <g transform="rotate(14 50 50)" fill="var(--accent-flower)">
+            <circle cx="50" cy="27" r="22" />
+            <circle cx="73" cy="50" r="22" />
+            <circle cx="50" cy="73" r="22" />
+            <circle cx="27" cy="50" r="22" />
+            <circle cx="50" cy="50" r="22" />
+          </g>
+        </svg>
+        <div class="date-text">
+          20.08.<br>2026
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Текст приглашения -->
+    <h1 class="invite-title">
+      Приглашаем<br>на нашу свадьбу
+    </h1>
+
+    <!-- Кнопка включения звука -->
+    <button class="audio-btn" id="audioBtn" title="Включить / выключить звук" aria-label="Включить звук">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Динамик -->
+        <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" fill-opacity="0.25" />
+        <!-- Волны звука -->
+        <path class="sound-wave sound-wave-1" d="M15.5 8.5a5 5 0 0 1 0 7" />
+        <path class="sound-wave sound-wave-2" d="M18.8 6a9 9 0 0 1 0 12" />
+      </svg>
+    </button>
+  </main>
+
+  <script>
+    /**
+     * 1. Генерация фигурной рамки (зубчатый край / штамп)
+     * Пересчитывается при загрузке и изменении размера окна
+     */
+    const photoFrame = document.getElementById('photoFrame');
+    const clipPath = document.getElementById('scallop-clip');
+
+    function buildScallopClipPath() {
+      const rect = photoFrame.getBoundingClientRect();
+      const W = rect.width;
+      const H = rect.height;
+      if (!W || !H) return;
+
+      const cols = 6; // количество лепестков по горизонтали
+      const rows = 7; // количество лепестков по вертикали
+      const R = Math.min(W / (cols * 2.05), H / (rows * 2.05));
+
+      const elements = [];
+
+      // Внутренний базовый прямоугольник
+      elements.push(
+        `<rect x="${R}" y="${R}" width="${W - 2 * R}" height="${H - 2 * R}" />`
+      );
+
+      // Верхние и нижние полукруги
+      const stepX = (W - 2 * R) / cols;
+      for (let i = 0; i < cols; i++) {
+        const cx = R + stepX * (i + 0.5);
+        elements.push(`<circle cx="${cx}" cy="${R}" r="${R}" />`);
+        elements.push(`<circle cx="${cx}" cy="${H - R}" r="${R}" />`);
+      }
+
+      // Боковые полукруги
+      const stepY = (H - 2 * R) / rows;
+      for (let j = 0; j < rows; j++) {
+        const cy = R + stepY * (j + 0.5);
+        elements.push(`<circle cx="${R}" cy="${cy}" r="${R}" />`);
+        elements.push(`<circle cx="${W - R}" cy="${cy}" r="${R}" />`);
+      }
+
+      // Угловые скругления
+      elements.push(`<circle cx="${R}" cy="${R}" r="${R}" />`);
+      elements.push(`<circle cx="${W - R}" cy="${R}" r="${R}" />`);
+      elements.push(`<circle cx="${R}" cy="${H - R}" r="${R}" />`);
+      elements.push(`<circle cx="${W - R}" cy="${H - R}" r="${R}" />`);
+
+      clipPath.innerHTML = elements.join('');
+    }
+
+    // Запуск после загрузки и при ресайзе
+    window.addEventListener('load', buildScallopClipPath);
+    window.addEventListener('resize', buildScallopClipPath);
+    if (window.ResizeObserver) {
+      new ResizeObserver(buildScallopClipPath).observe(photoFrame);
+    }
+
+    /**
+     * 2. Мелодичный звук при нажатии на иконку динамика (Web Audio API)
+     */
+    const audioBtn = document.getElementById('audioBtn');
+    let audioCtx = null;
+    let isPlaying = false;
+    let loopTimer = null;
+
+    function playRomanticChime() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      // Нежная арпеджио-последовательность (C major 7 / F major 9 оттенок)
+      const notes = [523.25, 659.25, 783.99, 987.77, 1046.50];
+      const now = audioCtx.currentTime;
+
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.16);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.16 + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.16 + 1.6);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now + idx * 0.16);
+        osc.stop(now + idx * 0.16 + 1.7);
+      });
+    }
+
+    audioBtn.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      audioBtn.classList.toggle('playing', isPlaying);
+
+      if (isPlaying) {
+        playRomanticChime();
+        loopTimer = setInterval(playRomanticChime, 3200);
+      } else {
+        clearInterval(loopTimer);
+      }
+    });
+  </script>
+</body>
+</html>
