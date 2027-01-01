@@ -2,461 +2,617 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Соня и Артём — Свадебное приглашение</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#140d12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Анастасия и Владимир — Приглашение на свадьбу</title>
+
   <!-- Шрифты с кириллицей -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Montserrat:wght@300;400;500&family=Playfair+Display:wght@600;700&family=Prata&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-sky: #86b7dc;
-      --bg-sky-light: #a5cbe8;
-      --card-top: #f6f7f9;
-      --card-bottom: #f6f7f9;
-      --tape-bg: #46698c;
-      --text-blue: #527596;
-      --text-dark: #36516d;
-      --text-muted: #5a748f;
-      --white: #ffffff;
-      --polaroid-shadow: rgba(20, 40, 65, 0.28);
+      /* Палитра: глубокий сливово-винный + терракотово-янтарный + сливочный */
+      --bg-page: #140d12;
+      --bg-poster: #2a1723;
+      --accent-love: #d97a54;
+      --accent-glow: #f0a37e;
+      --text-cream: #f6efe6;
+      --text-muted: #d9cbbd;
+      --bottom-bg: #f6efe6;
+      --bottom-text: #2a1723;
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      height: 100%;
+      background: var(--bg-page);
+      overscroll-behavior-y: none;
     }
 
     body {
       min-height: 100vh;
-      background: linear-gradient(180deg, var(--bg-sky-light) 0%, var(--bg-sky) 100%);
+      min-height: 100dvh;
+      background: radial-gradient(circle at 50% 15%, #331e2b 0%, var(--bg-page) 72%);
       font-family: 'Montserrat', sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 24px 12px 40px;
-      color: var(--text-dark);
-      overflow-x: hidden;
-    }
-
-    /* Основная вертикальная карточка */
-    .invite-card {
-      width: 100%;
-      max-width: 390px;
-      background: var(--card-top);
-      border-radius: 3px;
-      box-shadow: 0 22px 50px rgba(24, 53, 82, 0.32);
-      overflow: hidden;
-      position: relative;
+      color: var(--text-cream);
       display: flex;
       flex-direction: column;
-    }
-
-    /* Верхняя повторяющаяся лента */
-    .top-tape {
-      width: 100%;
-      background: var(--tape-bg);
-      color: #dbe9f7;
-      font-size: 9px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 5px 0;
-      overflow: hidden;
-      white-space: nowrap;
-      display: flex;
-      justify-content: center;
-      opacity: 0.92;
-    }
-
-    .tape-track {
-      display: inline-flex;
-      gap: 14px;
       align-items: center;
+      padding: calc(var(--safe-top) + 8px) 0 calc(var(--safe-bottom) + 12px);
+      overflow-x: hidden;
+      touch-action: manipulation;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .tape-track span {
-      opacity: 0.85;
-    }
-
-    .tape-track i {
-      font-style: normal;
-      opacity: 0.55;
-    }
-
-    /* Верхний текстовый блок */
-    .header-section {
-      position: relative;
-      z-index: 3;
-      padding: 30px 22px 18px;
+    /* Компактная верхняя строка для мобильного */
+    .top-preview-text {
+      width: 100%;
+      max-width: 430px;
       text-align: center;
-      background: linear-gradient(
-        180deg,
-        #f6f7f9 0%,
-        #f6f7f9 78%,
-        rgba(246, 247, 249, 0.82) 90%,
-        rgba(246, 247, 249, 0) 100%
-      );
-    }
-
-    .subtitle-script {
-      font-family: 'Caveat', cursive;
-      font-size: 20px;
-      color: var(--text-blue);
-      opacity: 0.9;
-      margin-bottom: 6px;
-      letter-spacing: 0.02em;
-    }
-
-    .names-wrapper {
-      position: relative;
-      display: inline-block;
-      margin: 2px auto 14px;
-    }
-
-    .name-main {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 500;
-      font-size: clamp(44px, 13vw, 56px);
-      line-height: 0.95;
-      letter-spacing: 0.04em;
-      color: var(--text-blue);
-      text-transform: uppercase;
-    }
-
-    .name-second-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 2px;
-    }
-
-    .and-word {
-      font-family: 'Caveat', cursive;
-      font-size: 22px;
-      color: var(--text-dark);
-      opacity: 0.85;
-      transform: translateY(-6px);
-    }
-
-    .name-second {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 500;
-      font-size: clamp(42px, 12.5vw, 54px);
-      line-height: 0.95;
-      letter-spacing: 0.04em;
-      color: var(--text-blue);
-      text-transform: uppercase;
-    }
-
-    .invite-text {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 400;
-      font-size: 11.5px;
-      line-height: 1.55;
-      color: var(--text-muted);
-      max-width: 265px;
-      margin: 0 auto;
+      font-weight: 300;
+      font-size: clamp(13px, 3.6vw, 16px);
+      letter-spacing: 0.14em;
+      color: rgba(246, 239, 230, 0.72);
+      text-transform: uppercase;
+      padding: 4px 16px 10px;
+      flex-shrink: 0;
     }
 
-    /* Декоративные звездочки */
-    .sparkle {
-      position: absolute;
-      color: var(--text-blue);
-      pointer-events: none;
-      animation: twinkle 3.5s ease-in-out infinite;
-    }
-
-    .sparkle svg {
-      display: block;
+    /* Основной постер — на мобильном занимает всю ширину */
+    .poster-card {
       width: 100%;
-      height: 100%;
-      fill: currentColor;
+      max-width: 430px;
+      flex: 1 0 auto;
+      background: var(--bg-poster);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.7);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border-radius: 2px;
     }
 
-    .sp-1 { width: 11px; height: 11px; top: 18px; left: 48px; opacity: 0.65; animation-delay: 0.2s; }
-    .sp-2 { width: 12px; height: 12px; top: 78px; right: 75px; opacity: 0.55; animation-delay: 1.1s; }
-    .sp-3 { width: 16px; height: 16px; top: 96px; left: 54px; opacity: 0.85; animation-delay: 0.6s; }
-    .sp-4 { width: 8px; height: 8px; bottom: 18px; left: 58px; opacity: 0.5; animation-delay: 1.8s; }
-    .sp-5 { width: 15px; height: 15px; bottom: 4px; right: 28px; opacity: 0.85; animation-delay: 0.9s; }
-
-    /* Секция с фоном моря и полароидами */
-    .collage-section {
+    /* Верхняя тёмная часть постера */
+    .poster-hero {
       position: relative;
       width: 100%;
-      min-height: 455px;
-      margin-top: -22px;
+      flex: 1 1 auto;
+      min-height: clamp(470px, 68dvh, 610px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: clamp(24px, 5.5dvh, 38px) 16px 0;
       overflow: hidden;
+      isolation: isolate;
     }
 
-    /* Фоновое фото побережья и волн */
-    .coast-bg {
+    /* Фоновый лес, перекрашенный в сливово-винные оттенки */
+    .foliage-bg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 35%;
-      z-index: 1;
+      object-position: center;
+      z-index: -3;
+      filter: sepia(0.65) hue-rotate(295deg) saturate(1.35) brightness(0.54) contrast(1.12);
+      transform: scale(1.05);
+      pointer-events: none;
     }
 
-    /* Плавное растворение фона сверху в белый */
-    .coast-fade-top {
+    /* Виньетка и тёплое свечение в центре */
+    .poster-hero::before {
+      content: "";
       position: absolute;
-      top: 0;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(217, 122, 84, 0.16) 0%, transparent 56%),
+        linear-gradient(
+          180deg,
+          rgba(20, 13, 18, 0.52) 0%,
+          rgba(42, 23, 35, 0.20) 42%,
+          rgba(20, 13, 18, 0.72) 100%
+        );
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* Лёгкая текстура */
+    .poster-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 0);
+      background-size: 16px 16px;
+      opacity: 0.35;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Верхние строки */
+    .hero-top-text {
+      text-align: center;
+      margin-bottom: clamp(14px, 3dvh, 24px);
+      z-index: 2;
+      flex-shrink: 0;
+    }
+
+    .hero-top-text .inv-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: clamp(11px, 3.2vw, 13px);
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .hero-top-text .inv-date {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: clamp(10.5px, 3vw, 12px);
+      letter-spacing: 0.14em;
+      color: rgba(246, 239, 230, 0.85);
+    }
+
+    /* Блок LOVE + рукописные имена (пропорционально ширине карточки) */
+    .love-block {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      margin-bottom: clamp(38px, 7dvh, 56px);
+      z-index: 3;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .name-script-top {
+      position: absolute;
+      top: -32%;
+      left: 4%;
+      font-family: 'Caveat', cursive;
+      font-weight: 500;
+      font-size: clamp(28px, 8.8vw, 40px);
+      line-height: 1;
+      color: var(--text-cream);
+      transform: rotate(-6deg);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+      z-index: 4;
+      animation: floatSoftTop 4.5s ease-in-out infinite;
+    }
+
+    .love-word {
+      font-family: 'Prata', 'Playfair Display', serif;
+      font-weight: 600;
+      font-size: clamp(66px, 21vw, 94px);
+      line-height: 0.9;
+      letter-spacing: 0.03em;
+      color: var(--accent-love);
+      text-transform: uppercase;
+      text-shadow:
+        0 6px 24px rgba(0, 0, 0, 0.6),
+        0 0 20px rgba(217, 122, 84, 0.28);
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .name-script-bottom {
+      position: absolute;
+      bottom: -36%;
+      right: 5%;
+      font-family: 'Caveat', cursive;
+      font-weight: 500;
+      font-size: clamp(28px, 8.8vw, 40px);
+      line-height: 1;
+      color: var(--text-cream);
+      transform: rotate(-4deg);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+      z-index: 4;
+      animation: floatSoftBottom 5s ease-in-out 0.7s infinite;
+    }
+
+    /* Область фото пары в нижней части постера */
+    .couple-photo-area {
+      position: relative;
+      width: 100%;
+      height: clamp(205px, 32dvh, 280px);
+      margin-top: auto;
+      z-index: 2;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .couple-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #coupleCanvas,
+    #fallbackPhoto {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center 42%;
+    }
+
+    #fallbackPhoto {
+      display: none;
+    }
+
+    /* Мягкий переход к нижнему блоку */
+    .hero-bottom-fade {
+      position: absolute;
       left: 0;
       right: 0;
-      height: 90px;
+      bottom: 0;
+      height: 48px;
       background: linear-gradient(
         to bottom,
-        #f6f7f9 0%,
-        rgba(246, 247, 249, 0.75) 40%,
-        rgba(246, 247, 249, 0) 100%
+        rgba(20, 13, 18, 0) 0%,
+        rgba(20, 13, 18, 0.55) 65%,
+        rgba(20, 13, 18, 0.92) 100%
       );
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    /* Обертка для полароидов */
-    .polaroids-wrap {
-      position: relative;
-      z-index: 3;
-      width: 100%;
-      height: 410px;
-    }
-
-    /* Скрепка (paperclip) */
-    .paperclip {
-      position: absolute;
-      width: 22px;
-      height: 44px;
-      z-index: 5;
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
-      pointer-events: none;
-    }
-
-    /* Левый узкий полароид (фотолента из 3 кадров) */
-    .polaroid-strip {
-      position: absolute;
-      top: 22px;
-      left: 58px;
-      width: 96px;
-      background: var(--white);
-      padding: 6px 6px 10px;
-      box-shadow: 0 10px 24px var(--polaroid-shadow);
-      transform: rotate(-11deg);
-      z-index: 3;
-      transition: transform 0.35s ease;
-    }
-
-    .polaroid-strip:hover {
-      transform: rotate(-8deg) scale(1.03);
-      z-index: 6;
-    }
-
-    .polaroid-strip .paperclip {
-      top: -18px;
-      right: 14px;
-      transform: rotate(14deg);
-    }
-
-    .strip-photos {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .strip-photos img {
-      width: 100%;
-      height: 86px;
-      object-fit: cover;
-      display: block;
-      filter: saturate(0.92) contrast(0.98);
-    }
-
-    /* Главный полароид справа */
-    .polaroid-main {
-      position: absolute;
-      top: 76px;
-      right: 34px;
-      width: 204px;
-      background: var(--white);
-      padding: 8px 8px 12px;
-      box-shadow: 0 14px 30px var(--polaroid-shadow);
-      transform: rotate(6.5deg);
       z-index: 4;
-      transition: transform 0.35s ease;
+      pointer-events: none;
     }
 
-    .polaroid-main:hover {
-      transform: rotate(3.5deg) scale(1.03);
-      z-index: 6;
-    }
-
-    .polaroid-main .paperclip {
-      top: -16px;
-      right: 18px;
-      transform: rotate(8deg);
-    }
-
-    .polaroid-main img {
-      width: 100%;
-      height: 215px;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      filter: saturate(0.95);
-    }
-
-    .polaroid-caption {
-      font-family: 'Caveat', cursive;
-      font-size: 15px;
-      color: #567594;
+    /* Нижняя светлая секция */
+    .poster-bottom {
+      background: var(--bottom-bg);
+      color: var(--bottom-text);
+      padding: 22px 20px calc(24px + var(--safe-bottom) * 0.4);
       text-align: center;
-      margin-top: 8px;
-      letter-spacing: 0.02em;
+      position: relative;
+      z-index: 5;
+      flex-shrink: 0;
     }
 
-    /* Нижняя волнистая граница */
-    .wave-bottom {
-      position: relative;
-      z-index: 4;
-      width: 100%;
-      margin-top: -74px;
-      line-height: 0;
+    .bottom-big-title {
+      font-family: 'Playfair Display', 'Prata', serif;
+      font-weight: 600;
+      font-size: clamp(19px, 5.4vw, 25px);
+      letter-spacing: 0.08em;
+      line-height: 1.22;
+      text-transform: uppercase;
+      color: var(--bottom-text);
+      margin-bottom: 10px;
+    }
+
+    .bottom-subtitle {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: clamp(11px, 3.1vw, 12.5px);
+      line-height: 1.6;
+      letter-spacing: 0.03em;
+      color: rgba(42, 23, 35, 0.78);
+      max-width: 310px;
+      margin: 0 auto 14px;
+    }
+
+    .details-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(42, 23, 35, 0.16);
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(13.5px, 3.8vw, 16px);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--bottom-text);
+    }
+
+    .details-row .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent-love);
+      flex-shrink: 0;
+    }
+
+    /* Частицы */
+    .particles {
+      position: absolute;
+      inset: 0;
       pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
     }
 
-    .wave-bottom svg {
-      width: 100%;
-      height: 82px;
-      display: block;
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--accent-glow);
+      opacity: 0.45;
+      filter: blur(0.5px);
+      will-change: transform, opacity;
+      animation: riseParticle linear infinite;
     }
 
-    /* Нижняя белая плашка */
-    .bottom-area {
-      background: var(--card-bottom);
-      height: 82px;
-      position: relative;
-      z-index: 4;
+    @keyframes riseParticle {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.55; }
+      80% { opacity: 0.35; }
+      100% { transform: translateY(-240px) scale(1.25); opacity: 0; }
     }
 
-    @keyframes twinkle {
-      0%, 100% { transform: scale(0.9) rotate(0deg); opacity: 0.55; }
-      50% { transform: scale(1.18) rotate(12deg); opacity: 1; }
+    @keyframes floatSoftTop {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-3px) rotate(-4.5deg); }
     }
 
-    @media (max-width: 360px) {
-      .polaroid-strip { left: 38px; width: 88px; }
-      .polaroid-main { right: 22px; width: 188px; }
-      .polaroid-main img { height: 195px; }
+    @keyframes floatSoftBottom {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-3px) rotate(-2.5deg); }
+    }
+
+    /* Совсем узкие экраны (320–350px) */
+    @media (max-width: 350px) {
+      .poster-hero {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+      .couple-photo-area {
+        height: 195px;
+      }
+      .details-row {
+        gap: 7px;
+      }
+    }
+
+    /* Планшеты/десктоп: аккуратная карточка по центру */
+    @media (min-width: 500px) {
+      body {
+        padding-top: 24px;
+        padding-bottom: 24px;
+      }
+      .poster-card {
+        border-radius: 6px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .particle,
+      .name-script-top,
+      .name-script-bottom {
+        animation: none !important;
+      }
     }
   </style>
 </head>
 <body>
 
-  <main class="invite-card">
-    
-    <!-- Верхняя лента MUKHOMOR -->
-    <div class="top-tape" aria-hidden="true">
-      <div class="tape-track">
-        <span>MUKHOMOR</span><i>|</i>
-        <span>MUKHOMOR</span><i>|</i>
-        <span>MUKHOMOR</span><i>|</i>
-        <span>MUKHOMOR</span><i>|</i>
-        <span>MUKHOMOR</span><i>|</i>
-        <span>MUKHOMOR</span>
-      </div>
-    </div>
+  <div class="top-preview-text">Долгожданная свадьба</div>
 
-    <!-- Заголовок и имена -->
-    <header class="header-section">
-      <!-- Декоративные звездочки -->
-      <span class="sparkle sp-1">
-        <svg viewBox="0 0 24 24"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
-      </span>
-      <span class="sparkle sp-2">
-        <svg viewBox="0 0 24 24"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
-      </span>
-      <span class="sparkle sp-3">
-        <svg viewBox="0 0 24 24"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
-      </span>
-      <span class="sparkle sp-4">
-        <svg viewBox="0 0 24 24"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
-      </span>
-      <span class="sparkle sp-5">
-        <svg viewBox="0 0 24 24"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
-      </span>
-
-      <p class="subtitle-script">День нашей свадьбы</p>
-
-      <div class="names-wrapper">
-        <div class="name-main">СОНЯ</div>
-        <div class="name-second-row">
-          <span class="and-word">и</span>
-          <span class="name-second">АРТЁМ</span>
-        </div>
-      </div>
-
-      <p class="invite-text">
-        С большим трепетом приглашаем вас<br>
-        на долгожданный праздник — нашу свадьбу!
-      </p>
-    </header>
-
-    <!-- Коллаж на фоне моря -->
-    <section class="collage-section">
-      <!-- Фоновое изображение побережья и волн (можно заменить на свое) -->
-      <img 
-        class="coast-bg" 
-        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85" 
-        alt="Морское побережье"
+  <main class="poster-card">
+    <section class="poster-hero">
+      <!-- Фоновый лес (тонируется в сливово-винный) -->
+      <img
+        class="foliage-bg"
+        src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=900&q=85"
+        alt=""
+        aria-hidden="true"
       />
-      <div class="coast-fade-top"></div>
 
-      <div class="polaroids-wrap">
-        
-        <!-- Левый полароид-лента из 3 фото -->
-        <div class="polaroid-strip">
-          <svg class="paperclip" viewBox="0 0 32 64" fill="none" stroke="#b7c2ce" stroke-width="2.6" stroke-linecap="round">
-            <path d="M10 18v28a6 6 0 0 0 12 0V12a8 8 0 0 0-16 0v34a10 10 0 0 0 20 0V22"/>
-          </svg>
-          <div class="strip-photos">
-            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80" alt="Пара 1" />
-            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80" alt="Пара 2" />
-            <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=400&q=80" alt="Пара 3" />
-          </div>
-        </div>
+      <div class="particles" id="particles" aria-hidden="true"></div>
 
-        <!-- Главный полароид -->
-        <div class="polaroid-main">
-          <svg class="paperclip" viewBox="0 0 32 64" fill="none" stroke="#b7c2ce" stroke-width="2.6" stroke-linecap="round">
-            <path d="M10 18v28a6 6 0 0 0 12 0V12a8 8 0 0 0-16 0v34a10 10 0 0 0 20 0V22"/>
-          </svg>
-          <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80" alt="Соня и Артём" />
-          <div class="polaroid-caption">Соня и Артём • 15 августа 2027</div>
-        </div>
-
+      <div class="hero-top-text">
+        <p class="inv-label">Приглашение на свадьбу</p>
+        <p class="inv-date">20.08.2026</p>
       </div>
+
+      <div class="love-block">
+        <span class="name-script-top">Анастасия</span>
+        <h1 class="love-word" id="loveWord">LOVE</h1>
+        <span class="name-script-bottom">Владимир</span>
+      </div>
+
+      <div class="couple-photo-area" id="photoArea">
+        <div class="couple-canvas-wrap" id="canvasWrap">
+          <canvas id="coupleCanvas"></canvas>
+          <img id="fallbackPhoto" src="Изображение 19.jpeg" alt="Анастасия и Владимир" />
+        </div>
+      </div>
+
+      <div class="hero-bottom-fade"></div>
     </section>
 
-    <!-- Волнистый переход -->
-    <div class="wave-bottom" aria-hidden="true">
-      <svg viewBox="0 0 390 82" preserveAspectRatio="none">
-        <path 
-          d="M0,46 C35,68 75,76 120,58 C165,40 195,10 242,18 C288,26 318,68 355,60 C372,56 382,46 390,38 L390,82 L0,82 Z" 
-          fill="#f6f7f9"
-        />
-      </svg>
-    </div>
-
-    <!-- Нижний отступ -->
-    <div class="bottom-area"></div>
-
+    <section class="poster-bottom">
+      <h2 class="bottom-big-title">
+        Долгожданное<br>событие
+      </h2>
+      <p class="bottom-subtitle">
+        С радостью и трепетом приглашаем вас разделить с нами самый счастливый день нашей жизни.
+      </p>
+      <div class="details-row">
+        <span>20.08.2026</span>
+        <span class="dot"></span>
+        <span>Анастасия &amp; Владимир</span>
+      </div>
+    </section>
   </main>
 
+  <script>
+    (() => {
+      const photoSrc = 'Изображение 19.jpeg';
+      const canvas = document.getElementById('coupleCanvas');
+      const fallbackPhoto = document.getElementById('fallbackPhoto');
+      const canvasWrap = document.getElementById('canvasWrap');
+      const ctx = canvas.getContext('2d');
+
+      let sourceImg = new Image();
+      let imgLoaded = false;
+      let imgFailed = false;
+
+      sourceImg.onload = () => {
+        imgLoaded = true;
+        renderCoupleCanvas();
+      };
+
+      sourceImg.onerror = () => {
+        imgFailed = true;
+        canvas.style.display = 'none';
+        fallbackPhoto.style.display = 'block';
+      };
+
+      sourceImg.src = photoSrc;
+
+      /**
+       * Отрисовка фото пары из скриншота Изображение 19.jpeg:
+       * - Автоматический ретина-размер под ширину телефона (DPR)
+       * - Режим cover (без искажений пропорций на любом экране)
+       * - Мягкое растворение краёв прямо внутри Canvas (100% кроссбраузерно на iOS/Android)
+       */
+      function renderCoupleCanvas() {
+        if (!imgLoaded || imgFailed) return;
+
+        const rect = canvasWrap.getBoundingClientRect();
+        const cssW = Math.max(1, Math.round(rect.width));
+        const cssH = Math.max(1, Math.round(rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+
+        canvas.width = Math.round(cssW * dpr);
+        canvas.height = Math.round(cssH * dpr);
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, cssW, cssH);
+
+        const sw = sourceImg.naturalWidth;
+        const sh = sourceImg.naturalHeight;
+
+        // Координаты пары внутри Изображение 19.jpeg (доли исходника)
+        const cropX = sw * 0.20;
+        const cropY = sh * 0.315;
+        const cropW = sw * 0.62;
+        const cropH = sh * 0.425;
+
+        // Вычисляем cover-масштаб, чтобы сохранить пропорции без растяжения
+        const scale = Math.max(cssW / cropW, cssH / cropH);
+        const drawW = cropW * scale;
+        const drawH = cropH * scale;
+        const offsetX = (cssW - drawW) / 2;
+        const offsetY = (cssH - drawH) * 0.45; // чуть выше центра, акцент на лицах
+
+        ctx.drawImage(
+          sourceImg,
+          cropX, cropY, cropW, cropH,
+          offsetX, offsetY, drawW, drawH
+        );
+
+        // Тёплая тонировка под палитру постера
+        ctx.globalCompositeOperation = 'soft-light';
+        const tint = ctx.createLinearGradient(0, 0, 0, cssH);
+        tint.addColorStop(0, 'rgba(120, 65, 95, 0.34)');
+        tint.addColorStop(1, 'rgba(217, 122, 84, 0.26)');
+        ctx.fillStyle = tint;
+        ctx.fillRect(0, 0, cssW, cssH);
+
+        // Мягкое растворение верхнего и боковых краёв фото в фон постера
+        ctx.globalCompositeOperation = 'destination-in';
+        const maskGrad = ctx.createRadialGradient(
+          cssW * 0.5, cssH * 0.56, cssH * 0.12,
+          cssW * 0.5, cssH * 0.52, Math.max(cssW * 0.64, cssH * 0.86)
+        );
+        maskGrad.addColorStop(0, 'rgba(0,0,0,1)');
+        maskGrad.addColorStop(0.62, 'rgba(0,0,0,0.96)');
+        maskGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = maskGrad;
+        ctx.fillRect(0, 0, cssW, cssH);
+
+        // Дополнительное растворение самого верха фото
+        const topFade = ctx.createLinearGradient(0, 0, 0, cssH * 0.28);
+        topFade.addColorStop(0, 'rgba(0,0,0,0)');
+        topFade.addColorStop(1, 'rgba(0,0,0,1)');
+        ctx.fillStyle = topFade;
+        ctx.fillRect(0, 0, cssW, cssH * 0.28);
+
+        ctx.globalCompositeOperation = 'source-over';
+      }
+
+      // Пересчёт при повороте экрана / ресайзе / смене адресной строки в мобильном браузере
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(renderCoupleCanvas).observe(canvasWrap);
+      }
+      window.addEventListener('resize', renderCoupleCanvas);
+      window.addEventListener('orientationchange', () => {
+        setTimeout(renderCoupleCanvas, 160);
+      });
+
+      /**
+       * Фоновые частицы
+       */
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = window.innerWidth < 380 ? 11 : 15;
+
+      function spawnParticle(xPercent = null) {
+        const p = document.createElement('span');
+        p.className = 'particle';
+        p.style.left = xPercent !== null ? `${xPercent}%` : `${Math.random() * 100}%`;
+        p.style.bottom = `${10 + Math.random() * 38}%`;
+        const size = 2 + Math.random() * 3.6;
+        p.style.width = `${size}px`;
+        p.style.height = `${size}px`;
+        p.style.animationDuration = `${5 + Math.random() * 6}s`;
+        p.style.animationDelay = `${Math.random() * 5}s`;
+        particlesContainer.appendChild(p);
+        return p;
+      }
+
+      for (let i = 0; i < particleCount; i++) {
+        spawnParticle();
+      }
+
+      /**
+       * Тап по слову LOVE: пульсация + тактильный отклик + всплеск частиц
+       */
+      const loveWord = document.getElementById('loveWord');
+
+      loveWord.addEventListener('pointerdown', () => {
+        if ('vibrate' in navigator) {
+          try { navigator.vibrate(12); } catch (e) {}
+        }
+
+        if (loveWord.animate) {
+          loveWord.animate(
+            [
+              { transform: 'scale(1)' },
+              { transform: 'scale(1.07)' },
+              { transform: 'scale(1)' }
+            ],
+            { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+          );
+        }
+
+        // Всплеск нескольких частиц рядом с центром
+        for (let i = 0; i < 4; i++) {
+          const burst = spawnParticle(35 + Math.random() * 30);
+          burst.style.bottom = '48%';
+          burst.style.animationDuration = '2.6s';
+          burst.style.animationDelay = '0s';
+          setTimeout(() => burst.remove(), 2800);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
