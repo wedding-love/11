@@ -67,7 +67,7 @@
       top: 0;
       left: 0;
       right: 0;
-      z-index: 1000;
+      z-index: 9999;
       background: var(--butter);
       border-top: 2px solid var(--chocolate-bg);
       border-bottom: 2px solid var(--chocolate-bg);
@@ -75,6 +75,8 @@
       overflow: hidden;
       box-shadow: 0 3px 12px rgba(40, 20, 10, 0.22);
       pointer-events: none;
+      -webkit-transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0);
     }
 
     .ribbon-inner {
@@ -726,7 +728,7 @@
       width: 100%;
       background: var(--chocolate-bg);
       color: var(--butter);
-      padding: 26px 22px 34px;
+      padding: 26px 16px 34px;
       overflow: hidden;
       flex-shrink: 0;
       isolation: isolate;
@@ -749,7 +751,7 @@
     .program-timeline {
       position: relative;
       width: 100%;
-      max-width: 380px;
+      max-width: 420px;
       margin: 0;
       aspect-ratio: 320 / 380;
       overflow: visible;
@@ -766,6 +768,7 @@
       z-index: 1;
     }
 
+    /* Линия статична, без прорисовки и без движения вниз */
     .program-path {
       fill: none;
       stroke: rgba(242, 232, 201, 0.82);
@@ -773,13 +776,6 @@
       stroke-linecap: round;
       stroke-linejoin: round;
       vector-effect: non-scaling-stroke;
-      stroke-dasharray: 1;
-      stroke-dashoffset: 1;
-      transition: stroke-dashoffset 3.4s cubic-bezier(0.33, 1, 0.68, 1);
-    }
-
-    .program-block.is-active .program-path {
-      stroke-dashoffset: 0;
     }
 
     .program-dot {
@@ -814,17 +810,17 @@
     }
 
     .program-label-left {
-      left: 17%;
+      left: 10%;
       text-align: left;
     }
 
     .program-label-right {
-      right: 17%;
+      right: 10%;
       text-align: right;
     }
 
     .program-label-last {
-      right: 17%;
+      right: 10%;
       text-align: right;
     }
 
@@ -863,7 +859,7 @@
         padding: 26px 10px 36px;
       }
       .program-block {
-        padding: 20px 14px 30px;
+        padding: 20px 12px 30px;
       }
       .names-single {
         font-size: clamp(26px, 10vw, 34px);
@@ -904,11 +900,11 @@
         font-size: clamp(14px, 4.2vw, 17px);
       }
       .program-label-left {
-        left: 15%;
+        left: 9%;
       }
       .program-label-right,
       .program-label-last {
-        right: 15%;
+        right: 9%;
       }
     }
 
@@ -1058,7 +1054,7 @@
       }
 
       .program-timeline {
-        max-width: 390px;
+        max-width: 430px;
       }
 
       .program-label {
@@ -1077,10 +1073,6 @@
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
-      }
-      .program-path {
-        stroke-dashoffset: 0 !important;
-        transition: none !important;
       }
       .program-dot {
         opacity: 1 !important;
@@ -1256,15 +1248,14 @@
           <svg class="program-svg" viewBox="0 0 320 380" preserveAspectRatio="none" aria-hidden="true">
             <path
               class="program-path"
-              pathLength="1"
-              d="M60 34 L260 34 A31 31 0 0 1 260 96 L60 96 A31 31 0 0 0 60 158 L260 158 A31 31 0 0 1 260 220 L60 220 A31 31 0 0 0 60 282 L260 282 A31 31 0 0 1 260 344"
+              d="M32 34 L288 34 A31 31 0 0 1 288 96 L32 96 A31 31 0 0 0 32 158 L288 158 A31 31 0 0 1 288 220 L32 220 A31 31 0 0 0 32 282 L288 282 A31 31 0 0 1 288 344"
             />
-            <circle class="program-dot" cx="60" cy="34" r="4.6" style="--dot-delay:0.15s"></circle>
-            <circle class="program-dot" cx="260" cy="96" r="4.6" style="--dot-delay:0.75s"></circle>
-            <circle class="program-dot" cx="60" cy="158" r="4.6" style="--dot-delay:1.35s"></circle>
-            <circle class="program-dot" cx="260" cy="220" r="4.6" style="--dot-delay:1.95s"></circle>
-            <circle class="program-dot" cx="60" cy="282" r="4.6" style="--dot-delay:2.55s"></circle>
-            <circle class="program-dot" cx="260" cy="344" r="4.6" style="--dot-delay:3.15s"></circle>
+            <circle class="program-dot" cx="32" cy="34" r="4.6" style="--dot-delay:0.15s"></circle>
+            <circle class="program-dot" cx="288" cy="96" r="4.6" style="--dot-delay:0.75s"></circle>
+            <circle class="program-dot" cx="32" cy="158" r="4.6" style="--dot-delay:1.35s"></circle>
+            <circle class="program-dot" cx="288" cy="220" r="4.6" style="--dot-delay:1.95s"></circle>
+            <circle class="program-dot" cx="32" cy="282" r="4.6" style="--dot-delay:2.55s"></circle>
+            <circle class="program-dot" cx="288" cy="344" r="4.6" style="--dot-delay:3.15s"></circle>
           </svg>
 
           <div class="program-label program-label-left" style="top: 8.947%" data-anim="programStep" data-delay="0.22" data-reveal-on-scroll="true">
