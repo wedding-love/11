@@ -76,14 +76,12 @@
       pointer-events: none;
       -webkit-transform: translate3d(0, 0, 0);
       transform: translate3d(0, 0, 0);
-      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
-      will-change: transform, opacity;
     }
 
+    /* Скрывается мгновенно, без анимации движения */
     .top-ribbon.is-hidden {
-      transform: translate3d(0, -110%, 0);
-      -webkit-transform: translate3d(0, -110%, 0);
       opacity: 0;
+      visibility: hidden;
     }
 
     .ribbon-track {
@@ -786,7 +784,8 @@
       z-index: 1;
     }
 
-    /* Прямая вертикальная линия по центру */
+    /* S-образная линия (зигзаг); последний отрезок продлён горизонтально,
+       параллельно линии первого события */
     .program-path {
       fill: none;
       stroke: rgba(242, 232, 201, 0.82);
@@ -836,23 +835,20 @@
       color: var(--butter);
     }
 
-    /* Симметрично относительно центральной линии */
+    /* Чередование подписей слева/справа */
     .program-label-left {
-      left: auto;
-      right: calc(50% + 12px);
-      text-align: right;
+      left: 10%;
+      text-align: left;
     }
 
     .program-label-right {
-      left: calc(50% + 12px);
-      right: auto;
-      text-align: left;
+      right: 10%;
+      text-align: right;
     }
 
     .program-label-last {
-      left: calc(50% + 12px);
-      right: auto;
-      text-align: left;
+      right: 10%;
+      text-align: right;
     }
 
     .program-dash {
@@ -925,11 +921,11 @@
         font-size: clamp(14px, 4.2vw, 17px);
       }
       .program-label-left {
-        right: calc(50% + 8px);
+        left: 9%;
       }
       .program-label-right,
       .program-label-last {
-        left: calc(50% + 8px);
+        right: 9%;
       }
     }
 
@@ -1101,9 +1097,6 @@
       }
       .ribbon-track {
         animation: none;
-      }
-      .top-ribbon {
-        transition: none;
       }
       .program-dot {
         opacity: 1 !important;
@@ -1286,36 +1279,39 @@
 
         <div class="program-timeline" id="programTimeline">
           <svg class="program-svg" viewBox="0 0 320 380" preserveAspectRatio="none" aria-hidden="true">
-            <path class="program-path" d="M160 34 L160 368" />
-            <circle class="program-dot" cx="160" cy="34" r="4.6" style="--dot-delay:0.15s"></circle>
-            <circle class="program-dot" cx="160" cy="100" r="4.6" style="--dot-delay:0.75s"></circle>
-            <circle class="program-dot" cx="160" cy="166" r="4.6" style="--dot-delay:1.35s"></circle>
-            <circle class="program-dot" cx="160" cy="232" r="4.6" style="--dot-delay:1.95s"></circle>
-            <circle class="program-dot" cx="160" cy="298" r="4.6" style="--dot-delay:2.55s"></circle>
-            <circle class="program-dot" cx="160" cy="368" r="4.6" style="--dot-delay:3.15s"></circle>
+            <path
+              class="program-path"
+              d="M32 34 L288 34 A31 31 0 0 1 288 96 L32 96 A31 31 0 0 0 32 158 L288 158 A31 31 0 0 1 288 220 L32 220 A31 31 0 0 0 32 282 L288 282 A31 31 0 0 1 288 344 L32 344"
+            />
+            <circle class="program-dot" cx="32" cy="34" r="4.6" style="--dot-delay:0.15s"></circle>
+            <circle class="program-dot" cx="288" cy="96" r="4.6" style="--dot-delay:0.75s"></circle>
+            <circle class="program-dot" cx="32" cy="158" r="4.6" style="--dot-delay:1.35s"></circle>
+            <circle class="program-dot" cx="288" cy="220" r="4.6" style="--dot-delay:1.95s"></circle>
+            <circle class="program-dot" cx="32" cy="282" r="4.6" style="--dot-delay:2.55s"></circle>
+            <circle class="program-dot" cx="288" cy="344" r="4.6" style="--dot-delay:3.15s"></circle>
           </svg>
 
           <div class="program-label program-label-left" style="top: 8.947%" data-anim="programStep" data-delay="0.22" data-reveal-on-scroll="true">
             <span class="program-time">12:00</span><span class="program-dash"> — </span>Встреча гостей
           </div>
 
-          <div class="program-label program-label-right" style="top: 26.316%" data-anim="programStep" data-delay="0.82" data-reveal-on-scroll="true">
+          <div class="program-label program-label-right" style="top: 25.263%" data-anim="programStep" data-delay="0.82" data-reveal-on-scroll="true">
             <span class="program-time">12:30</span><span class="program-dash"> — </span>Церемония
           </div>
 
-          <div class="program-label program-label-left" style="top: 43.684%" data-anim="programStep" data-delay="1.42" data-reveal-on-scroll="true">
+          <div class="program-label program-label-left" style="top: 41.579%" data-anim="programStep" data-delay="1.42" data-reveal-on-scroll="true">
             <span class="program-time">14:00</span><span class="program-dash"> — </span>Фуршет
           </div>
 
-          <div class="program-label program-label-right" style="top: 61.053%" data-anim="programStep" data-delay="2.02" data-reveal-on-scroll="true">
+          <div class="program-label program-label-right" style="top: 57.895%" data-anim="programStep" data-delay="2.02" data-reveal-on-scroll="true">
             <span class="program-time">16:00</span><span class="program-dash"> — </span>Банкет
           </div>
 
-          <div class="program-label program-label-left" style="top: 78.421%" data-anim="programStep" data-delay="2.62" data-reveal-on-scroll="true">
+          <div class="program-label program-label-left" style="top: 74.211%" data-anim="programStep" data-delay="2.62" data-reveal-on-scroll="true">
             <span class="program-time">19:00</span><span class="program-dash"> — </span>Танцы
           </div>
 
-          <div class="program-label program-label-right program-label-last" style="top: 96.842%" data-anim="programStep" data-delay="3.22" data-reveal-on-scroll="true">
+          <div class="program-label program-label-right program-label-last" style="top: 90.526%" data-anim="programStep" data-delay="3.22" data-reveal-on-scroll="true">
             <span class="program-time">22:00</span><span class="program-dash"> — </span>Торт и фейерверк
           </div>
         </div>
@@ -1630,7 +1626,6 @@
           }
         }
 
-        // Триггер, когда верх блока дошёл до середины видимой области
         const mid = top + (bottom - top) * 0.5;
         return rect.top <= mid && rect.bottom > top;
       }
@@ -1657,8 +1652,6 @@
         }
 
         if ('IntersectionObserver' in window) {
-          /* Зона срабатывания — верхние 20%..50% вьюпорта.
-             Блок запускается, когда его верх доходит примерно до середины экрана. */
           const observer = new IntersectionObserver(
             (entries) => {
               entries.forEach((entry) => {
@@ -1706,7 +1699,7 @@
       }
 
       /**
-       * 7. Лента показывается только на первом экране
+       * 7. Лента показывается только на первом экране (скрывается мгновенно)
        */
       const posterEl = document.getElementById('poster');
       const ribbonEl = document.querySelector('.top-ribbon');
