@@ -780,8 +780,6 @@
       z-index: 1;
     }
 
-    /* Сегменты линии рисуются последовательно; концы совпадают,
-       поэтому линия выглядит непрерывной */
     .program-path {
       fill: none;
       stroke: rgba(242, 232, 201, 0.82);
@@ -818,7 +816,6 @@
       transform: scale(1);
     }
 
-    /* Событие — курсивный шрифт */
     .program-label {
       position: absolute;
       z-index: 5;
@@ -834,7 +831,6 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
     }
 
-    /* Время — прямой жирный шрифт */
     .program-time {
       font-style: normal;
       font-weight: 700;
@@ -851,7 +847,6 @@
       text-align: right;
     }
 
-    /* Последняя подпись — слева, ровно под 12:00 */
     .program-label-last {
       left: 10%;
       right: auto;
@@ -905,7 +900,7 @@
       margin: 0 auto 24px;
     }
 
-    /* Палитра 3 × 2 */
+    /* Палитра 3 × 2 со ступенчатой высотой плиток */
     .dc-palette {
       position: relative;
       z-index: 2;
@@ -914,7 +909,13 @@
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      grid-template-rows: repeat(2, auto);
+      gap: 10px;
+      align-items: start;
+    }
+
+    .dc-col {
+      display: flex;
+      flex-direction: column;
       gap: 12px;
     }
 
@@ -922,7 +923,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .dc-swatch {
@@ -934,13 +935,22 @@
         0 6px 14px rgba(59, 33, 20, 0.10);
     }
 
-    /* Новая палитра */
-    .dc-swatch-1 { background: #c9a7a0; } /* пыльная роза */
-    .dc-swatch-2 { background: #8a9a7b; } /* шалфей */
-    .dc-swatch-3 { background: #c39a4a; } /* горчица */
-    .dc-swatch-4 { background: #a65f3e; } /* терракота */
-    .dc-swatch-5 { background: #5c1f27; } /* бургунди */
-    .dc-swatch-6 { background: #3f4142; } /* графит */
+    /* Разная высота плиток, как на референсе */
+    .dc-swatch--short {
+      aspect-ratio: 1 / 0.78;
+    }
+
+    .dc-swatch--tall {
+      aspect-ratio: 1 / 1.35;
+    }
+
+    /* Твои оттенки */
+    .dc-swatch-1 { background: #a9b0a1; } /* мягкий зелёный */
+    .dc-swatch-2 { background: #3f4a36; } /* хвойный зелёный */
+    .dc-swatch-3 { background: #4f5648; } /* серо-зелёный */
+    .dc-swatch-4 { background: #6e4a2d; } /* тёплый коричневый */
+    .dc-swatch-5 { background: #4b0d12; } /* винный */
+    .dc-swatch-6 { background: #3a1f12; } /* горький шоколад */
 
     .dc-label {
       font-family: var(--font-heading);
@@ -1032,33 +1042,9 @@
       pointer-events: none;
     }
 
+    /* Подписи и затемнение у слайдов убраны */
     .dc-slide::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(
-        180deg,
-        rgba(24, 13, 7, 0) 45%,
-        rgba(24, 13, 7, 0.72) 100%
-      );
-      pointer-events: none;
-    }
-
-    .dc-slide-caption {
-      position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 12px;
-      z-index: 2;
-      font-family: var(--font-heading);
-      font-style: italic;
-      font-weight: 600;
-      font-size: clamp(13px, 3.4vw, 16px);
-      line-height: 1.12;
-      color: var(--butter);
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
-      text-align: left;
+      content: none;
     }
 
     .dc-nav {
@@ -1194,6 +1180,9 @@
       }
       .dc-palette {
         gap: 8px;
+      }
+      .dc-col {
+        gap: 10px;
       }
       .dc-label {
         font-size: 9px;
@@ -1376,6 +1365,10 @@
 
       .dc-palette {
         max-width: 440px;
+        gap: 12px;
+      }
+
+      .dc-col {
         gap: 14px;
       }
 
@@ -1591,7 +1584,6 @@
 
         <div class="program-timeline" id="programTimeline">
           <svg class="program-svg" viewBox="0 0 320 380" preserveAspectRatio="none" aria-hidden="true">
-            <!-- Сегменты сведены встык: конец каждого = начало следующего -->
             <path class="program-path program-seg" pathLength="1" style="--seg-delay:0.15s; --seg-dur:0.60s"
               d="M32 34 L288 34 A31 31 0 0 1 288 96" />
             <path class="program-path program-seg" pathLength="1" style="--seg-delay:0.75s; --seg-dur:0.60s"
@@ -1647,36 +1639,51 @@
           мы будем рады, если ваши наряды<br>будут поддерживать атмосферу свадьбы
         </p>
 
-        <!-- Палитра 3 × 2 -->
+        <!-- Палитра 3 × 2 со ступенчатой высотой плиток -->
         <div class="dc-palette">
-          <div class="dc-card">
-            <div class="dc-swatch dc-swatch-1" data-whole="true" data-delay="0.46" data-reveal-on-scroll="true"></div>
-            <span class="dc-label" data-whole="true" data-delay="0.52" data-reveal-on-scroll="true">пыльная<br>роза</span>
+          <div class="dc-col">
+            <div class="dc-card">
+              <div class="dc-swatch dc-swatch--short dc-swatch-1"
+                   data-whole="true" data-delay="0.46" data-reveal-on-scroll="true"></div>
+              <span class="dc-label"
+                    data-whole="true" data-delay="0.52" data-reveal-on-scroll="true">мягкий<br>зелёный</span>
+            </div>
+            <div class="dc-card">
+              <div class="dc-swatch dc-swatch--tall dc-swatch-3"
+                   data-whole="true" data-delay="0.56" data-reveal-on-scroll="true"></div>
+              <span class="dc-label"
+                    data-whole="true" data-delay="0.62" data-reveal-on-scroll="true">серо-<br>зелёный</span>
+            </div>
           </div>
 
-          <div class="dc-card">
-            <div class="dc-swatch dc-swatch-2" data-whole="true" data-delay="0.56" data-reveal-on-scroll="true"></div>
-            <span class="dc-label" data-whole="true" data-delay="0.62" data-reveal-on-scroll="true">шалфей</span>
+          <div class="dc-col">
+            <div class="dc-card">
+              <div class="dc-swatch dc-swatch--tall dc-swatch-2"
+                   data-whole="true" data-delay="0.66" data-reveal-on-scroll="true"></div>
+              <span class="dc-label"
+                    data-whole="true" data-delay="0.72" data-reveal-on-scroll="true">хвойный<br>зелёный</span>
+            </div>
+            <div class="dc-card">
+              <div class="dc-swatch dc-swatch--short dc-swatch-4"
+                   data-whole="true" data-delay="0.76" data-reveal-on-scroll="true"></div>
+              <span class="dc-label"
+                    data-whole="true" data-delay="0.82" data-reveal-on-scroll="true">тёплый<br>коричневый</span>
+            </div>
           </div>
 
-          <div class="dc-card">
-            <div class="dc-swatch dc-swatch-3" data-whole="true" data-delay="0.66" data-reveal-on-scroll="true"></div>
-            <span class="dc-label" data-whole="true" data-delay="0.72" data-reveal-on-scroll="true">горчица</span>
-          </div>
-
-          <div class="dc-card">
-            <div class="dc-swatch dc-swatch-4" data-whole="true" data-delay="0.76" data-reveal-on-scroll="true"></div>
-            <span class="dc-label" data-whole="true" data-delay="0.82" data-reveal-on-scroll="true">терракота</span>
-          </div>
-
-          <div class="dc-card">
-            <div class="dc-swatch dc-swatch-5" data-whole="true" data-delay="0.86" data-reveal-on-scroll="true"></div>
-            <span class="dc-label" data-whole="true" data-delay="0.92" data-reveal-on-scroll="true">бургунди</span>
-          </div>
-
-          <div class="dc-card">
-            <div class="dc-swatch dc-swatch-6" data-whole="true" data-delay="0.96" data-reveal-on-scroll="true"></div>
-            <span class="dc-label" data-whole="true" data-delay="1.02" data-reveal-on-scroll="true">графит</span>
+          <div class="dc-col">
+            <div class="dc-card">
+              <div class="dc-swatch dc-swatch--short dc-swatch-5"
+                   data-whole="true" data-delay="0.86" data-reveal-on-scroll="true"></div>
+              <span class="dc-label"
+                    data-whole="true" data-delay="0.92" data-reveal-on-scroll="true">винный</span>
+            </div>
+            <div class="dc-card">
+              <div class="dc-swatch dc-swatch--tall dc-swatch-6"
+                   data-whole="true" data-delay="0.96" data-reveal-on-scroll="true"></div>
+              <span class="dc-label"
+                    data-whole="true" data-delay="1.02" data-reveal-on-scroll="true">горький<br>шоколад</span>
+            </div>
           </div>
         </div>
 
@@ -1684,29 +1691,24 @@
           примеры образов
         </p>
 
-        <!-- Необычный слайдер-колода -->
+        <!-- Слайдер-колода без подписей -->
         <div class="dc-slider" id="dcSlider" role="region" aria-label="Примеры образов для дресс-кода" tabindex="0"
              data-whole="true" data-delay="1.24" data-reveal-on-scroll="true">
           <div class="dc-stage" id="dcStage">
             <article class="dc-slide">
               <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=70" alt="Пример образа 1" loading="lazy" decoding="async" />
-              <div class="dc-slide-caption">Образ 01 · пыльная роза + шалфей</div>
             </article>
             <article class="dc-slide">
               <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=800&q=70" alt="Пример образа 2" loading="lazy" decoding="async" />
-              <div class="dc-slide-caption">Образ 02 · горчица + графит</div>
             </article>
             <article class="dc-slide">
               <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=70" alt="Пример образа 3" loading="lazy" decoding="async" />
-              <div class="dc-slide-caption">Образ 03 · терракота + сливочный</div>
             </article>
             <article class="dc-slide">
               <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=70" alt="Пример образа 4" loading="lazy" decoding="async" />
-              <div class="dc-slide-caption">Образ 04 · бургунди + шалфей</div>
             </article>
             <article class="dc-slide">
               <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=800&q=70" alt="Пример образа 5" loading="lazy" decoding="async" />
-              <div class="dc-slide-caption">Образ 05 · графит + пыльная роза</div>
             </article>
           </div>
 
