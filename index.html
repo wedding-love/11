@@ -78,7 +78,6 @@
       transform: translate3d(0, 0, 0);
     }
 
-    /* Скрывается мгновенно, без анимации движения */
     .top-ribbon.is-hidden {
       opacity: 0;
       visibility: hidden;
@@ -176,7 +175,6 @@
       pointer-events: none;
     }
 
-    /* Имена пары и дата — крупнее и ниже */
     .header-block {
       position: relative;
       z-index: 5;
@@ -234,7 +232,6 @@
       z-index: 2;
     }
 
-    /* Нижняя подпись — цитата */
     .bottom-caption {
       position: relative;
       z-index: 6;
@@ -297,7 +294,6 @@
       margin-bottom: 28px;
     }
 
-    /* Календарь */
     .calendar {
       width: 100%;
       margin-top: 4px;
@@ -784,8 +780,7 @@
       z-index: 1;
     }
 
-    /* S-образная линия (зигзаг); последний отрезок — горизонтальный,
-       заканчивается под первым событием (x=32) */
+    /* Сегменты линии рисуются последовательно */
     .program-path {
       fill: none;
       stroke: rgba(242, 232, 201, 0.82);
@@ -793,6 +788,16 @@
       stroke-linecap: round;
       stroke-linejoin: round;
       vector-effect: non-scaling-stroke;
+    }
+
+    .program-seg {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset var(--seg-dur, 0.6s) cubic-bezier(0.45, 0, 0.25, 1) var(--seg-delay, 0s);
+    }
+
+    .program-block.is-active .program-seg {
+      stroke-dashoffset: 0;
     }
 
     .program-dot {
@@ -835,7 +840,6 @@
       color: var(--butter);
     }
 
-    /* Чередование подписей слева/справа */
     .program-label-left {
       left: 10%;
       text-align: left;
@@ -856,6 +860,157 @@
     .program-dash {
       color: rgba(242, 232, 201, 0.72);
       margin: 0 2px;
+    }
+
+    /* ================= БЛОК ДРЕСС-КОДА (СВЕТЛЫЙ ФОН) ================= */
+    .dresscode-block {
+      position: relative;
+      width: 100%;
+      background: var(--butter);
+      color: var(--chocolate-bg);
+      padding: 34px 12px 50px;
+      overflow: hidden;
+      flex-shrink: 0;
+      isolation: isolate;
+    }
+
+    .dc-heading {
+      position: relative;
+      z-index: 3;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: clamp(30px, 9vw, 46px);
+      line-height: 0.94;
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      color: #3b2114;
+      text-align: right;
+      margin-bottom: 18px;
+      padding-right: 4px;
+    }
+
+    .dc-subtitle {
+      position: relative;
+      z-index: 3;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: clamp(16.5px, 4.4vw, 22px);
+      line-height: 1.18;
+      letter-spacing: 0.01em;
+      color: #3b2114;
+      text-align: center;
+      max-width: 94%;
+      margin: 0 auto 26px;
+    }
+
+    .dc-palette {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 10px;
+      padding: 24px 82px 44px;
+    }
+
+    .dc-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dc-col-left {
+      margin-top: 16px;
+    }
+
+    .dc-slot {
+      position: relative;
+      width: 100%;
+    }
+
+    .dc-swatch {
+      width: 100%;
+      border-radius: 14px;
+      box-shadow:
+        inset 0 0 0 1px rgba(59, 33, 20, 0.10),
+        0 6px 14px rgba(59, 33, 20, 0.10);
+    }
+
+    /* Другая палитра (гармонирует с шоколадно-сливочным приглашением) */
+    .dc-swatch-1 { height: 112px; background: #e6dac3; } /* сливочный */
+    .dc-swatch-3 { height: 196px; background: #5c4638; } /* кофейный мокко */
+    .dc-swatch-5 { height: 104px; background: #521b1e; } /* винный */
+
+    .dc-swatch-2 { height: 194px; background: #6c735d; } /* оливковый шалфей */
+    .dc-swatch-4 { height: 124px; background: #a66b45; } /* тёплая терракота */
+    .dc-swatch-6 { height: 152px; background: #2e190f; } /* горький шоколад */
+
+    .dc-callout {
+      position: absolute;
+      width: 78px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      pointer-events: none;
+    }
+
+    .dc-callout-left {
+      right: calc(100% + 4px);
+      flex-direction: row;
+      justify-content: flex-end;
+    }
+
+    .dc-callout-right {
+      left: calc(100% + 4px);
+      flex-direction: row;
+      justify-content: flex-start;
+    }
+
+    .dc-label {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-style: italic;
+      font-size: clamp(11px, 2.9vw, 13px);
+      line-height: 1.05;
+      color: #3b2114;
+      white-space: normal;
+    }
+
+    .dc-callout-left .dc-label {
+      text-align: right;
+    }
+
+    .dc-callout-right .dc-label {
+      text-align: left;
+    }
+
+    .dc-arrow {
+      width: 28px;
+      height: 24px;
+      flex-shrink: 0;
+      overflow: visible;
+    }
+
+    .dc-arrow path {
+      fill: none;
+      stroke: #3b2114;
+      stroke-width: 1.15;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .dc-callout-top {
+      top: -18px;
+    }
+
+    .dc-callout-middle {
+      bottom: 8px;
+    }
+
+    .dc-callout-bottom {
+      bottom: -34px;
     }
 
     /* Символы для JS-анимации */
@@ -883,6 +1038,9 @@
       }
       .program-block {
         padding: 20px 12px 30px;
+      }
+      .dresscode-block {
+        padding: 26px 8px 40px;
       }
       .names-single {
         font-size: clamp(26px, 10vw, 34px);
@@ -916,7 +1074,8 @@
       .pt-barcode {
         height: 104px;
       }
-      .program-heading {
+      .program-heading,
+      .dc-heading {
         font-size: clamp(26px, 8.2vw, 34px);
       }
       .program-label {
@@ -928,6 +1087,19 @@
       }
       .program-label-right {
         right: 9%;
+      }
+      .dc-palette {
+        padding: 20px 64px 40px;
+      }
+      .dc-callout {
+        width: 62px;
+      }
+      .dc-arrow {
+        width: 22px;
+        height: 20px;
+      }
+      .dc-label {
+        font-size: 9.5px;
       }
     }
 
@@ -992,7 +1164,8 @@
         padding-right: 32px;
       }
 
-      .location-block {
+      .location-block,
+      .dresscode-block {
         padding-left: 20px;
         padding-right: 20px;
       }
@@ -1043,7 +1216,8 @@
         padding-bottom: 44px;
       }
 
-      .loc-heading {
+      .loc-heading,
+      .dc-heading {
         font-size: clamp(34px, 4vw, 46px);
       }
 
@@ -1083,6 +1257,20 @@
       .program-label {
         font-size: clamp(18px, 2vw, 22px);
       }
+
+      .dresscode-block {
+        padding-top: 38px;
+        padding-bottom: 50px;
+      }
+
+      .dc-subtitle {
+        font-size: clamp(19px, 2vw, 23px);
+      }
+
+      .dc-palette {
+        max-width: 440px;
+        padding: 26px 86px 46px;
+      }
     }
 
     @media (min-width: 1400px) {
@@ -1099,6 +1287,10 @@
       }
       .ribbon-track {
         animation: none;
+      }
+      .program-seg {
+        stroke-dashoffset: 0 !important;
+        transition: none !important;
       }
       .program-dot {
         opacity: 1 !important;
@@ -1281,10 +1473,18 @@
 
         <div class="program-timeline" id="programTimeline">
           <svg class="program-svg" viewBox="0 0 320 380" preserveAspectRatio="none" aria-hidden="true">
-            <path
-              class="program-path"
-              d="M32 34 L288 34 A31 31 0 0 1 288 96 L32 96 A31 31 0 0 0 32 158 L288 158 A31 31 0 0 1 288 220 L32 220 A31 31 0 0 0 32 282 L288 282 A31 31 0 0 1 288 344 L32 344"
-            />
+            <!-- Сегменты линии: рисуются последовательно синхронно с событиями -->
+            <path class="program-path program-seg" pathLength="1" style="--seg-delay:0.15s; --seg-dur:0.60s"
+              d="M32 34 L288 34 A31 31 0 0 1 288 96" />
+            <path class="program-path program-seg" pathLength="1" style="--seg-delay:0.75s; --seg-dur:0.60s"
+              d="M288 96 L32 96 A31 31 0 0 0 32 158" />
+            <path class="program-path program-seg" pathLength="1" style="--seg-delay:1.35s; --seg-dur:0.60s"
+              d="M32 158 L288 158 A31 31 0 0 1 288 220" />
+            <path class="program-path program-seg" pathLength="1" style="--seg-delay:1.95s; --seg-dur:0.60s"
+              d="M288 220 L32 220 A31 31 0 0 0 32 282" />
+            <path class="program-path program-seg" pathLength="1" style="--seg-delay:2.55s; --seg-dur:0.60s"
+              d="M32 282 L288 282 A31 31 0 0 1 288 344 L32 344" />
+
             <circle class="program-dot" cx="32" cy="34" r="4.6" style="--dot-delay:0.15s"></circle>
             <circle class="program-dot" cx="288" cy="96" r="4.6" style="--dot-delay:0.75s"></circle>
             <circle class="program-dot" cx="32" cy="158" r="4.6" style="--dot-delay:1.35s"></circle>
@@ -1315,6 +1515,97 @@
 
           <div class="program-label program-label-left program-label-last" style="top: 90.526%" data-anim="programStep" data-delay="3.22" data-reveal-on-scroll="true">
             <span class="program-time">22:00</span><span class="program-dash"> — </span>Торт и фейерверк
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= БЛОК ДРЕСС-КОДА ================= -->
+      <section class="dresscode-block" id="dresscodeBlock" data-scroll-block aria-label="Дресс-код">
+        <h2 class="dc-heading" data-anim="dcHeading" data-delay="0.05" data-reveal-on-scroll="true">
+          Дресс-<br>код
+        </h2>
+
+        <p class="dc-subtitle" data-anim="dcSubtitle" data-delay="0.32" data-reveal-on-scroll="true">
+          мы будем рады, если ваши наряды<br>будут поддерживать атмосферу свадьбы
+        </p>
+
+        <div class="dc-palette">
+          <!-- Левая колонка -->
+          <div class="dc-col dc-col-left">
+            <!-- 1: Сливочный / беж -->
+            <div class="dc-slot dc-slot-1">
+              <div class="dc-callout dc-callout-left dc-callout-top" data-whole="true" data-delay="0.58" data-reveal-on-scroll="true">
+                <span class="dc-label">нежный<br>бежевый</span>
+                <svg class="dc-arrow" viewBox="0 0 40 32" aria-hidden="true">
+                  <path d="M4 8 C16 8 24 12 32 24" />
+                  <path d="M26 23 L33 25 L33 17" />
+                </svg>
+              </div>
+              <div class="dc-swatch dc-swatch-1" data-whole="true" data-delay="0.46" data-reveal-on-scroll="true"></div>
+            </div>
+
+            <!-- 3: Кофейный мокко -->
+            <div class="dc-slot dc-slot-3">
+              <div class="dc-callout dc-callout-left dc-callout-middle" data-whole="true" data-delay="0.78" data-reveal-on-scroll="true">
+                <span class="dc-label">кофейный<br>мокко</span>
+                <svg class="dc-arrow" viewBox="0 0 40 44" aria-hidden="true">
+                  <path d="M4 36 C4 18 16 10 32 14" />
+                  <path d="M26 10 L33 14 L28 21" />
+                </svg>
+              </div>
+              <div class="dc-swatch dc-swatch-3" data-whole="true" data-delay="0.66" data-reveal-on-scroll="true"></div>
+            </div>
+
+            <!-- 5: Винный -->
+            <div class="dc-slot dc-slot-5">
+              <div class="dc-callout dc-callout-left dc-callout-bottom" data-whole="true" data-delay="0.98" data-reveal-on-scroll="true">
+                <span class="dc-label">винный</span>
+                <svg class="dc-arrow" viewBox="0 0 40 30" aria-hidden="true">
+                  <path d="M4 24 C12 10 24 10 32 20" />
+                  <path d="M26 21 L33 20 L30 14" />
+                </svg>
+              </div>
+              <div class="dc-swatch dc-swatch-5" data-whole="true" data-delay="0.86" data-reveal-on-scroll="true"></div>
+            </div>
+          </div>
+
+          <!-- Правая колонка -->
+          <div class="dc-col dc-col-right">
+            <!-- 2: Оливковый шалфей -->
+            <div class="dc-slot dc-slot-2">
+              <div class="dc-swatch dc-swatch-2" data-whole="true" data-delay="0.56" data-reveal-on-scroll="true"></div>
+              <div class="dc-callout dc-callout-right dc-callout-top" data-whole="true" data-delay="0.68" data-reveal-on-scroll="true">
+                <svg class="dc-arrow" viewBox="0 0 40 32" aria-hidden="true">
+                  <path d="M36 8 C24 8 16 12 8 24" />
+                  <path d="M14 23 L7 25 L7 17" />
+                </svg>
+                <span class="dc-label">оливковый<br>шалфей</span>
+              </div>
+            </div>
+
+            <!-- 4: Тёплая терракота -->
+            <div class="dc-slot dc-slot-4">
+              <div class="dc-swatch dc-swatch-4" data-whole="true" data-delay="0.76" data-reveal-on-scroll="true"></div>
+              <div class="dc-callout dc-callout-right dc-callout-middle" data-whole="true" data-delay="0.88" data-reveal-on-scroll="true">
+                <svg class="dc-arrow" viewBox="0 0 40 42" aria-hidden="true">
+                  <path d="M32 36 C38 18 26 8 6 14" />
+                  <path d="M12 15 L5 14 L10 8" />
+                </svg>
+                <span class="dc-label">тёплая<br>терракота</span>
+              </div>
+            </div>
+
+            <!-- 6: Горький шоколад -->
+            <div class="dc-slot dc-slot-6">
+              <div class="dc-swatch dc-swatch-6" data-whole="true" data-delay="0.96" data-reveal-on-scroll="true"></div>
+              <div class="dc-callout dc-callout-right dc-callout-bottom" data-whole="true" data-delay="1.08" data-reveal-on-scroll="true">
+                <svg class="dc-arrow" viewBox="0 0 40 30" aria-hidden="true">
+                  <path d="M36 24 C28 10 16 10 8 20" />
+                  <path d="M14 21 L7 20 L10 14" />
+                </svg>
+                <span class="dc-label">горький<br>шоколад</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1408,7 +1699,9 @@
         ptVenue:        { stagger: 18, dur: 560, y: 10, blur: 1.6, scaleFrom: 0.96 },
         ptAddress:      { stagger: 6,  dur: 420, y: 6,  blur: 1,   scaleFrom: 0.98 },
         programHeading: { stagger: 20, dur: 600, y: 14, blur: 2.4, scaleFrom: 0.95 },
-        programStep:    { stagger: 8,  dur: 380, y: 6,  blur: 1,   scaleFrom: 0.98 }
+        programStep:    { stagger: 8,  dur: 380, y: 6,  blur: 1,   scaleFrom: 0.98 },
+        dcHeading:      { stagger: 24, dur: 640, y: 16, blur: 2.6, scaleFrom: 0.94 },
+        dcSubtitle:     { stagger: 10, dur: 460, y: 8,  blur: 1.4, scaleFrom: 0.97 }
       };
 
       document.querySelectorAll('[data-anim]').forEach((el) => {
@@ -1610,7 +1903,6 @@
         ensureLoopRunning();
       }
 
-      /* Резервная проверка, если IntersectionObserver недоступен */
       function blockInViewFallback(block) {
         const rect = block.getBoundingClientRect();
         const vh = window.innerHeight || document.documentElement.clientHeight;
