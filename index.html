@@ -784,8 +784,8 @@
       z-index: 1;
     }
 
-    /* S-образная линия (зигзаг); последний отрезок продлён горизонтально,
-       параллельно линии первого события */
+    /* S-образная линия (зигзаг); последний отрезок — горизонтальный,
+       заканчивается под первым событием (x=32) */
     .program-path {
       fill: none;
       stroke: rgba(242, 232, 201, 0.82);
@@ -846,9 +846,11 @@
       text-align: right;
     }
 
+    /* Последняя подпись — слева, ровно под 12:00 */
     .program-label-last {
-      right: 10%;
-      text-align: right;
+      left: 10%;
+      right: auto;
+      text-align: left;
     }
 
     .program-dash {
@@ -920,11 +922,11 @@
       .program-label {
         font-size: clamp(14px, 4.2vw, 17px);
       }
-      .program-label-left {
+      .program-label-left,
+      .program-label-last {
         left: 9%;
       }
-      .program-label-right,
-      .program-label-last {
+      .program-label-right {
         right: 9%;
       }
     }
@@ -1288,7 +1290,7 @@
             <circle class="program-dot" cx="32" cy="158" r="4.6" style="--dot-delay:1.35s"></circle>
             <circle class="program-dot" cx="288" cy="220" r="4.6" style="--dot-delay:1.95s"></circle>
             <circle class="program-dot" cx="32" cy="282" r="4.6" style="--dot-delay:2.55s"></circle>
-            <circle class="program-dot" cx="288" cy="344" r="4.6" style="--dot-delay:3.15s"></circle>
+            <circle class="program-dot" cx="32" cy="344" r="4.6" style="--dot-delay:3.15s"></circle>
           </svg>
 
           <div class="program-label program-label-left" style="top: 8.947%" data-anim="programStep" data-delay="0.22" data-reveal-on-scroll="true">
@@ -1311,7 +1313,7 @@
             <span class="program-time">19:00</span><span class="program-dash"> — </span>Танцы
           </div>
 
-          <div class="program-label program-label-right program-label-last" style="top: 90.526%" data-anim="programStep" data-delay="3.22" data-reveal-on-scroll="true">
+          <div class="program-label program-label-left program-label-last" style="top: 90.526%" data-anim="programStep" data-delay="3.22" data-reveal-on-scroll="true">
             <span class="program-time">22:00</span><span class="program-dash"> — </span>Торт и фейерверк
           </div>
         </div>
@@ -1699,22 +1701,37 @@
       }
 
       /**
-       * 7. Лента показывается только на первом экране (скрывается мгновенно)
+       * 7. Лента: статична (position: fixed), при любом скролле мгновенно скрывается
        */
-      const posterEl = document.getElementById('poster');
       const ribbonEl = document.querySelector('.top-ribbon');
-      if (posterEl && ribbonEl && 'IntersectionObserver' in window) {
-        const ribObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              const visible = entry.isIntersecting && entry.intersectionRatio >= 0.12;
-              ribbonEl.classList.toggle('is-hidden', !visible);
-            });
-          },
-          { threshold: [0, 0.05, 0.1, 0.12, 0.2, 0.4, 0.6, 0.8, 1] }
-        );
-        ribObserver.observe(posterEl);
+      const contentColumnEl = document.querySelector('.content-column');
+
+      function updateRibbonVisibility() {
+        if (!ribbonEl) return;
+
+        const winScroll = window.pageYOffset
+          || document.documentElement.scrollTop
+          || document.body.scrollTop
+          || 0;
+
+        let colScroll = 0;
+        if (contentColumnEl) {
+          const cs = window.getComputedStyle(contentColumnEl);
+          if (cs.overflowY === 'auto' || cs.overflowY === 'scroll') {
+            colScroll = contentColumnEl.scrollTop || 0;
+          }
+        }
+
+        const scrolled = winScroll > 4 || colScroll > 4;
+        ribbonEl.classList.toggle('is-hidden', scrolled);
       }
+
+      window.addEventListener('scroll', updateRibbonVisibility, { passive: true });
+      if (contentColumnEl) {
+        contentColumnEl.addEventListener('scroll', updateRibbonVisibility, { passive: true });
+      }
+      window.addEventListener('resize', updateRibbonVisibility, { passive: true });
+      updateRibbonVisibility();
 
       // Резервные состояния, если файлы не найдены
       const bgPhoto = document.getElementById('bgPhoto');
