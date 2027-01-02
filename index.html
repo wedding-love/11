@@ -780,7 +780,8 @@
       z-index: 1;
     }
 
-    /* Сегменты линии рисуются последовательно */
+    /* Сегменты линии рисуются последовательно; концы совпадают,
+       поэтому линия выглядит непрерывной */
     .program-path {
       fill: none;
       stroke: rgba(242, 232, 201, 0.82);
@@ -868,7 +869,7 @@
       width: 100%;
       background: var(--butter);
       color: var(--chocolate-bg);
-      padding: 34px 12px 50px;
+      padding: 34px 12px 54px;
       overflow: hidden;
       flex-shrink: 0;
       isolation: isolate;
@@ -879,7 +880,7 @@
       z-index: 3;
       font-family: var(--font-heading);
       font-weight: 700;
-      font-size: clamp(30px, 9vw, 46px);
+      font-size: clamp(30px, 8.6vw, 44px);
       line-height: 0.94;
       letter-spacing: 0.015em;
       text-transform: uppercase;
@@ -887,6 +888,7 @@
       text-align: right;
       margin-bottom: 18px;
       padding-right: 4px;
+      white-space: nowrap;
     }
 
     .dc-subtitle {
@@ -900,9 +902,10 @@
       color: #3b2114;
       text-align: center;
       max-width: 94%;
-      margin: 0 auto 26px;
+      margin: 0 auto 24px;
     }
 
+    /* Палитра 3 × 2 */
     .dc-palette {
       position: relative;
       z-index: 2;
@@ -910,107 +913,208 @@
       max-width: 420px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      column-gap: 10px;
-      padding: 24px 82px 44px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(2, auto);
+      gap: 12px;
     }
 
-    .dc-col {
+    .dc-card {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-
-    .dc-col-left {
-      margin-top: 16px;
-    }
-
-    .dc-slot {
-      position: relative;
-      width: 100%;
+      align-items: center;
+      gap: 7px;
     }
 
     .dc-swatch {
       width: 100%;
+      aspect-ratio: 1 / 1;
       border-radius: 14px;
       box-shadow:
-        inset 0 0 0 1px rgba(59, 33, 20, 0.10),
+        inset 0 0 0 1px rgba(59, 33, 20, 0.12),
         0 6px 14px rgba(59, 33, 20, 0.10);
     }
 
-    /* Другая палитра (гармонирует с шоколадно-сливочным приглашением) */
-    .dc-swatch-1 { height: 112px; background: #e6dac3; } /* сливочный */
-    .dc-swatch-3 { height: 196px; background: #5c4638; } /* кофейный мокко */
-    .dc-swatch-5 { height: 104px; background: #521b1e; } /* винный */
-
-    .dc-swatch-2 { height: 194px; background: #6c735d; } /* оливковый шалфей */
-    .dc-swatch-4 { height: 124px; background: #a66b45; } /* тёплая терракота */
-    .dc-swatch-6 { height: 152px; background: #2e190f; } /* горький шоколад */
-
-    .dc-callout {
-      position: absolute;
-      width: 78px;
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      pointer-events: none;
-    }
-
-    .dc-callout-left {
-      right: calc(100% + 4px);
-      flex-direction: row;
-      justify-content: flex-end;
-    }
-
-    .dc-callout-right {
-      left: calc(100% + 4px);
-      flex-direction: row;
-      justify-content: flex-start;
-    }
+    /* Новая палитра */
+    .dc-swatch-1 { background: #c9a7a0; } /* пыльная роза */
+    .dc-swatch-2 { background: #8a9a7b; } /* шалфей */
+    .dc-swatch-3 { background: #c39a4a; } /* горчица */
+    .dc-swatch-4 { background: #a65f3e; } /* терракота */
+    .dc-swatch-5 { background: #5c1f27; } /* бургунди */
+    .dc-swatch-6 { background: #3f4142; } /* графит */
 
     .dc-label {
       font-family: var(--font-heading);
-      font-weight: 600;
       font-style: italic;
-      font-size: clamp(11px, 2.9vw, 13px);
-      line-height: 1.05;
+      font-weight: 600;
+      font-size: clamp(10.5px, 2.7vw, 12.5px);
+      line-height: 1.08;
       color: #3b2114;
+      text-align: center;
       white-space: normal;
     }
 
-    .dc-callout-left .dc-label {
-      text-align: right;
+    /* ================= СЛАЙДЕР ОБРАЗОВ ================= */
+    .dc-slider-title {
+      position: relative;
+      z-index: 3;
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(15px, 3.8vw, 18px);
+      color: #3b2114;
+      text-align: center;
+      margin: 28px 0 0;
     }
 
-    .dc-callout-right .dc-label {
+    .dc-slider {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 420px;
+      margin: 14px auto 0;
+      padding: 0 26px;
+      outline: none;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .dc-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(270px, 74vw, 350px);
+    }
+
+    .dc-slide {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 70%;
+      height: 88%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #3b2114;
+      box-shadow: 0 18px 36px rgba(40, 20, 10, 0.38);
+      transform: translate(-50%, -50%) scale(0.72);
+      opacity: 0;
+      z-index: 0;
+      pointer-events: none;
+      transition:
+        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.5s ease;
+      will-change: transform, opacity;
+    }
+
+    .dc-slide.is-active {
+      transform: translate(-50%, -50%) scale(1) rotate(0deg);
+      opacity: 1;
+      z-index: 3;
+      pointer-events: auto;
+    }
+
+    .dc-slide.is-prev {
+      transform: translate(-50%, -50%) translateX(-36%) scale(0.82) rotate(-4deg);
+      opacity: 0.75;
+      z-index: 2;
+    }
+
+    .dc-slide.is-next {
+      transform: translate(-50%, -50%) translateX(36%) scale(0.82) rotate(4deg);
+      opacity: 0.75;
+      z-index: 2;
+    }
+
+    .dc-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.92) contrast(1.02) saturate(0.98);
+      pointer-events: none;
+    }
+
+    .dc-slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(24, 13, 7, 0) 45%,
+        rgba(24, 13, 7, 0.72) 100%
+      );
+      pointer-events: none;
+    }
+
+    .dc-slide-caption {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 2;
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(13px, 3.4vw, 16px);
+      line-height: 1.12;
+      color: var(--butter);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
       text-align: left;
     }
 
-    .dc-arrow {
-      width: 28px;
-      height: 24px;
-      flex-shrink: 0;
-      overflow: visible;
+    .dc-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(59, 33, 20, 0.35);
+      background: rgba(242, 232, 201, 0.92);
+      color: #3b2114;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 6;
+      padding: 0;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .dc-arrow path {
-      fill: none;
-      stroke: #3b2114;
-      stroke-width: 1.15;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+    .dc-nav:active {
+      transform: translateY(-50%) scale(0.92);
     }
 
-    .dc-callout-top {
-      top: -18px;
+    .dc-nav svg {
+      width: 14px;
+      height: 14px;
+      display: block;
     }
 
-    .dc-callout-middle {
-      bottom: 8px;
+    .dc-prev { left: 0; }
+    .dc-next { right: 0; }
+
+    .dc-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 16px;
     }
 
-    .dc-callout-bottom {
-      bottom: -34px;
+    .dc-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: rgba(59, 33, 20, 0.25);
+      cursor: pointer;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    .dc-dot.is-active {
+      width: 18px;
+      background: #3b2114;
     }
 
     /* Символы для JS-анимации */
@@ -1089,17 +1193,20 @@
         right: 9%;
       }
       .dc-palette {
-        padding: 20px 64px 40px;
-      }
-      .dc-callout {
-        width: 62px;
-      }
-      .dc-arrow {
-        width: 22px;
-        height: 20px;
+        gap: 8px;
       }
       .dc-label {
-        font-size: 9.5px;
+        font-size: 9px;
+      }
+      .dc-slider {
+        padding: 0 20px;
+      }
+      .dc-stage {
+        height: 250px;
+      }
+      .dc-nav {
+        width: 30px;
+        height: 30px;
       }
     }
 
@@ -1260,7 +1367,7 @@
 
       .dresscode-block {
         padding-top: 38px;
-        padding-bottom: 50px;
+        padding-bottom: 56px;
       }
 
       .dc-subtitle {
@@ -1269,7 +1376,15 @@
 
       .dc-palette {
         max-width: 440px;
-        padding: 26px 86px 46px;
+        gap: 14px;
+      }
+
+      .dc-slider {
+        max-width: 440px;
+      }
+
+      .dc-stage {
+        height: clamp(320px, 60vh, 380px);
       }
     }
 
@@ -1295,6 +1410,9 @@
       .program-dot {
         opacity: 1 !important;
         transform: none !important;
+        transition: none !important;
+      }
+      .dc-slide {
         transition: none !important;
       }
     }
@@ -1473,7 +1591,7 @@
 
         <div class="program-timeline" id="programTimeline">
           <svg class="program-svg" viewBox="0 0 320 380" preserveAspectRatio="none" aria-hidden="true">
-            <!-- Сегменты линии: рисуются последовательно синхронно с событиями -->
+            <!-- Сегменты сведены встык: конец каждого = начало следующего -->
             <path class="program-path program-seg" pathLength="1" style="--seg-delay:0.15s; --seg-dur:0.60s"
               d="M32 34 L288 34 A31 31 0 0 1 288 96" />
             <path class="program-path program-seg" pathLength="1" style="--seg-delay:0.75s; --seg-dur:0.60s"
@@ -1522,91 +1640,88 @@
       <!-- ================= БЛОК ДРЕСС-КОДА ================= -->
       <section class="dresscode-block" id="dresscodeBlock" data-scroll-block aria-label="Дресс-код">
         <h2 class="dc-heading" data-anim="dcHeading" data-delay="0.05" data-reveal-on-scroll="true">
-          Дресс-<br>код
+          Дресс-код
         </h2>
 
         <p class="dc-subtitle" data-anim="dcSubtitle" data-delay="0.32" data-reveal-on-scroll="true">
           мы будем рады, если ваши наряды<br>будут поддерживать атмосферу свадьбы
         </p>
 
+        <!-- Палитра 3 × 2 -->
         <div class="dc-palette">
-          <!-- Левая колонка -->
-          <div class="dc-col dc-col-left">
-            <!-- 1: Сливочный / беж -->
-            <div class="dc-slot dc-slot-1">
-              <div class="dc-callout dc-callout-left dc-callout-top" data-whole="true" data-delay="0.58" data-reveal-on-scroll="true">
-                <span class="dc-label">нежный<br>бежевый</span>
-                <svg class="dc-arrow" viewBox="0 0 40 32" aria-hidden="true">
-                  <path d="M4 8 C16 8 24 12 32 24" />
-                  <path d="M26 23 L33 25 L33 17" />
-                </svg>
-              </div>
-              <div class="dc-swatch dc-swatch-1" data-whole="true" data-delay="0.46" data-reveal-on-scroll="true"></div>
-            </div>
-
-            <!-- 3: Кофейный мокко -->
-            <div class="dc-slot dc-slot-3">
-              <div class="dc-callout dc-callout-left dc-callout-middle" data-whole="true" data-delay="0.78" data-reveal-on-scroll="true">
-                <span class="dc-label">кофейный<br>мокко</span>
-                <svg class="dc-arrow" viewBox="0 0 40 44" aria-hidden="true">
-                  <path d="M4 36 C4 18 16 10 32 14" />
-                  <path d="M26 10 L33 14 L28 21" />
-                </svg>
-              </div>
-              <div class="dc-swatch dc-swatch-3" data-whole="true" data-delay="0.66" data-reveal-on-scroll="true"></div>
-            </div>
-
-            <!-- 5: Винный -->
-            <div class="dc-slot dc-slot-5">
-              <div class="dc-callout dc-callout-left dc-callout-bottom" data-whole="true" data-delay="0.98" data-reveal-on-scroll="true">
-                <span class="dc-label">винный</span>
-                <svg class="dc-arrow" viewBox="0 0 40 30" aria-hidden="true">
-                  <path d="M4 24 C12 10 24 10 32 20" />
-                  <path d="M26 21 L33 20 L30 14" />
-                </svg>
-              </div>
-              <div class="dc-swatch dc-swatch-5" data-whole="true" data-delay="0.86" data-reveal-on-scroll="true"></div>
-            </div>
+          <div class="dc-card">
+            <div class="dc-swatch dc-swatch-1" data-whole="true" data-delay="0.46" data-reveal-on-scroll="true"></div>
+            <span class="dc-label" data-whole="true" data-delay="0.52" data-reveal-on-scroll="true">пыльная<br>роза</span>
           </div>
 
-          <!-- Правая колонка -->
-          <div class="dc-col dc-col-right">
-            <!-- 2: Оливковый шалфей -->
-            <div class="dc-slot dc-slot-2">
-              <div class="dc-swatch dc-swatch-2" data-whole="true" data-delay="0.56" data-reveal-on-scroll="true"></div>
-              <div class="dc-callout dc-callout-right dc-callout-top" data-whole="true" data-delay="0.68" data-reveal-on-scroll="true">
-                <svg class="dc-arrow" viewBox="0 0 40 32" aria-hidden="true">
-                  <path d="M36 8 C24 8 16 12 8 24" />
-                  <path d="M14 23 L7 25 L7 17" />
-                </svg>
-                <span class="dc-label">оливковый<br>шалфей</span>
-              </div>
-            </div>
-
-            <!-- 4: Тёплая терракота -->
-            <div class="dc-slot dc-slot-4">
-              <div class="dc-swatch dc-swatch-4" data-whole="true" data-delay="0.76" data-reveal-on-scroll="true"></div>
-              <div class="dc-callout dc-callout-right dc-callout-middle" data-whole="true" data-delay="0.88" data-reveal-on-scroll="true">
-                <svg class="dc-arrow" viewBox="0 0 40 42" aria-hidden="true">
-                  <path d="M32 36 C38 18 26 8 6 14" />
-                  <path d="M12 15 L5 14 L10 8" />
-                </svg>
-                <span class="dc-label">тёплая<br>терракота</span>
-              </div>
-            </div>
-
-            <!-- 6: Горький шоколад -->
-            <div class="dc-slot dc-slot-6">
-              <div class="dc-swatch dc-swatch-6" data-whole="true" data-delay="0.96" data-reveal-on-scroll="true"></div>
-              <div class="dc-callout dc-callout-right dc-callout-bottom" data-whole="true" data-delay="1.08" data-reveal-on-scroll="true">
-                <svg class="dc-arrow" viewBox="0 0 40 30" aria-hidden="true">
-                  <path d="M36 24 C28 10 16 10 8 20" />
-                  <path d="M14 21 L7 20 L10 14" />
-                </svg>
-                <span class="dc-label">горький<br>шоколад</span>
-              </div>
-            </div>
+          <div class="dc-card">
+            <div class="dc-swatch dc-swatch-2" data-whole="true" data-delay="0.56" data-reveal-on-scroll="true"></div>
+            <span class="dc-label" data-whole="true" data-delay="0.62" data-reveal-on-scroll="true">шалфей</span>
           </div>
+
+          <div class="dc-card">
+            <div class="dc-swatch dc-swatch-3" data-whole="true" data-delay="0.66" data-reveal-on-scroll="true"></div>
+            <span class="dc-label" data-whole="true" data-delay="0.72" data-reveal-on-scroll="true">горчица</span>
+          </div>
+
+          <div class="dc-card">
+            <div class="dc-swatch dc-swatch-4" data-whole="true" data-delay="0.76" data-reveal-on-scroll="true"></div>
+            <span class="dc-label" data-whole="true" data-delay="0.82" data-reveal-on-scroll="true">терракота</span>
+          </div>
+
+          <div class="dc-card">
+            <div class="dc-swatch dc-swatch-5" data-whole="true" data-delay="0.86" data-reveal-on-scroll="true"></div>
+            <span class="dc-label" data-whole="true" data-delay="0.92" data-reveal-on-scroll="true">бургунди</span>
+          </div>
+
+          <div class="dc-card">
+            <div class="dc-swatch dc-swatch-6" data-whole="true" data-delay="0.96" data-reveal-on-scroll="true"></div>
+            <span class="dc-label" data-whole="true" data-delay="1.02" data-reveal-on-scroll="true">графит</span>
+          </div>
+        </div>
+
+        <p class="dc-slider-title" data-whole="true" data-delay="1.12" data-reveal-on-scroll="true">
+          примеры образов
+        </p>
+
+        <!-- Необычный слайдер-колода -->
+        <div class="dc-slider" id="dcSlider" role="region" aria-label="Примеры образов для дресс-кода" tabindex="0"
+             data-whole="true" data-delay="1.24" data-reveal-on-scroll="true">
+          <div class="dc-stage" id="dcStage">
+            <article class="dc-slide">
+              <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=70" alt="Пример образа 1" loading="lazy" decoding="async" />
+              <div class="dc-slide-caption">Образ 01 · пыльная роза + шалфей</div>
+            </article>
+            <article class="dc-slide">
+              <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=800&q=70" alt="Пример образа 2" loading="lazy" decoding="async" />
+              <div class="dc-slide-caption">Образ 02 · горчица + графит</div>
+            </article>
+            <article class="dc-slide">
+              <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=70" alt="Пример образа 3" loading="lazy" decoding="async" />
+              <div class="dc-slide-caption">Образ 03 · терракота + сливочный</div>
+            </article>
+            <article class="dc-slide">
+              <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=70" alt="Пример образа 4" loading="lazy" decoding="async" />
+              <div class="dc-slide-caption">Образ 04 · бургунди + шалфей</div>
+            </article>
+            <article class="dc-slide">
+              <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=800&q=70" alt="Пример образа 5" loading="lazy" decoding="async" />
+              <div class="dc-slide-caption">Образ 05 · графит + пыльная роза</div>
+            </article>
+          </div>
+
+          <button class="dc-nav dc-prev" type="button" aria-label="Предыдущий образ">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M10 3 L5 8 L10 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button class="dc-nav dc-next" type="button" aria-label="Следующий образ">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6 3 L11 8 L6 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="dc-dots" id="dcDots" aria-hidden="true"></div>
         </div>
       </section>
 
@@ -1816,7 +1931,7 @@
       }
 
       /**
-       * 6. Активация блоков: только когда блок реально виден в кадре
+       * 6. Активация блоков при прокрутке
        */
       const activatedBlocks = new Set();
       const scrollBlocks = Array.from(document.querySelectorAll('[data-scroll-block]'));
@@ -1993,7 +2108,7 @@
       }
 
       /**
-       * 7. Лента: статична (position: fixed), при любом скролле мгновенно скрывается
+       * 7. Лента: статична, при любом скролле мгновенно скрывается
        */
       const ribbonEl = document.querySelector('.top-ribbon');
       const contentColumnEl = document.querySelector('.content-column');
@@ -2024,6 +2139,147 @@
       }
       window.addEventListener('resize', updateRibbonVisibility, { passive: true });
       updateRibbonVisibility();
+
+      /**
+       * 8. Слайдер образов (колода карточек)
+       */
+      const slider = document.getElementById('dcSlider');
+      if (slider) {
+        const slides = Array.from(slider.querySelectorAll('.dc-slide'));
+        const dotsWrap = slider.querySelector('.dc-dots');
+        const prevBtn = slider.querySelector('.dc-prev');
+        const nextBtn = slider.querySelector('.dc-next');
+        const stage = slider.querySelector('.dc-stage');
+        const total = slides.length;
+        let active = 0;
+        let autoplayTimer = null;
+
+        slides.forEach((_, i) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'dc-dot';
+          dot.setAttribute('aria-label', `Образ ${i + 1}`);
+          dot.addEventListener('click', () => {
+            go(i);
+            restartAutoplay();
+          });
+          dotsWrap.appendChild(dot);
+        });
+        const dots = Array.from(dotsWrap.children);
+
+        function render() {
+          slides.forEach((slide, i) => {
+            let diff = (i - active + total) % total;
+            if (diff > total / 2) diff -= total;
+
+            slide.classList.remove('is-active', 'is-prev', 'is-next');
+
+            if (diff === 0) slide.classList.add('is-active');
+            else if (diff === 1) slide.classList.add('is-next');
+            else if (diff === -1) slide.classList.add('is-prev');
+          });
+
+          dots.forEach((dot, i) => {
+            dot.classList.toggle('is-active', i === active);
+          });
+        }
+
+        function go(index) {
+          active = ((index % total) + total) % total;
+          render();
+        }
+
+        function next() { go(active + 1); }
+        function prev() { go(active - 1); }
+
+        prevBtn.addEventListener('click', () => { prev(); restartAutoplay(); });
+        nextBtn.addEventListener('click', () => { next(); restartAutoplay(); });
+
+        // Свайп
+        let startX = 0;
+        let startY = 0;
+        let dragging = false;
+
+        stage.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          startX = e.clientX;
+          startY = e.clientY;
+          dragging = true;
+          try {
+            if (stage.setPointerCapture) stage.setPointerCapture(e.pointerId);
+          } catch (_) {}
+        });
+
+        stage.addEventListener('pointerup', (e) => {
+          if (!dragging) return;
+          dragging = false;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            if (dx < 0) next();
+            else prev();
+            restartAutoplay();
+          }
+        });
+
+        stage.addEventListener('pointercancel', () => { dragging = false; });
+
+        // Клавиатура
+        slider.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            next();
+            restartAutoplay();
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            prev();
+            restartAutoplay();
+          }
+        });
+
+        // Автопрокрутка
+        function startAutoplay() {
+          if (reduceMotion) return;
+          stopAutoplay();
+          autoplayTimer = setInterval(next, 5200);
+        }
+
+        function stopAutoplay() {
+          if (autoplayTimer) {
+            clearInterval(autoplayTimer);
+            autoplayTimer = null;
+          }
+        }
+
+        function restartAutoplay() {
+          stopAutoplay();
+          startAutoplay();
+        }
+
+        slider.addEventListener('pointerenter', stopAutoplay);
+        slider.addEventListener('pointerleave', startAutoplay);
+        slider.addEventListener('focusin', stopAutoplay);
+        slider.addEventListener('focusout', startAutoplay);
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) stopAutoplay();
+          else startAutoplay();
+        });
+
+        // Фолбэк, если фото не загрузилось
+        slides.forEach((slide) => {
+          const img = slide.querySelector('img');
+          if (!img) return;
+          img.addEventListener('error', () => {
+            img.style.display = 'none';
+            slide.style.background = 'linear-gradient(150deg, #4a2d1d 0%, #22120a 100%)';
+          });
+        });
+
+        render();
+        startAutoplay();
+      }
 
       // Резервные состояния, если файлы не найдены
       const bgPhoto = document.getElementById('bgPhoto');
