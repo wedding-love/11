@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -60,7 +61,7 @@
       text-rendering: optimizeLegibility;
     }
 
-    /* ================= ВЕРХНЯЯ СТАТИЧНАЯ ЛЕНТА (БЕГУЩАЯ СТРОКА) ================= */
+    /* ================= ВЕРХНЯЯ СТАТИЧНАЯ ЛЕНТА ================= */
     .top-ribbon {
       position: fixed;
       top: 0;
@@ -136,7 +137,7 @@
       flex-direction: column;
     }
 
-    /* ================= ПЕРВЫЙ ЭКРАН (ФОТО) ================= */
+    /* ================= ПЕРВЫЙ ЭКРАН ================= */
     .poster {
       position: relative;
       width: 100%;
@@ -425,7 +426,7 @@
       transform: translateY(-1px);
     }
 
-    /* ================= БЛОК ЛОКАЦИИ (СЛИВОЧНЫЙ ФОН) ================= */
+    /* ================= БЛОК ЛОКАЦИИ ================= */
     .location-block {
       position: relative;
       width: 100%;
@@ -462,7 +463,7 @@
       padding-top: 4px;
     }
 
-    /* ================= ФОТО-БИЛЕТ С ОТРЫВНЫМ КОРЕШКОМ ================= */
+    /* ================= ФОТО-БИЛЕТ ================= */
     .photo-ticket-wrap {
       position: relative;
       z-index: 4;
@@ -780,22 +781,20 @@
       z-index: 1;
     }
 
-    .program-path {
+    /* Единая непрерывная линия */
+    .program-path-single {
       fill: none;
-      stroke: rgba(242, 232, 201, 0.82);
-      stroke-width: 1.6;
+      stroke: rgba(242, 232, 201, 0.88);
+      stroke-width: 1.8;
       stroke-linecap: round;
       stroke-linejoin: round;
       vector-effect: non-scaling-stroke;
-    }
-
-    .program-seg {
       stroke-dasharray: 1;
       stroke-dashoffset: 1;
-      transition: stroke-dashoffset var(--seg-dur, 0.6s) cubic-bezier(0.45, 0, 0.25, 1) var(--seg-delay, 0s);
+      transition: stroke-dashoffset 3.05s cubic-bezier(0.45, 0, 0.25, 1) 0.15s;
     }
 
-    .program-block.is-active .program-seg {
+    .program-block.is-active .program-path-single {
       stroke-dashoffset: 0;
     }
 
@@ -858,7 +857,7 @@
       margin: 0 2px;
     }
 
-    /* ================= БЛОК ДРЕСС-КОДА (СВЕТЛЫЙ ФОН) ================= */
+    /* ================= БЛОК ДРЕСС-КОДА ================= */
     .dresscode-block {
       position: relative;
       width: 100%;
@@ -900,7 +899,6 @@
       margin: 0 auto 24px;
     }
 
-    /* Палитра 3 × 2 со ступенчатой высотой плиток */
     .dc-palette {
       position: relative;
       z-index: 2;
@@ -938,7 +936,6 @@
         0 6px 14px rgba(59, 33, 20, 0.10);
     }
 
-    /* Разная высота плиток, как на референсе */
     .dc-swatch--short {
       aspect-ratio: 1 / 0.78;
     }
@@ -947,7 +944,7 @@
       aspect-ratio: 1 / 1.35;
     }
 
-    /* Новая палитра: мягкий жёлтый, зелёный, синий, коричневый, винный, мятный голубой */
+    /* Новая палитра */
     .dc-swatch-1 { background: #c9b878; } /* мягкий жёлтый */
     .dc-swatch-2 { background: #3f4a36; } /* зелёный */
     .dc-swatch-3 { background: #3d5a7a; } /* синий */
@@ -1045,7 +1042,6 @@
       pointer-events: none;
     }
 
-    /* Подписи и затемнение у слайдов убраны */
     .dc-slide::after {
       content: none;
     }
@@ -1106,6 +1102,89 @@
       background: #3b2114;
     }
 
+    /* ================= БЛОК ПОЖЕЛАНИЯ И ГРУППЫ ================= */
+    .wishes-block {
+      position: relative;
+      width: 100%;
+      background: var(--chocolate-bg);
+      color: var(--butter);
+      padding: 0 22px 54px;
+      overflow: hidden;
+      flex-shrink: 0;
+      isolation: isolate;
+    }
+
+    .wishes-wave {
+      width: 100%;
+      height: clamp(38px, 9.5vw, 56px);
+      margin-bottom: 12px;
+      pointer-events: none;
+    }
+
+    .wishes-wave svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .wishes-inner {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .wishes-script {
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(28px, 7.6vw, 36px);
+      line-height: 1.05;
+      letter-spacing: 0.01em;
+      color: var(--butter);
+      text-align: left;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .wishes-script--group {
+      margin-top: 28px;
+    }
+
+    .wishes-text {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: clamp(13px, 3.5vw, 15px);
+      line-height: 1.55;
+      letter-spacing: 0.01em;
+      color: var(--butter-soft);
+      text-align: left;
+      margin-bottom: 0;
+    }
+
+    .wishes-btn {
+      display: block;
+      width: 100%;
+      margin-top: 28px;
+      padding: 14px 18px;
+      background: var(--butter);
+      color: var(--chocolate-bg);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(12px, 3.2vw, 14px);
+      letter-spacing: 0.04em;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 7px;
+      border: 1.5px solid rgba(59, 33, 20, 0.28);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .wishes-btn:active {
+      transform: scale(0.97);
+    }
+
     /* Символы для JS-анимации */
     .js-char {
       display: inline-block;
@@ -1120,101 +1199,49 @@
 
     /* ================= АДАПТАЦИЯ ================= */
     @media (max-width: 350px) {
-      .poster {
-        padding: 44px 12px 16px;
-      }
-      .chocolate-block {
-        padding: 22px 14px 26px;
-      }
-      .location-block {
-        padding: 26px 10px 36px;
-      }
-      .program-block {
-        padding: 20px 12px 30px;
-      }
-      .dresscode-block {
-        padding: 26px 8px 40px;
-      }
-      .names-single {
-        font-size: clamp(26px, 10vw, 34px);
-      }
-      .date {
-        font-size: clamp(18px, 5.2vw, 22px);
-      }
+      .poster { padding: 44px 12px 16px; }
+      .chocolate-block { padding: 22px 14px 26px; }
+      .location-block { padding: 26px 10px 36px; }
+      .program-block { padding: 20px 12px 30px; }
+      .dresscode-block { padding: 26px 8px 40px; }
+      .wishes-block { padding: 0 16px 44px; }
+      .names-single { font-size: clamp(26px, 10vw, 34px); }
+      .date { font-size: clamp(18px, 5.2vw, 22px); }
       .caption-quote {
         font-size: clamp(19px, 5.6vw, 25px);
         margin-left: 8px;
         padding-left: 10px;
       }
-      .calendar-weekdays {
-        font-size: 9px;
-      }
-      .calendar-days {
-        font-size: 17px;
-      }
-      .day {
-        width: 26px;
-        height: 26px;
-      }
+      .calendar-weekdays { font-size: 9px; }
+      .calendar-days { font-size: 17px; }
+      .day { width: 26px; height: 26px; }
       .photo-ticket {
         --stub-w: 44px;
         --notch-r: 7.5px;
         min-height: 212px;
       }
-      .pt-main {
-        padding: 13px 8px 13px 8px;
-      }
-      .pt-barcode {
-        height: 104px;
-      }
+      .pt-main { padding: 13px 8px 13px 8px; }
+      .pt-barcode { height: 104px; }
       .program-heading,
-      .dc-heading {
-        font-size: clamp(26px, 8.2vw, 34px);
-      }
-      .program-label {
-        font-size: clamp(14px, 4.2vw, 17px);
-      }
+      .dc-heading { font-size: clamp(26px, 8.2vw, 34px); }
+      .program-label { font-size: clamp(14px, 4.2vw, 17px); }
       .program-label-left,
-      .program-label-last {
-        left: 9%;
-      }
-      .program-label-right {
-        right: 9%;
-      }
-      .dc-palette {
-        gap: 8px;
-      }
-      .dc-col {
-        gap: 10px;
-      }
-      .dc-label {
-        font-size: 9px;
-      }
-      .dc-slider {
-        padding: 0 20px;
-      }
-      .dc-stage {
-        height: 250px;
-      }
-      .dc-nav {
-        width: 30px;
-        height: 30px;
-      }
+      .program-label-last { left: 9%; }
+      .program-label-right { right: 9%; }
+      .dc-palette { gap: 8px; }
+      .dc-col { gap: 10px; }
+      .dc-label { font-size: 9px; }
+      .dc-slider { padding: 0 20px; }
+      .dc-stage { height: 250px; }
+      .dc-nav { width: 30px; height: 30px; }
     }
 
     @media (max-height: 600px) and (max-width: 859px) {
-      .header-block {
-        margin-top: 24px;
-      }
-      .photo-stage {
-        min-height: 70px;
-      }
-      .caption-quote {
-        font-size: clamp(19px, 5.6vw, 26px);
-      }
+      .header-block { margin-top: 24px; }
+      .photo-stage { min-height: 70px; }
+      .caption-quote { font-size: clamp(19px, 5.6vw, 26px); }
     }
 
-    /* Планшеты и десктоп */
     @media (min-width: 860px) {
       body {
         align-items: center;
@@ -1248,140 +1275,51 @@
         scrollbar-color: rgba(242, 232, 201, 0.35) transparent;
       }
 
-      .content-column::-webkit-scrollbar {
-        width: 6px;
-      }
-
+      .content-column::-webkit-scrollbar { width: 6px; }
       .content-column::-webkit-scrollbar-thumb {
         background: rgba(242, 232, 201, 0.32);
         border-radius: 999px;
       }
 
       .chocolate-block,
-      .program-block {
-        padding-left: 32px;
-        padding-right: 32px;
-      }
-
+      .program-block { padding-left: 32px; padding-right: 32px; }
       .location-block,
-      .dresscode-block {
-        padding-left: 20px;
-        padding-right: 20px;
-      }
+      .dresscode-block { padding-left: 20px; padding-right: 20px; }
+      .wishes-block { padding-left: 32px; padding-right: 32px; }
 
-      .header-block {
-        margin-top: clamp(46px, 8dvh, 84px);
-      }
-
-      .names-single {
-        font-size: clamp(40px, 5vw, 58px);
-      }
-
-      .date {
-        font-size: clamp(22px, 2.4vw, 30px);
-      }
-
-      .caption-quote {
-        font-size: clamp(28px, 3.2vw, 36px);
-      }
-
-      .block-heading {
-        font-size: clamp(34px, 4vw, 48px);
-      }
-
-      .block-paragraph {
-        font-size: clamp(15px, 1.7vw, 17.5px);
-      }
-
-      .calendar-header {
-        font-size: 15px;
-      }
-
-      .calendar-weekdays {
-        font-size: 12.5px;
-      }
-
-      .calendar-days {
-        font-size: 28px;
-      }
-
-      .day {
-        width: 40px;
-        height: 40px;
-      }
-
-      .location-block {
-        padding-top: 38px;
-        padding-bottom: 44px;
-      }
-
+      .header-block { margin-top: clamp(46px, 8dvh, 84px); }
+      .names-single { font-size: clamp(40px, 5vw, 58px); }
+      .date { font-size: clamp(22px, 2.4vw, 30px); }
+      .caption-quote { font-size: clamp(28px, 3.2vw, 36px); }
+      .block-heading { font-size: clamp(34px, 4vw, 48px); }
+      .block-paragraph { font-size: clamp(15px, 1.7vw, 17.5px); }
+      .calendar-header { font-size: 15px; }
+      .calendar-weekdays { font-size: 12.5px; }
+      .calendar-days { font-size: 28px; }
+      .day { width: 40px; height: 40px; }
+      .location-block { padding-top: 38px; padding-bottom: 44px; }
       .loc-heading,
-      .dc-heading {
-        font-size: clamp(34px, 4vw, 46px);
-      }
-
-      .photo-ticket-wrap {
-        width: 100%;
-        max-width: 440px;
-      }
-
+      .dc-heading { font-size: clamp(34px, 4vw, 46px); }
+      .photo-ticket-wrap { width: 100%; max-width: 440px; }
       .photo-ticket {
         --stub-w: 58px;
         --notch-r: 10px;
         min-height: 240px;
       }
-
-      .pt-main {
-        padding: 18px 14px 18px 14px;
-      }
-
-      .pt-barcode {
-        height: 136px;
-      }
-
-      .program-block {
-        padding-top: 32px;
-        padding-bottom: 38px;
-      }
-
-      .program-heading {
-        font-size: clamp(34px, 4vw, 48px);
-        margin-bottom: 20px;
-      }
-
-      .program-timeline {
-        max-width: 430px;
-      }
-
-      .program-label {
-        font-size: clamp(18px, 2vw, 22px);
-      }
-
-      .dresscode-block {
-        padding-top: 38px;
-        padding-bottom: 56px;
-      }
-
-      .dc-subtitle {
-        font-size: clamp(19px, 2vw, 23px);
-      }
-
-      .dc-palette {
-        max-width: 440px;
-        gap: 12px;
-      }
-
-      .dc-col {
-        gap: 14px;
-      }
-
-      .dc-slider {
-        max-width: 440px;
-      }
-
-      .dc-stage {
-        height: clamp(320px, 60vh, 380px);
-      }
+      .pt-main { padding: 18px 14px 18px 14px; }
+      .pt-barcode { height: 136px; }
+      .program-block { padding-top: 32px; padding-bottom: 38px; }
+      .program-heading { font-size: clamp(34px, 4vw, 48px); margin-bottom: 20px; }
+      .program-timeline { max-width: 430px; }
+      .program-label { font-size: clamp(18px, 2vw, 22px); }
+      .dresscode-block { padding-top: 38px; padding-bottom: 56px; }
+      .dc-subtitle { font-size: clamp(19px, 2vw, 23px); }
+      .dc-palette { max-width: 440px; gap: 12px; }
+      .dc-col { gap: 14px; }
+      .dc-slider { max-width: 440px; }
+      .dc-stage { height: clamp(320px, 60vh, 380px); }
+      .wishes-block { padding-top: 0; padding-bottom: 58px; }
+      .wishes-inner { max-width: 380px; }
     }
 
     @media (min-width: 1400px) {
@@ -1393,13 +1331,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      .ribbon-track {
-        animation: none;
-      }
-      .program-seg {
+      html { scroll-behavior: auto; }
+      .ribbon-track { animation: none; }
+      .program-path-single {
         stroke-dashoffset: 0 !important;
         transition: none !important;
       }
@@ -1408,15 +1342,13 @@
         transform: none !important;
         transition: none !important;
       }
-      .dc-slide {
-        transition: none !important;
-      }
+      .dc-slide { transition: none !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ================= ВЕРХНЯЯ СТАТИЧНАЯ ЛЕНТА (БЕГУЩАЯ СТРОКА) ================= -->
+  <!-- ================= ВЕРХНЯЯ ЛЕНТА ================= -->
   <div class="top-ribbon" aria-hidden="true">
     <div class="ribbon-track">
       <div class="ribbon-group">
@@ -1587,23 +1519,32 @@
 
         <div class="program-timeline" id="programTimeline">
           <svg class="program-svg" viewBox="0 0 320 380" preserveAspectRatio="none" aria-hidden="true">
-            <path class="program-path program-seg" pathLength="1" style="--seg-delay:0.15s; --seg-dur:0.60s"
-              d="M32 34 L288 34 A31 31 0 0 1 288 96" />
-            <path class="program-path program-seg" pathLength="1" style="--seg-delay:0.75s; --seg-dur:0.60s"
-              d="M288 96 L32 96 A31 31 0 0 0 32 158" />
-            <path class="program-path program-seg" pathLength="1" style="--seg-delay:1.35s; --seg-dur:0.60s"
-              d="M32 158 L288 158 A31 31 0 0 1 288 220" />
-            <path class="program-path program-seg" pathLength="1" style="--seg-delay:1.95s; --seg-dur:0.60s"
-              d="M288 220 L32 220 A31 31 0 0 0 32 282" />
-            <path class="program-path program-seg" pathLength="1" style="--seg-delay:2.55s; --seg-dur:0.60s"
-              d="M32 282 L288 282 A31 31 0 0 1 288 344 L32 344" />
+            <!-- Единая непрерывная линия без пробелов -->
+            <path
+              class="program-path-single"
+              id="programPath"
+              pathLength="1"
+              d="M32 34
+                 L288 34
+                 A31 31 0 0 1 288 96
+                 L32 96
+                 A31 31 0 0 0 32 158
+                 L288 158
+                 A31 31 0 0 1 288 220
+                 L32 220
+                 A31 31 0 0 0 32 282
+                 L288 282
+                 A31 31 0 0 1 288 344
+                 L32 344"
+            />
 
-            <circle class="program-dot" cx="32" cy="34" r="4.6" style="--dot-delay:0.15s"></circle>
-            <circle class="program-dot" cx="288" cy="96" r="4.6" style="--dot-delay:0.75s"></circle>
-            <circle class="program-dot" cx="32" cy="158" r="4.6" style="--dot-delay:1.35s"></circle>
-            <circle class="program-dot" cx="288" cy="220" r="4.6" style="--dot-delay:1.95s"></circle>
-            <circle class="program-dot" cx="32" cy="282" r="4.6" style="--dot-delay:2.55s"></circle>
-            <circle class="program-dot" cx="32" cy="344" r="4.6" style="--dot-delay:3.15s"></circle>
+            <!-- Точки ровно на линии -->
+            <circle class="program-dot" cx="32" cy="34" r="4.8" style="--dot-delay:0.15s"></circle>
+            <circle class="program-dot" cx="288" cy="96" r="4.8" style="--dot-delay:0.75s"></circle>
+            <circle class="program-dot" cx="32" cy="158" r="4.8" style="--dot-delay:1.35s"></circle>
+            <circle class="program-dot" cx="288" cy="220" r="4.8" style="--dot-delay:1.95s"></circle>
+            <circle class="program-dot" cx="32" cy="282" r="4.8" style="--dot-delay:2.55s"></circle>
+            <circle class="program-dot" cx="32" cy="344" r="4.8" style="--dot-delay:3.15s"></circle>
           </svg>
 
           <div class="program-label program-label-left" style="top: 8.947%" data-anim="programStep" data-delay="0.22" data-reveal-on-scroll="true">
@@ -1642,7 +1583,6 @@
           мы будем рады, если ваши наряды<br>будут поддерживать атмосферу свадьбы
         </p>
 
-        <!-- Палитра 3 × 2 со ступенчатой высотой плиток -->
         <div class="dc-palette">
           <div class="dc-col">
             <div class="dc-card" data-whole="true" data-delay="0.45" data-reveal-on-scroll="true">
@@ -1682,7 +1622,6 @@
           примеры образов
         </p>
 
-        <!-- Слайдер-колода без подписей -->
         <div class="dc-slider" id="dcSlider" role="region" aria-label="Примеры образов для дресс-кода" tabindex="0"
              data-whole="true" data-delay="1.34" data-reveal-on-scroll="true">
           <div class="dc-stage" id="dcStage">
@@ -1715,6 +1654,45 @@
         </div>
       </section>
 
+      <!-- ================= БЛОК ПОЖЕЛАНИЯ И ГРУППЫ ================= -->
+      <section class="wishes-block" id="wishesBlock" data-scroll-block aria-label="Пожелание и группа">
+        <div class="wishes-wave" aria-hidden="true">
+          <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+            <path d="M0,42 C240,88 480,0 720,34 C960,68 1200,4 1440,42 L1440,0 L0,0 Z" fill="#f2e8c9"></path>
+          </svg>
+        </div>
+
+        <div class="wishes-inner">
+          <h2 class="wishes-script" data-anim="wishesHeading" data-delay="0.10" data-reveal-on-scroll="true">
+            Пожелание
+          </h2>
+
+          <p class="wishes-text" data-anim="wishesText" data-delay="0.42" data-reveal-on-scroll="true">
+            Мы очень ценим Вашу заботу, внимание и будем рады любому подарку! И не важно, в какой конверт Вы его упакуете :)
+          </p>
+
+          <h2 class="wishes-script wishes-script--group" data-anim="wishesHeading" data-delay="0.86" data-reveal-on-scroll="true">
+            Группа
+          </h2>
+
+          <p class="wishes-text" data-anim="wishesText" data-delay="1.14" data-reveal-on-scroll="true">
+            Мы создали телеграм-группу нашего праздника, где можно будет узнать дополнительную информацию, а также поделиться фотографиями и видео в день свадьбы и после.
+          </p>
+
+          <a
+            class="wishes-btn"
+            href="https://t.me/"
+            target="_blank"
+            rel="noopener"
+            data-whole="true"
+            data-delay="1.56"
+            data-reveal-on-scroll="true"
+          >
+            Вступить
+          </a>
+        </div>
+      </section>
+
     </div>
   </div>
 
@@ -1723,7 +1701,7 @@
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       /**
-       * 1. Безопасное разбиение текста на буквы
+       * 1. Разбиение текста на буквы
        */
       function splitTextNodesIntoChars(rootEl) {
         const chars = [];
@@ -1806,7 +1784,9 @@
         programHeading: { stagger: 20, dur: 600, y: 14, blur: 2.4, scaleFrom: 0.95 },
         programStep:    { stagger: 8,  dur: 380, y: 6,  blur: 1,   scaleFrom: 0.98 },
         dcHeading:      { stagger: 24, dur: 640, y: 16, blur: 2.6, scaleFrom: 0.94 },
-        dcSubtitle:     { stagger: 10, dur: 460, y: 8,  blur: 1.4, scaleFrom: 0.97 }
+        dcSubtitle:     { stagger: 10, dur: 460, y: 8,  blur: 1.4, scaleFrom: 0.97 },
+        wishesHeading:  { stagger: 28, dur: 680, y: 16, blur: 2.5, scaleFrom: 0.94 },
+        wishesText:     { stagger: 7,  dur: 440, y: 8,  blur: 1,   scaleFrom: 0.98 }
       };
 
       document.querySelectorAll('[data-anim]').forEach((el) => {
@@ -1836,7 +1816,6 @@
         });
       });
 
-      // Специальная поочерёдная анимация карточек палитры
       let paletteCounter = 0;
 
       document.querySelectorAll('[data-whole="true"]').forEach((el) => {
@@ -1856,7 +1835,6 @@
           scaleFrom = 0.78;
         }
 
-        // Красивое «порхающее» появление плиток палитры
         if (isPaletteCard) {
           startY = 28;
           blur = 4;
@@ -1882,7 +1860,7 @@
       });
 
       /**
-       * 3. Визуальные элементы локации и программы
+       * 3. Визуальные элементы локации
        */
       const chocolateBlock = document.getElementById('chocolateBlock');
       const photoTicket = document.getElementById('photoTicket');
@@ -1918,7 +1896,7 @@
       }
 
       /**
-       * 4. Отрывной эффект корешка при нажатии
+       * 4. Отрывной корешок
        */
       const ptStub = document.getElementById('ptStub');
       if (ptStub) {
@@ -2127,7 +2105,7 @@
       }
 
       /**
-       * 7. Лента: статична, при любом скролле мгновенно скрывается
+       * 7. Лента при скролле
        */
       const ribbonEl = document.querySelector('.top-ribbon');
       const contentColumnEl = document.querySelector('.content-column');
@@ -2160,7 +2138,7 @@
       updateRibbonVisibility();
 
       /**
-       * 8. Слайдер образов (колода карточек)
+       * 8. Слайдер образов
        */
       const slider = document.getElementById('dcSlider');
       if (slider) {
@@ -2214,7 +2192,6 @@
         prevBtn.addEventListener('click', () => { prev(); restartAutoplay(); });
         nextBtn.addEventListener('click', () => { next(); restartAutoplay(); });
 
-        // Свайп
         let startX = 0;
         let startY = 0;
         let dragging = false;
@@ -2244,7 +2221,6 @@
 
         stage.addEventListener('pointercancel', () => { dragging = false; });
 
-        // Клавиатура
         slider.addEventListener('keydown', (e) => {
           if (e.key === 'ArrowRight') {
             e.preventDefault();
@@ -2257,7 +2233,6 @@
           }
         });
 
-        // Автопрокрутка
         function startAutoplay() {
           if (reduceMotion) return;
           stopAutoplay();
@@ -2286,7 +2261,6 @@
           else startAutoplay();
         });
 
-        // Фолбэк, если фото не загрузилось
         slides.forEach((slide) => {
           const img = slide.querySelector('img');
           if (!img) return;
@@ -2300,7 +2274,7 @@
         startAutoplay();
       }
 
-      // Резервные состояния, если файлы не найдены
+      // Резервные состояния для фото
       const bgPhoto = document.getElementById('bgPhoto');
       bgPhoto.addEventListener('error', () => {
         document.getElementById('poster').style.background =
